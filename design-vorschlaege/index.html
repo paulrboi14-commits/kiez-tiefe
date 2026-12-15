@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiez-Tiefe Designs</title>
+<meta name="claude:search" content="Third round of design directions for the Berlin quiz game Kiez-Tiefe: a clean white games-app look, a hand-drawn marker look, and a mix of both. Each is shown as two phone mock-ups, a question screen and a result screen, to vote on.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=Caveat:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--ink:light-dark(#16181d,#eceef3);--mut:light-dark(#5b6170,#a4abb9);--rand:light-dark(#e3e5ea,#2a2e38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,section,footer{padding-left:max(5vw,16px);padding-right:max(5vw,16px);max-width:1240px;margin:0 auto}
+header{padding-top:clamp(28px,4vw,56px)}
+h1{font:700 clamp(32px,5vw,48px)/1.05 Outfit,system-ui,sans-serif;margin:0 0 10px}
+header p{margin:0;max-width:62ch;color:var(--mut)}
+section{padding-top:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;align-items:center}
+@media(max-width:760px){section{grid-template-columns:1fr}}
+section h2{font:700 26px/1.15 Outfit,system-ui,sans-serif;margin:0 0 8px}
+section p{margin:0;color:var(--mut)}
+.paar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:620px}
+.nr{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 15px Outfit,sans-serif;margin-right:10px;vertical-align:3px}
+.tel{position:relative;aspect-ratio:9/16;border-radius:24px;overflow:hidden;border:1px solid var(--rand);box-shadow:0 18px 40px -18px rgba(0,0,0,.35);background:#fff;color:#121212}
+.in{position:absolute;inset:0;padding:8% 7%;display:flex;flex-direction:column;gap:10px}
+.kopf{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:#666}
+.marke{font-weight:700;font-size:18px;color:#121212;white-space:nowrap}
+.kacheln{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.kacheln i{aspect-ratio:1;border-radius:5px;background:#ececec}
+.k1{background:#f5b62d!important}.k2{background:#3fa7d6!important}.k3{background:#121212!important}.k4{background:#ef5a46!important}.k5{background:#2fb37a!important}
+h3{margin:0;font-size:19px;line-height:1.15}
+.feld{display:flex;align-items:center;height:40px;padding:0 12px;font-size:15px}
+.knopf{display:flex;align-items:center;justify-content:center;height:40px;font-weight:600;font-size:15px}
+.platz{flex:1}
+.zahl{font-weight:700;line-height:.95;letter-spacing:-.03em}
+.klein{font-size:13px;color:#666}
+svg.doodle{display:block}
+
+/* A Clean */
+.A{font-family:'Space Grotesk',sans-serif}
+.A .marke{border-bottom:1.5px solid #121212;padding-bottom:8px;width:100%}
+.A .feld{border:1.5px solid #121212;border-radius:10px}
+.A .knopf{background:#121212;color:#fff;border-radius:99px}
+.A .zahl{font-size:68px}
+.A .rang{display:inline-block;background:#121212;color:#fff;padding:3px 10px;border-radius:99px;font-size:13px;align-self:flex-start}
+.A .zeile{display:flex;justify-content:space-between;font-size:13px;border-bottom:1px solid #eee;padding:5px 0}
+
+/* C Handgezeichnet */
+.C{font-family:Caveat,cursive;color:#1b1b1b}
+.C h3{font-size:28px;line-height:1}
+.C .kopf{font-size:18px;color:#1b1b1b}
+.C .marke{font-size:26px}
+.C .feld,.C .knopf{font-family:Inter,sans-serif}
+.C .feld{border:2px solid #1b1b1b;border-radius:255px 15px 225px 15px/15px 225px 15px 255px}
+.C .knopf{background:#ff6b57;color:#fff;border:2px solid #1b1b1b;border-radius:15px 225px 15px 255px/255px 15px 225px 15px}
+.C .zahl{font-size:76px;font-family:Caveat,cursive}
+mark{background:linear-gradient(transparent 45%,#ffe14d 45%,#ffe14d 88%,transparent 88%);color:inherit;padding:0 2px}
+.C .zeile{display:flex;justify-content:space-between;font-size:19px;padding:1px 0}
+
+/* M Mischung */
+.M{font-family:'Space Grotesk',sans-serif}
+.M .marke{display:flex;align-items:center;gap:6px}
+.M .feld{border:1.5px solid #121212;border-radius:10px}
+.M .knopf{background:#121212;color:#fff;border-radius:99px}
+.M .zahl{font-size:68px}
+.M .hand{font-family:Caveat,cursive;font-size:22px;color:#ef5a46;line-height:1}
+.M .zeile{display:flex;justify-content:space-between;font-size:13px;border-bottom:1px solid #eee;padding:5px 0}
+
+.M .kacheln{display:flex;gap:5px;flex-wrap:wrap}
+.M .kacheln i{width:auto;aspect-ratio:auto;min-width:26px;height:22px;padding:0 4px;border-radius:7px 5px 8px 4px;display:grid;place-items:center;font:700 11px 'Space Grotesk',sans-serif;font-style:normal;color:#121212;border:1.5px solid #121212;background:#fff!important}
+.M .kacheln i.leer{border-style:dashed;border-color:#bbb;color:#bbb}
+.M .kacheln i.jetzt{border-color:#ef5a46;color:#ef5a46}
+.M .kacheln i.t1{box-shadow:inset 0 -7px 0 #ffe14d}.M .kacheln i.t2{box-shadow:inset 0 -7px 0 #9fd8ef}.M .kacheln i.t3{box-shadow:inset 0 -7px 0 #ffb3a8}
+footer{padding-top:40px;padding-bottom:48px;color:var(--mut);font-size:15px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="zitter"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+    <symbol id="turm" viewBox="0 0 60 120"><g filter="url(#zitter)" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round"><path d="M27 118 L28.5 52 M31.5 52 L33 118"/><circle cx="30" cy="42" r="11" fill="#ff6b57"/><path d="M19 42 Q30 45 41 42"/><path d="M30 31 V4"/><path d="M27 12 h6 M27 20 h6"/></g></symbol>
+    <symbol id="kreis" viewBox="0 0 200 100"><path d="M40 20 C90 0 180 10 185 50 C190 90 60 98 22 70 C-5 50 20 25 70 14" fill="none" stroke="#ef5a46" stroke-width="3.5" stroke-linecap="round" filter="url(#zitter)"/></symbol>
+    <symbol id="pfeil" viewBox="0 0 60 40"><path d="M4 6 C20 30 36 34 54 30 M46 22 L55 30 L45 37" fill="none" stroke="#ef5a46" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#zitter)"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <h1>Runde 3: A, C oder beides?</h1>
+  <p>Jede Richtung jetzt mit zwei Bildschirmen: eine Frage und das Ergebnis am Ende. Sag 1, 2 oder 3, oder was du anders haben willst.</p>
+</header>
+
+<section>
+  <div><h2><span class="nr">1</span>Clean</h2><p>Wie eine Spiele-App einer Zeitung. Weiß, Schwarz, große Zahlen, jede Frage ein farbiges Kästchen. Wirkt erwachsen und aufgeräumt.</p></div>
+  <div class="paar">
+    <div class="tel A"><div class="in">
+      <div class="marke">Kiez-Tiefe</div>
+      <div class="kacheln"><i class="k1"></i><i class="k2"></i><i class="k3"></i><i></i><i></i><i></i><i></i></div>
+      <div class="kopf"><span>Frage 4 von 7</span><span>Nenne was</span></div>
+      <div class="platz" style="display:grid;place-items:center"><div style="text-align:center"><div class="zahl" style="font-size:84px">18</div><div class="klein">Sekunden</div></div></div>
+      <h3>Nenne einen Bahnhof der U8.</h3>
+      <div class="feld">Hermannplatz</div>
+      <div class="knopf">Prüfen</div>
+    </div></div>
+    <div class="tel A"><div class="in">
+      <div class="marke">Kiez-Tiefe</div>
+      <div class="klein">Runde #2 · Ergebnis</div>
+      <div class="zahl">412</div>
+      <div class="klein">von 700 Punkten</div>
+      <span class="rang">Echte Berliner Schnauze</span>
+      <div class="kacheln"><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i><i class="k5"></i><i class="k2"></i><i class="k1"></i></div>
+      <div class="zeile"><span>U8-Bahnhof</span><span>85</span></div>
+      <div class="zeile"><span>Spree gemalt</span><span>81</span></div>
+      <div class="zeile"><span>Bezirk mit Bäumen</span><span>30</span></div>
+      <div class="zeile"><span>Babyname mit L</span><span>85</span></div>
+      <div class="platz"></div>
+      <div class="knopf">Ergebnis teilen</div>
+    </div></div>
+  </div>
+</section>
+
+<section>
+  <div><h2><span class="nr">2</span>Handgezeichnet</h2><p>Alles wie mit Filzstift ins Heft gemalt: wackelige Linien, Textmarker, ein gekritzelter Fernsehturm. Witzig und persönlich.</p></div>
+  <div class="paar">
+    <div class="tel C"><div class="in">
+      <div class="kopf"><span class="marke">Kiez-Tiefe</span><span>Frage 4/7</span></div>
+      <svg class="doodle" viewBox="0 0 60 120" style="height:42%;align-self:center"><use href="#turm"/></svg>
+      <div class="platz"></div>
+      <h3>Nenne einen Bahnhof der <mark>U8</mark>.</h3>
+      <div class="feld">Hermannplatz</div>
+      <div class="knopf">Prüfen</div>
+    </div></div>
+    <div class="tel C"><div class="in">
+      <div class="kopf"><span class="marke">Kiez-Tiefe</span><span>Runde #2</span></div>
+      <div style="position:relative;align-self:center;margin-top:8px">
+        <svg viewBox="0 0 200 100" style="position:absolute;inset:-14px -30px;width:calc(100% + 60px);height:calc(100% + 28px)"><use href="#kreis"/></svg>
+        <div class="zahl">412</div>
+      </div>
+      <div style="text-align:center;font-size:22px">von 700 · <mark>Echte Berliner Schnauze</mark></div>
+      <div class="zeile"><span>U8-Bahnhof</span><span>85</span></div>
+      <div class="zeile"><span>Spree gemalt</span><span>81</span></div>
+      <div class="zeile"><span>Bezirk mit Bäumen</span><span>30</span></div>
+      <div class="platz"></div>
+      <div class="knopf">Ergebnis teilen</div>
+    </div></div>
+  </div>
+</section>
+
+<section>
+  <div><h2><span class="nr">3</span>Mischung</h2><p>Der klare Aufbau von 1, aber mit Handschrift-Notizen, Textmarker und kleinen Kritzeleien wie dem Turm. Aufgeräumt, aber nicht steif.</p></div>
+  <div class="paar">
+    <div class="tel M"><div class="in">
+      <div class="marke"><svg viewBox="0 0 60 120" style="width:14px;height:28px"><use href="#turm"/></svg>Kiez-Tiefe</div>
+      <div class="kacheln"><i class="t1">60</i><i class="t2">17</i><i class="t3">100</i><i class="jetzt">?</i><i class="leer">5</i><i class="leer">6</i><i class="leer">7</i></div>
+      <div class="kopf"><span>Frage 4 von 7</span><span>Nenne was</span></div>
+      <div class="platz" style="display:flex;align-items:center;justify-content:center;gap:10px"><div class="zahl" style="font-size:84px">18</div><svg viewBox="0 0 60 120" style="height:70%;max-height:150px"><use href="#turm"/></svg></div>
+      <div class="hand">Tipp: ruhige Halte bringen mehr!</div>
+      <h3>Nenne einen Bahnhof der <mark>U8</mark>.</h3>
+      <div class="feld">Hermannplatz</div>
+      <div class="knopf">Prüfen</div>
+    </div></div>
+    <div class="tel M"><div class="in">
+      <div class="marke"><svg viewBox="0 0 60 120" style="width:14px;height:28px"><use href="#turm"/></svg>Kiez-Tiefe</div>
+      <div class="klein">Runde #2 · Ergebnis</div>
+      <div style="display:flex;align-items:flex-end;gap:6px">
+        <div class="zahl">412</div>
+        <div style="display:flex;flex-direction:column;align-items:flex-start"><span class="hand">nicht schlecht!</span><svg viewBox="0 0 60 40" style="width:44px;height:30px;transform:scaleX(-1)"><use href="#pfeil"/></svg></div>
+      </div>
+      <div class="klein">von 700 Punkten · <mark>Echte Berliner Schnauze</mark></div>
+      <div class="kacheln"><i class="t1">60</i><i class="t2">17</i><i class="t3">100</i><i class="t1">85</i><i class="t1">81</i><i class="t2">30</i><i class="t1">85</i></div>
+      <div class="zeile"><span>U8-Bahnhof</span><span>85</span></div>
+      <div class="zeile"><span>Spree gemalt</span><span>81</span></div>
+      <div class="zeile"><span>Bezirk mit Bäumen</span><span>30</span></div>
+      <div class="zeile"><span>Babyname mit L</span><span>85</span></div>
+      <div class="platz"></div>
+      <div class="knopf">Ergebnis teilen</div>
+    </div></div>
+  </div>
+</section>
+
+<footer>Nur Skizzen, die Punkte sind Beispielwerte. Frühere Runden: <a href="runde1.html">Runde 1</a>, <a href="runde2.html">Runde 2</a>.</footer>
+</body>
+</html>

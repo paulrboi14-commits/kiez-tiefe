@@ -1,0 +1,199 @@
+{
+ "quellen": {
+  "vornamen": {
+   "titel": "Liste der häufigen Vornamen 2023",
+   "url": "https://daten.berlin.de/datensaetze/liste-der-h-ufigen-vornamen-2023",
+   "lizenz": "CC BY"
+  },
+  "badestellen": {
+   "titel": "Liste der Badestellen (LAGeSo)",
+   "url": "https://daten.berlin.de/datensaetze/liste-der-badestellen-opendata-1568631",
+   "lizenz": "CC BY"
+  },
+  "baeume": {
+   "titel": "Baumbestand Berlin, Straßenbäume",
+   "url": "https://daten.berlin.de/datensaetze/baumbestand-berlin-wfs-48ad3a23",
+   "lizenz": "dl-de/zero-2.0"
+  },
+  "ortsteile": {
+   "titel": "ALKIS Berlin Ortsteile",
+   "url": "https://daten.berlin.de/datensaetze/alkis-berlin-ortsteile-wfs-61bd3084",
+   "lizenz": "dl-de/zero-2.0"
+  },
+  "mauer": {
+   "titel": "Verlauf der Berliner Mauer, 1989",
+   "url": "https://daten.berlin.de/datensaetze/verlauf-der-berliner-mauer-1989-wfs-3dcda64c",
+   "lizenz": "dl-de/zero-2.0"
+  },
+  "gewaesser": {
+   "titel": "Gewässerkarte Berlin",
+   "url": "https://gdi.berlin.de/services/wfs/gewaesserkarte?service=WFS&request=GetCapabilities",
+   "lizenz": "dl-de/zero-2.0"
+  },
+  "weihnachtsmaerkte": {
+   "titel": "Berliner und Brandenburger Weihnachtsmärkte",
+   "url": "https://daten.berlin.de/datensaetze/simple_search_wwwberlindesenwebservicemaerktefesteweihnachtsmaerkte",
+   "lizenz": "CC BY"
+  },
+  "ubahn": {
+   "titel": "U-Bahn-Linien in OpenStreetMap",
+   "url": "https://www.openstreetmap.org/copyright",
+   "lizenz": "© OpenStreetMap-Mitwirkende, ODbL"
+  },
+  "osm": {
+   "titel": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/copyright",
+   "lizenz": "© OpenStreetMap-Mitwirkende, ODbL"
+  }
+ },
+ "stufen": [
+  {
+   "min": 0.5,
+   "punkte": 10,
+   "name": "Tourist"
+  },
+  {
+   "min": 0.2,
+   "punkte": 15,
+   "name": "Schon mal in Berlin gewesen"
+  },
+  {
+   "min": 0.05,
+   "punkte": 30,
+   "name": "Zugezogen"
+  },
+  {
+   "min": 0.01,
+   "punkte": 60,
+   "name": "Echte Berliner Schnauze"
+  },
+  {
+   "min": 0.002,
+   "punkte": 85,
+   "name": "Kiez-Legende"
+  },
+  {
+   "min": 0,
+   "punkte": 100,
+   "name": "Urberliner seit 1237"
+  }
+ ],
+ "km_stufen": [
+  4,
+  7,
+  10,
+  13,
+  16
+ ],
+ "ha_stufen": [
+  100,
+  20,
+  5,
+  1,
+  0.3
+ ],
+ "maerkte": {
+  "Weihnachtsmarkt an der Kaiser-Wilhelm-Gedächtniskirche 2026": "an der Gedächtniskirche",
+  "Berliner Weihnachtszeit vor dem Roten Rathaus in Berlin Mitte": "am Roten Rathaus",
+  "Wintermarkt Schlossplatz Berlin Mitte": "am Schlossplatz",
+  "Weihnachtsmarkt am Schloss Charlottenburg": "am Schloss Charlottenburg",
+  "Winter am THF": "Winter am THF (Tempelhofer Feld)",
+  "Adventsökomarkt am Kollwitzplatz": "am Kollwitzplatz",
+  "Weihnachtsmarkt Bölschestraße": "in der Bölschestraße"
+ },
+ "slang_hinweis": "Schlüssel und Ziel sind normalisiert (klein, ohne Umlaute und Leerzeichen). Treffer über diese Liste zeigt das Spiel als 'Slang erkannt' an.",
+ "slang": {
+  "ortsteil": {
+   "pberg": "prenzlauerberg",
+   "prenzlberg": "prenzlauerberg",
+   "prenzlauer": "prenzlauerberg",
+   "prenzelberg": "prenzlauerberg",
+   "xberg": "kreuzberg",
+   "x-berg": "kreuzberg",
+   "fhain": "friedrichshain",
+   "fhein": "friedrichshain",
+   "nk": "neukoelln",
+   "neukoeln": "neukoelln",
+   "hohenschoenhausen": "neuhohenschoenhausen",
+   "hsh": "neuhohenschoenhausen",
+   "mv": "maerkischesviertel",
+   "maerkisches": "maerkischesviertel",
+   "schoeneweide": "oberschoeneweide",
+   "schweine-oede": "oberschoeneweide",
+   "gropius": "gropiusstadt",
+   "hellersdorf": "hellersdorf",
+   "weddi": "wedding",
+   "kudamm": "charlottenburg"
+  },
+  "ubahn": {
+   "alex": "alexanderplatz",
+   "kotti": "kottbussertor",
+   "zoo": "zoologischergarten",
+   "bahnhofzoo": "zoologischergarten",
+   "hbf": "hauptbahnhof",
+   "kudamm": "kurfuerstendamm",
+   "warschauer": "warschauerstrasse",
+   "schlesi": "schlesischestor",
+   "goerli": "goerlitzerbahnhof",
+   "rosi": "rosenthalerplatz",
+   "rosenthaler": "rosenthalerplatz",
+   "nolle": "nollendorfplatz",
+   "potse": "potsdamerplatz",
+   "potsdamer": "potsdamerplatz",
+   "fu": "freieuniversitaetthielplatz",
+   "thielplatz": "freieuniversitaetthielplatz",
+   "checkpointcharlie": "kochstrassecheckpointcharlie",
+   "kochstrasse": "kochstrassecheckpointcharlie",
+   "olympiastadion": "olympiastadion",
+   "hermannplatz": "hermannplatz",
+   "jannowitz": "jannowitzbruecke",
+   "leo": "leopoldplatz",
+   "gleisi": "gleisdreieck",
+   "hallesches": "halleschestor",
+   "mehring": "mehringdamm",
+   "tierparkberlin": "tierpark",
+   "kienberg": "kienberggaertenderwelt",
+   "magdalenenstrasse": "magdalenenstrassecampusfuerdemokratie",
+   "gaertenderwelt": "kienberggaertenderwelt"
+  },
+  "baum": {
+   "kastanie": "rosskastanie",
+   "kastanien": "rosskastanie",
+   "rosskastanien": "rosskastanie",
+   "linden": "linde",
+   "eichen": "eiche",
+   "platanen": "platane",
+   "birken": "birke",
+   "ahorne": "ahorn",
+   "holunder": "hollunder",
+   "thuja": "lebensbaum",
+   "tanne": "tanne",
+   "apfelbaum": "apfel",
+   "birnbaum": "birne"
+  },
+  "badesee": {
+   "havel": "unterhavel",
+   "mueggelsee": "grossermueggelsee",
+   "mueggel": "grossermueggelsee",
+   "glienickersee": "grossglienickersee",
+   "weissensee": "weissersee",
+   "tegel": "tegelersee",
+   "schlachtensee": "grunewaldseen",
+   "krummelanke": "grunewaldseen",
+   "wannsee": "unterhavel",
+   "dahmefluss": "dahme",
+   "plotze": "ploetzensee"
+  },
+  "gewaesser": {
+   "mueggel": "grossermueggelsee",
+   "landwehr": "landwehrkanalmitflutgraben",
+   "teltow": "teltowkanal",
+   "wannsee": "grosserwannsee",
+   "plotze": "ploetzensee",
+   "schlachti": "schlachtensee",
+   "rummelsburger": "rummelsburgersee",
+   "landwehrkanal": "landwehrkanalmitflutgraben"
+  },
+  "name": {}
+ }
+}

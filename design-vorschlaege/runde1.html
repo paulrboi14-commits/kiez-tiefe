@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiez-Tiefe Designs</title>
+<meta name="claude:search" content="Four design directions for the Berlin quiz game Kiez-Tiefe, shown side by side as phone mock-ups to vote on. Each has its own drawing of the Fernsehturm and skyline, colours, typeface and a sample question screen: warm evening illustration, minimal line drawing with a U-Bahn line, glassy night scene and a bold risograph-style poster.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Archivo:wght@500;800;900&family=Sora:wght@400;600&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--ink:light-dark(#16181d,#eceef3);--mut:light-dark(#5b6170,#a4abb9);--rand:light-dark(#e3e5ea,#2a2e38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,main{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+header{padding-top:clamp(28px,4vw,56px);max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,5vw,48px)/1.05 Outfit,system-ui,sans-serif;margin:0 0 10px}
+header p{margin:0;max-width:62ch;color:var(--mut)}
+main{max-width:1240px;margin:0 auto;padding-top:28px;padding-bottom:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px}
+figure{margin:0;display:flex;flex-direction:column;gap:12px}
+figcaption b{display:block;font:700 22px/1.2 Outfit,system-ui,sans-serif}
+figcaption span{color:var(--mut);font-size:15px}
+.nr{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 16px Outfit,sans-serif;margin-right:8px;vertical-align:2px}
+.tel{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;border:1px solid var(--rand);box-shadow:0 18px 40px -18px rgba(0,0,0,.35)}
+.tel svg.bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ui{position:absolute;left:6%;right:6%;bottom:6%;padding:18px;display:flex;flex-direction:column;gap:10px}
+.ui small{font-size:13px}
+.ui h3{margin:0;font-size:21px;line-height:1.15}
+.feld{display:flex;align-items:center;height:44px;padding:0 14px;font-size:16px}
+.knopf{display:flex;align-items:center;justify-content:center;height:44px;font-weight:600;font-size:16px}
+.kopf{display:flex;justify-content:space-between;align-items:center}
+.chips{display:flex;gap:6px}.chips i{width:22px;height:22px;border-radius:50%;border:1px solid var(--rand)}
+
+/* 1 Abendlicht */
+.d1 .ui{background:#fff;border-radius:20px;color:#241628;font-family:Outfit,sans-serif;box-shadow:0 10px 30px -10px rgba(60,20,50,.45)}
+.d1 small{color:#c4566b;font-weight:600}
+.d1 .feld{border-radius:12px;background:#f6eef0;color:#241628}
+.d1 .knopf{border-radius:12px;background:#ff6b3d;color:#fff}
+.d1 .logo{font-weight:700;color:#241628}
+/* 2 Linie */
+.d2 .tel{background:#fff}
+.d2 .ui{background:#fff;border:2px solid #111;color:#111;font-family:Archivo,sans-serif;border-radius:0}
+.d2 small{font-weight:500}
+.d2 h3{font-weight:800}
+.d2 .feld{border:2px solid #111;border-radius:0}
+.d2 .knopf{background:#111;color:#fff;border-radius:0}
+.d2 .logo{font-weight:900;background:#f7d117;padding:0 6px}
+/* 3 Glas bei Nacht */
+.d3 .ui{background:rgba(255,255,255,.09);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);border-radius:22px;color:#f2f6f8;font-family:Sora,sans-serif}
+.d3 small{color:#5ee3d6}
+.d3 h3{font-weight:600}
+.d3 .feld{border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+.d3 .knopf{border-radius:14px;background:#ff7a6b;color:#1a0f12}
+.d3 .logo{font-weight:600}
+/* 4 Plakat */
+.d4 .ui{background:#fff;border:3px solid #111;color:#111;font-family:Archivo,sans-serif;border-radius:4px;box-shadow:6px 6px 0 #2b59c3}
+.d4 small{color:#e8402f;font-weight:800}
+.d4 h3{font-weight:900;font-size:23px}
+.d4 .feld{border:3px solid #111;border-radius:4px}
+.d4 .knopf{background:#2b59c3;color:#fff;border:3px solid #111;border-radius:4px;font-weight:800}
+.d4 .logo{font-weight:900;color:#e8402f}
+
+footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 48px;color:var(--mut);font-size:15px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Kiez-Tiefe: welcher Look?</h1>
+  <p>Vier Richtungen weg vom Pixel-Stil. Jede zeigt den Fernsehturm, den Hintergrund und eine Frage, wie sie im Spiel aussehen würde. Sag einfach die Nummer, die dir am besten gefällt. Den Hell/Dunkel-Schalter bekommt jede Richtung.</p>
+</header>
+
+<main>
+<figure class="d1">
+  <div class="tel">
+    <svg class="bg" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset="1" stop-color="#ffd9a6"/></linearGradient>
+        <linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5a9a"/><stop offset="1" stop-color="#263266"/></linearGradient>
+        <linearGradient id="k1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9c4a6a"/><stop offset="1" stop-color="#5a2647"/></linearGradient>
+      </defs>
+      <rect width="360" height="640" fill="url(#h1)"/>
+      <circle cx="262" cy="150" r="46" fill="#fff1d6" opacity=".9"/>
+      <path d="M0 330 Q40 300 80 318 T170 306 T260 316 T360 300 V400 H0Z" fill="#f4ab83"/>
+      <path d="M0 360 h30 v-36 h26 v20 h22 v-44 h30 v52 h24 v-30 h40 v38 h30 v-58 h28 v48 h30 v-26 h34 v34 h20 v-40 h46 V420 H0Z" fill="#d4707c"/>
+      <g>
+        <path d="M172 400 L176 205 h8 L188 400Z" fill="url(#k1)"/>
+        <path d="M180 205 h4 L188 400 h-8Z" fill="#4a1f3c"/>
+        <circle cx="180" cy="186" r="26" fill="url(#k1)"/>
+        <path d="M180 160 a26 26 0 0 0 -22 40 a30 30 0 0 1 22 -40Z" fill="#ffb08a" opacity=".55"/>
+        <rect x="154" y="184" width="52" height="5" rx="2" fill="#3e1834"/>
+        <rect x="177" y="96" width="6" height="66" fill="#5a2647"/>
+        <rect x="178.5" y="60" width="3" height="40" fill="#5a2647"/>
+      </g>
+      <path d="M0 400 h22 v-50 h40 v30 h18 v-62 l14 -12 l14 12 v62 h26 v-26 h34 v46 h24 v-34 h46 v22 h30 v-48 h36 v40 h22 v-30 h34 V430 H0Z" fill="#6b2f4f"/>
+      <rect y="428" width="360" height="212" fill="url(#w1)"/>
+      <g fill="#ffd9a6" opacity=".55"><rect x="160" y="444" width="40" height="3" rx="1.5"/><rect x="150" y="462" width="60" height="3" rx="1.5"/><rect x="168" y="480" width="26" height="3" rx="1.5"/></g>
+    </svg>
+    <div class="ui">
+      <div class="kopf"><span class="logo">Kiez-Tiefe</span><small>Frage 3/7</small></div>
+      <h3>Nenne einen Bahnhof der U8.</h3>
+      <div class="feld">Hermannplatz</div>
+      <div class="knopf">Prüfen</div>
+    </div>
+  </div>
+  <figcaption><b><span class="nr">1</span>Abendlicht</b><span>Weiche Vektor-Illustration im Sonnenuntergang über der Spree. Warm und freundlich, gut für jüngere Spieler. Schrift: Outfit.</span></figcaption>
+</figure>
+
+<figure class="d2">
+  <div class="tel">
+    <svg class="bg" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round">
+      <rect width="360" height="640" fill="#fff" stroke="none"/>
+      <g transform="translate(0,-70)">
+      <path d="M8 360 h34 v-60 h30 v40 h26 v-80 h34 v70 h20 v-40 h20"/>
+      <path d="M212 360 v-50 h30 v-30 h36 v56 h24 v-40 h34 v64 h16"/>
+      <path d="M176 360 L178 190 M184 190 L186 360"/>
+      <circle cx="181" cy="170" r="24"/>
+      <path d="M157 170 h48"/>
+      <path d="M181 146 V60"/>
+      <path d="M0 360 H360"/>
+      </g>
+      <path d="M-10 318 H120 q12 0 20 8 l12 12 q8 8 20 8 H370" stroke="#f7d117" stroke-width="9" stroke-linecap="round"/>
+      <g fill="#fff" stroke="#111" stroke-width="3"><circle cx="36" cy="318" r="7"/><circle cx="96" cy="318" r="7"/><circle cx="236" cy="346" r="7"/><circle cx="310" cy="346" r="7"/></g>
+    </svg>
+    <div class="ui">
+      <div class="kopf"><span class="logo">Kiez-Tiefe</span><small>3 / 7</small></div>
+      <h3>Nenne einen Bahnhof der U8.</h3>
+      <div class="feld">Hermannplatz</div>
+      <div class="knopf">Prüfen</div>
+    </div>
+  </div>
+  <figcaption><b><span class="nr">2</span>Linie</b><span>Klare Strichzeichnung auf Weiß, dazu eine U-Bahn-Linie wie auf dem BVG-Plan. Sehr aufgeräumt, wirkt wie ein Design-Projekt. Schrift: Archivo.</span></figcaption>
+</figure>
+
+<figure class="d3">
+  <div class="tel">
+    <svg class="bg" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071824"/><stop offset="1" stop-color="#0f3b4a"/></linearGradient>
+        <radialGradient id="g3"><stop offset="0" stop-color="#5ee3d6" stop-opacity=".55"/><stop offset="1" stop-color="#5ee3d6" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="360" height="640" fill="url(#h3)"/>
+      <g fill="#cfe9ee"><circle cx="40" cy="60" r="1.2"/><circle cx="120" cy="34" r="1"/><circle cx="300" cy="80" r="1.4"/><circle cx="250" cy="30" r="1"/><circle cx="60" cy="150" r="1"/><circle cx="330" cy="170" r="1.1"/><circle cx="20" cy="240" r="1"/></g>
+      <circle cx="180" cy="200" r="80" fill="url(#g3)"/>
+      <path d="M0 420 h26 v-70 h30 v40 h24 v-90 h36 v80 h20 v-50 h28 v70 h30 v-40 h34 v60 h26 v-84 h30 v70 h24 v-40 h52 V460 H0Z" fill="#06121b"/>
+      <path d="M174 420 L177 220 h6 L186 420Z" fill="#06121b"/>
+      <circle cx="180" cy="200" r="24" fill="#0a1d29"/>
+      <g fill="#5ee3d6"><circle cx="160" cy="200" r="2"/><circle cx="167" cy="200" r="2"/><circle cx="174" cy="200" r="2"/><circle cx="181" cy="200" r="2"/><circle cx="188" cy="200" r="2"/><circle cx="195" cy="200" r="2"/><circle cx="202" cy="200" r="2"/></g>
+      <rect x="178" y="110" width="4" height="68" fill="#06121b"/>
+      <circle cx="180" cy="106" r="3.5" fill="#ff7a6b"/>
+      <g fill="#ffd98a" opacity=".8"><rect x="34" y="370" width="4" height="5"/><rect x="92" y="300" width="4" height="5"/><rect x="100" y="330" width="4" height="5"/><rect x="232" y="350" width="4" height="5"/><rect x="284" y="320" width="4" height="5"/><rect x="292" y="370" width="4" height="5"/><rect x="140" y="390" width="4" height="5"/></g>
+      <rect y="458" width="360" height="182" fill="#081a24"/>
+      <g fill="#5ee3d6" opacity=".35"><rect x="174" y="470" width="12" height="2"/><rect x="170" y="482" width="20" height="2"/><rect x="176" y="494" width="8" height="2"/></g>
+    </svg>
+    <div class="ui">
+      <div class="kopf"><span class="logo">Kiez-Tiefe</span><small>Frage 3/7</small></div>
+      <h3>Nenne einen Bahnhof der U8.</h3>
+      <div class="feld">Hermannplatz</div>
+      <div class="knopf">Prüfen</div>
+    </div>
+  </div>
+  <figcaption><b><span class="nr">3</span>Glas bei Nacht</b><span>Berlin bei Nacht, der Turm leuchtet, die Karten sind aus mattem Glas. Wirkt modern wie eine App. Schrift: Sora.</span></figcaption>
+</figure>
+
+<figure class="d4">
+  <div class="tel">
+    <svg class="bg" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <filter id="korn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .22 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+      </defs>
+      <rect width="360" height="640" fill="#ffd23f"/>
+      <circle cx="250" cy="150" r="96" fill="#2b59c3" opacity=".85"/>
+      <g fill="#e8402f" style="mix-blend-mode:multiply">
+        <path d="M150 640 L162 250 h36 L210 640Z"/>
+        <circle cx="180" cy="210" r="62"/>
+        <rect x="170" y="20" width="20" height="140"/>
+      </g>
+      <rect x="112" y="204" width="136" height="12" fill="#111"/>
+      <rect width="360" height="640" fill="#ffd23f" filter="url(#korn)"/>
+    </svg>
+    <div class="ui">
+      <div class="kopf"><span class="logo">KIEZ-TIEFE</span><small>3/7</small></div>
+      <h3>Nenne einen Bahnhof der U8.</h3>
+      <div class="feld">Hermannplatz</div>
+      <div class="knopf">Prüfen</div>
+    </div>
+  </div>
+  <figcaption><b><span class="nr">4</span>Plakat</b><span>Knallige Farben wie ein Siebdruck-Poster, der Turm riesig angeschnitten, leichte Körnung. Laut und auffällig. Schrift: Archivo Black.</span></figcaption>
+</figure>
+</main>
+<footer>Nur Skizzen: Die gewählte Richtung baue ich danach ins ganze Spiel ein, mit Hell- und Dunkel-Variante.</footer>
+</body>
+</html>

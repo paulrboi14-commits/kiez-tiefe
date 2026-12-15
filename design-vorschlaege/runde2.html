@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiez-Tiefe Designs</title>
+<meta name="claude:search" content="Second round of design directions for the Berlin quiz game Kiez-Tiefe, shown as four phone mock-ups to vote on: a clean white games-app look with coloured result tiles, a toy-like isometric 3D Berlin with the Fernsehturm, a hand-drawn marker sketch, and a dark city map with a glowing neighbourhood as the background.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=Caveat:wght@600;700&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--ink:light-dark(#16181d,#eceef3);--mut:light-dark(#5b6170,#a4abb9);--rand:light-dark(#e3e5ea,#2a2e38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{padding-left:max(5vw,16px);padding-right:max(5vw,16px);max-width:1240px;margin:0 auto}
+header{padding-top:clamp(28px,4vw,56px)}
+h1{font:700 clamp(32px,5vw,48px)/1.05 Outfit,system-ui,sans-serif;margin:0 0 10px}
+header p{margin:0;max-width:62ch;color:var(--mut)}
+main{padding-top:28px;padding-bottom:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px}
+figure{margin:0;display:flex;flex-direction:column;gap:12px}
+figcaption b{display:block;font:700 22px/1.2 Outfit,system-ui,sans-serif}
+figcaption span{color:var(--mut);font-size:15px}
+.nr{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 16px Outfit,sans-serif;margin-right:8px;vertical-align:2px}
+.tel{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;border:1px solid var(--rand);box-shadow:0 18px 40px -18px rgba(0,0,0,.35)}
+.tel svg.bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ui{position:absolute;left:6%;right:6%;bottom:5%;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ui h3{margin:0;font-size:20px;line-height:1.15}
+.feld{display:flex;align-items:center;height:44px;padding:0 14px;font-size:16px}
+.knopf{display:flex;align-items:center;justify-content:center;height:44px;font-weight:600;font-size:16px}
+.kopf{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+
+/* A Clean */
+.a .tel{background:#fff;color:#121212;font-family:'Space Grotesk',sans-serif}
+.a .top{position:absolute;left:7%;right:7%;top:6%;display:flex;flex-direction:column;gap:14px}
+.a .marke{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid #121212;padding-bottom:10px}
+.a .marke b{font-size:22px;font-weight:700;white-space:nowrap}
+.a .marke span{font-size:13px;color:#666;text-align:right}
+.a .kacheln{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.a .kacheln i{aspect-ratio:1;border-radius:6px;background:#ececec}
+.a .gross{font-size:64px;font-weight:700;line-height:1;letter-spacing:-.03em}
+.a .gross small{font-size:16px;font-weight:500;color:#666;letter-spacing:0;margin-left:6px}
+.a .ui{background:#fff;color:#121212;font-family:'Space Grotesk',sans-serif;padding:0;left:7%;right:7%}
+.a .feld{border:1.5px solid #121212;border-radius:10px}
+.a .knopf{background:#121212;color:#fff;border-radius:99px}
+/* B Isometrisch */
+.b .ui{background:#fff;border-radius:22px;color:#1d2340;font-family:Nunito,sans-serif;box-shadow:0 12px 30px -12px rgba(40,50,120,.4)}
+.b h3{font-weight:800}
+.b .feld{background:#eef1fb;border-radius:14px}
+.b .knopf{background:#ffcc2e;color:#1d2340;border-radius:14px;font-weight:800;box-shadow:0 4px 0 #d9a400}
+.b .kopf b{font-weight:800}
+/* C Handgezeichnet */
+.c .tel{background:#fff}
+.c .ui{color:#1b1b1b;font-family:Caveat,cursive;background:#fff;padding:10px 6px 4px}
+.c h3{font-size:30px;font-weight:700;line-height:1}
+.c .kopf{font-size:20px}
+.c .feld,.c .knopf{font-family:Inter,sans-serif}
+.c .feld{border:2px solid #1b1b1b;border-radius:255px 15px 225px 15px/15px 225px 15px 255px}
+.c .knopf{background:#ff6b57;color:#fff;border:2px solid #1b1b1b;border-radius:15px 225px 15px 255px/255px 15px 225px 15px}
+.c mark{background:linear-gradient(transparent 45%,#ffe14d 45%,#ffe14d 85%,transparent 85%);color:inherit}
+/* D Karte */
+.d .ui{background:#1c2230;color:#eef1f6;border-radius:22px 22px 18px 18px;left:0;right:0;bottom:0;padding:18px 7% 22px;font-family:Outfit,sans-serif;box-shadow:0 -10px 30px rgba(0,0,0,.35)}
+.d .ui::before{content:"";width:40px;height:4px;border-radius:2px;background:#4a5366;align-self:center;margin-top:-6px}
+.d .kopf{color:#9aa4b8}
+.d .kopf b{color:#ffb547}
+.d .feld{background:#2a3244;border-radius:12px}
+.d .knopf{background:#ffb547;color:#1c2230;border-radius:12px}
+footer{padding-bottom:48px;color:var(--mut);font-size:15px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+  <h1>Runde 2: welcher Look?</h1>
+  <p>Vier ganz andere Richtungen. Jede zeigt eine Frage, wie sie im Spiel aussehen würde. Sag einfach den Buchstaben, der dir am meisten zusagt, oder was dir an einem gefällt.</p>
+</header>
+
+<main>
+<figure class="a">
+  <div class="tel">
+    <div class="top">
+      <div class="marke"><b>Kiez-Tiefe</b><span>Runde #2</span></div>
+      <div class="kacheln"><i style="background:#f5b62d"></i><i style="background:#3fa7d6"></i><i style="background:#121212"></i><i></i><i></i><i></i><i></i></div>
+      <div class="gross">95<small>Punkte</small></div>
+    </div>
+    <div class="ui">
+      <div class="kopf"><span>Frage 4 von 7</span><span>0:18</span></div>
+      <h3 style="font-size:24px">Nenne einen Bahnhof der U8.</h3>
+      <div class="feld">Hermannplatz</div>
+      <div class="knopf">Prüfen</div>
+    </div>
+  </div>
+  <figcaption><b><span class="nr">A</span>Clean</b><span>Wie NYT Games oder Wordle: Weiß, große Zahlen, bunte Kacheln für jede Frage. Kein Bild, nur klare Typo. Schrift: Space Grotesk.</span></figcaption>
+</figure>
+
+<figure class="b">
+  <div class="tel">
+    <svg class="bg" id="iso" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="ui">
+      <div class="kopf"><b>Kiez-Tiefe</b><span>Frage 4/7</span></div>
+      <h3>Nenne einen Bahnhof der U8.</h3>
+      <div class="feld">Hermannplatz</div>
+      <div class="knopf">Prüfen</div>
+    </div>
+  </div>
+  <figcaption><b><span class="nr">B</span>Isometrisch 3D</b><span>Berlin als kleine Spielzeug-Insel mit Fernsehturm, Spree und Häusern, schräg von oben. Verspielt, wie ein Handy-Spiel. Schrift: Nunito.</span></figcaption>
+</figure>
+
+<figure class="c">
+  <div class="tel">
+    <svg class="bg" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><filter id="zitter"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>
+      <rect width="360" height="640" fill="#fff"/>
+      <g filter="url(#zitter)" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="285" cy="80" r="26" fill="#ffe14d" stroke="none"/>
+        <path d="M170 360 L174 175 M186 175 L190 360"/>
+        <circle cx="180" cy="152" r="25" fill="#ff6b57"/>
+        <path d="M155 152 Q180 158 205 152"/>
+        <path d="M180 127 V52"/><path d="M176 70 h8 M176 90 h8"/>
+        <path d="M20 360 v-60 h40 v30 h30 v-70 h36 v100 M200 360 v-40 h34 v-50 h40 v90 h26 v-50 h40 v50"/>
+        <path d="M232 288 h12 v12 h-12z M290 300 h10 v10 h-10z M40 320 h10 v10 h-10z M104 300 h10 v10 h-10z"/>
+        <path d="M0 362 Q90 356 180 364 T360 360"/>
+        <path d="M10 388 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#3fa7d6"/>
+        <path d="M40 410 q30 -10 60 0 t60 0 t60 0 t60 0" stroke="#3fa7d6"/>
+      </g>
+      <text x="214" y="214" font-family="Caveat" font-size="22" fill="#1b1b1b">368 m!</text>
+      <path d="M210 208 q-8 -10 -4 -26" fill="none" stroke="#1b1b1b" stroke-width="2"/>
+    </svg>
+    <div class="ui">
+      <div class="kopf"><span>Kiez-Tiefe</span><span>Frage 4/7</span></div>
+      <h3>Nenne einen Bahnhof der <mark>U8</mark>.</h3>
+      <div class="feld">Hermannplatz</div>
+      <div class="knopf">Prüfen</div>
+    </div>
+  </div>
+  <figcaption><b><span class="nr">C</span>Handgezeichnet</b><span>Wie mit Filzstift ins Heft gemalt, leicht wackelige Linien, Textmarker. Persönlich und witzig. Schrift: Caveat.</span></figcaption>
+</figure>
+
+<figure class="d">
+  <div class="tel">
+    <svg class="bg" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="360" height="640" fill="#141924"/>
+      <g stroke="#232a3a" stroke-width="2" fill="none">
+        <path d="M-10 80 L370 140 M-10 200 L370 230 M-10 300 L370 290 M-10 380 L370 420 M40 -10 L90 660 M130 -10 L150 660 M230 -10 L210 660 M310 -10 L280 660"/>
+        <path d="M0 40 Q180 120 360 60 M60 0 Q120 300 30 640 M330 0 Q250 300 340 640" stroke="#1e2433" stroke-width="6"/>
+      </g>
+      <path d="M-10 250 C60 230 90 300 150 280 S240 200 300 240 S360 300 380 290" fill="none" stroke="#24456b" stroke-width="16" stroke-linecap="round"/>
+      <path d="M110 150 L200 130 L240 190 L215 260 L140 270 L100 210Z" fill="#ffb547" fill-opacity=".22" stroke="#ffb547" stroke-width="2.5"/>
+      <path d="M200 130 L290 120 L300 190 L240 190Z M100 210 L40 190 L60 120 L110 150Z M140 270 L215 260 L230 330 L150 340Z" fill="none" stroke="#2f374a" stroke-width="1.5"/>
+      <circle cx="170" cy="205" r="14" fill="#ffb547" fill-opacity=".25"/>
+      <circle cx="170" cy="205" r="6" fill="#ffb547" stroke="#141924" stroke-width="2"/>
+      <circle cx="250" cy="305" r="5" fill="#5ac8fa" stroke="#141924" stroke-width="2"/>
+      <text x="160" y="182" font-family="Outfit" font-size="13" fill="#e9edf5">Mitte</text>
+    </svg>
+    <div class="ui">
+      <div class="kopf"><span>Kiez-Tiefe · Frage 4/7</span><b>95 P.</b></div>
+      <h3>Nenne einen Bahnhof der U8.</h3>
+      <div class="feld">Hermannplatz</div>
+      <div class="knopf">Prüfen</div>
+    </div>
+  </div>
+  <figcaption><b><span class="nr">D</span>Karte im Mittelpunkt</b><span>Eine dunkle Stadtkarte füllt den ganzen Bildschirm, der gewählte Kiez leuchtet, die Fragen kommen von unten wie bei Google Maps. Schrift: Outfit.</span></figcaption>
+</figure>
+</main>
+<footer>Nur Skizzen. Die gewählte Richtung baue ich danach ins ganze Spiel ein, mit Hell- und Dunkel-Variante. Frühere Runden: <a href="runde1.html">Runde 1</a>.</footer>
+
+<script>
+{
+  // Isometrische Mini-Stadt: jede Box hat Dach, linke und rechte Seite
+  const svg = document.getElementById('iso');
+  const ox = 180, oy = 250, s = 16;
+  const P = (x, y, z) => [ox + (x - y) * s * 0.866, oy + (x + y) * s * 0.5 - z * s];
+  const pts = (a) => a.map((p) => p.join(',')).join(' ');
+  const box = (x, y, w, d, h, c) => {
+    const [top, links, rechts] = c;
+    return `<polygon points="${pts([P(x, y, h), P(x + w, y, h), P(x + w, y + d, h), P(x, y + d, h)])}" fill="${top}"/>` +
+      `<polygon points="${pts([P(x, y + d, 0), P(x + w, y + d, 0), P(x + w, y + d, h), P(x, y + d, h)])}" fill="${links}"/>` +
+      `<polygon points="${pts([P(x + w, y, 0), P(x + w, y + d, 0), P(x + w, y + d, h), P(x + w, y, h)])}" fill="${rechts}"/>`;
+  };
+  const haus = ['#ffffff', '#e3e7f5', '#c6cdea'], rot = ['#ff8a7a', '#e2604f', '#c24a3c'], gelb = ['#ffe08a', '#f5c64a', '#d9a72a'];
+  let out = `<defs><linearGradient id="himmelB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d8ff"/><stop offset="1" stop-color="#e9f4ff"/></linearGradient></defs>
+    <rect width="360" height="640" fill="url(#himmelB)"/>
+    <ellipse cx="90" cy="90" rx="34" ry="12" fill="#fff"/><ellipse cx="280" cy="60" rx="28" ry="10" fill="#fff"/>`;
+  out += box(-5, -5, 10, 10, 0.8, ['#8fd17a', '#5fa94c', '#4a8f3b']);
+  out += `<polygon points="${pts([P(-5, 1, 0.82), P(5, 1, 0.82), P(5, 2.6, 0.82), P(-5, 2.6, 0.82)])}" fill="#5ab4f0"/>`;
+  const blocks = [[-4.5, -4.5, 2, 2, 2.4, haus], [-2, -4.6, 1.6, 2, 3.4, rot], [2, -4.5, 2.2, 2, 1.8, haus], [-4.5, -1.8, 1.6, 2.2, 1.2, haus], [-4.6, 3.2, 2, 1.6, 2.2, gelb], [-1.8, 3.3, 2, 1.4, 1.4, haus], [1.8, 3.2, 2.6, 1.6, 2.8, haus]];
+  for (const [x, y, w, d, h, c] of blocks) out += box(x, y, w, d, h + 0.8, c);
+  out += box(0.4, -1.6, 0.5, 0.5, 9, ['#f4f4f8', '#d8dbe6', '#b9bdcc']);
+  const [kx, ky] = P(0.65, -1.35, 7.4);
+  out += `<circle cx="${kx}" cy="${ky}" r="17" fill="#d8dbe6"/><path d="M${kx - 17} ${ky} a17 17 0 0 1 17 -17 a17 17 0 0 0 -10 30 z" fill="#ffffff" opacity=".8"/><rect x="${kx - 17}" y="${ky - 1}" width="34" height="4" fill="#7b86a8"/>`;
+  const [ax, ay] = P(0.65, -1.35, 9);
+  out += `<rect x="${ax - 1.5}" y="${ay - 60}" width="3" height="60" fill="#e2604f"/><circle cx="${ax}" cy="${ay - 62}" r="3" fill="#e2604f"/>`;
+  for (const [x, y] of [[-3.6, 0.2], [3.6, -0.6], [-0.6, 2.9], [4, 2.9]]) { const [tx, ty] = P(x, y, 0.8); out += `<circle cx="${tx}" cy="${ty - 8}" r="8" fill="#4fa83d"/><rect x="${tx - 1.5}" y="${ty - 2}" width="3" height="5" fill="#7a5a3a"/>`; }
+  svg.innerHTML = out;
+}
+</script>
+</body>
+</html>
