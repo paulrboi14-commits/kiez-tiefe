@@ -1,0 +1,31 @@
+{
+ "quelle": "VBB-Fahrplandaten (GTFS), https://daten.berlin.de/datensaetze/vbb-fahrplandaten-gtfs, CC BY, VBB Verkehrsverbund Berlin-Brandenburg GmbH. Gelesen aus dem npm-Paket vbb-stations 8.31.0, das aus diesen GTFS-Daten gebaut ist. Koordinate = Mittel der Haltepunkte.",
+ "warum": "Die U6 ist seit November 2022 zwischen Kurt-Schumacher-Platz und Alt-Tegel wegen Bauarbeiten gesperrt (BVG, voraussichtlich bis 2027). OpenStreetMap zeigt die Linie, wie sie gerade fährt. Die 5 Bahnhöfe gibt es aber weiter.",
+ "halte": [
+  [
+   "Scharnweberstraße",
+   52.568,
+   13.3118
+  ],
+  [
+   "Otisstraße",
+   52.5697,
+   13.3007
+  ],
+  [
+   "Holzhauser Straße",
+   52.5761,
+   13.2948
+  ],
+  [
+   "Borsigwerke",
+   52.5826,
+   13.2898
+  ],
+  [
+   "Alt-Tegel",
+   52.5901,
+   13.2831
+  ]
+ ]
+}

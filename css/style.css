@@ -1,4 +1,4 @@
-/* Kiez-Tiefe: retro, aber modern. Pixel-Schrift für Titel und Zahlen, klare Schrift für Text,
+/* Wissenschacht: retro, aber modern. Pixel-Schrift für Titel und Zahlen, klare Schrift für Text,
    flache Farben, harte kleine Schatten. Dahinter läuft ruhig die Pixel-Stadt (szene.js). */
 :root {
   color-scheme: light;
@@ -9,10 +9,13 @@
   --teal: #1f8a8a;
   --teal-d: #136466;
   --red: #e0543a;
+  --red-t: #b93d28;   /* rote Schrift auf hellem Grund: mind. 4,5 : 1 */
+  --red-k: #c4432c;   /* roter Knopf mit weißer Schrift: 5 : 1 */
   --gold: #f5b62d;
   --kiez: #efe3c9;
   --wasser: #8fc6dc;
   --karte: rgba(255, 250, 241, .93);
+  --leiste: rgba(255, 250, 241, .97);
   --feld: #fff;
   --zart: #e5f4f2;
   --heute: #fff4d6;
@@ -26,9 +29,11 @@
 :root[data-thema=dunkel] {
   color-scheme: dark;
   --ink: #eef0f6;
+  --red-t: #ff7a5c;
   --muted: #a9b1c6;
   --line: #05070f;
   --karte: rgba(24, 28, 54, .92);
+  --leiste: rgba(24, 28, 54, .97);
   --feld: #2a3058;
   --zart: #1d3d45;
   --heute: #3a3550;
@@ -43,7 +48,7 @@
 }
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
-html { background: #151a3a; }
+html { background: #151a3a; overflow-x: hidden; }   /* Karten gleiten von rechts rein: nie seitlich scrollen (auch iOS) */
 body {
   margin: 0;
   min-height: 100dvh;
@@ -53,8 +58,8 @@ body {
   overflow-x: clip;
 }
 a { color: var(--teal-d); }
-h2, .score b, .strata b, .tier-big, #timer, .zwischen b, .archiv b { font-family: 'Space Grotesk', 'DM Sans', system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
-.logo { font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 20px; margin: 0 0 6px; letter-spacing: .5px; }
+h2, .score b, #i-antwort, .kacheln b, .tier-big, .timer-zahl, .zwischen b, .archiv b { font-family: 'Space Grotesk', 'DM Sans', system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.logo { font-family: 'Jersey 10', 'Pixelify Sans', monospace; font-weight: 400; font-size: 38px; margin: 0 0 6px; letter-spacing: .6px; line-height: .9; }
 .logo span { color: var(--red); }
 h2 { font-size: clamp(24px, 4.6vw, 36px); line-height: 1.12; margin: 0 0 10px; font-weight: 700; text-wrap: balance; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -67,7 +72,7 @@ h2 { font-size: clamp(24px, 4.6vw, 36px); line-height: 1.12; margin: 0 0 10px; f
   image-rendering: pixelated; image-rendering: crisp-edges;
 }
 
-main { max-width: 980px; margin: 12px auto 0; padding: 0 14px 24px; }
+main { max-width: 980px; margin: 12px auto 0; padding: 0 max(14px, env(safe-area-inset-right, 0px)) 24px max(14px, env(safe-area-inset-left, 0px)); }
 .screen {
   background: var(--karte);
   -webkit-backdrop-filter: blur(4px) saturate(1.1); backdrop-filter: blur(4px) saturate(1.1);
@@ -75,7 +80,7 @@ main { max-width: 980px; margin: 12px auto 0; padding: 0 14px 24px; }
   box-shadow: 6px 6px 0 var(--line);
   padding: clamp(18px, 4vw, 36px);
 }
-.label { color: var(--red); margin: 0 0 8px; font-weight: 600; display: flex; gap: 12px; justify-content: space-between; align-items: baseline; }
+.label { color: var(--red-t); margin: 0 0 8px; font-weight: 600; display: flex; gap: 12px; justify-content: space-between; align-items: baseline; }
 .label .stand { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .label span:empty { display: none; }
 .small { color: var(--muted); font-size: 15px; }
@@ -83,32 +88,61 @@ main { max-width: 980px; margin: 12px auto 0; padding: 0 14px 24px; }
 /* Übergänge: Karte gleitet rein, alte blendet weg */
 .rein { animation: rein .38s var(--weich) both; }
 .raus { animation: raus .16s ease-in both; }
+/* Bildschirme: die alte Karte gleitet nach links weg, die neue kommt weich von rechts */
+.screen.rein { animation: karte-rein .55s var(--weich) both; }
+.screen.raus { animation: karte-raus .24s cubic-bezier(.5, 0, .9, .4) both; }
+@keyframes karte-rein { from { opacity: 0; transform: translateX(34px) rotate(.6deg) scale(.985); } }
+/* nach dem Intro: die Startseite kommt von unten hoch, als läge sie unter der Erde */
+.screen.rein.hoch { animation: karte-hoch .8s var(--weich) both; }
+@keyframes karte-hoch { from { opacity: 0; transform: translateY(90px) scale(.96); } }
+@keyframes karte-raus { to { opacity: 0; transform: translateX(-30px) rotate(-.4deg) scale(.985); } }
 @keyframes rein { from { opacity: 0; transform: translateY(14px) scale(.99); } }
 @keyframes raus { to { opacity: 0; transform: translateY(-8px); } }
 
 /* Zwischenbild "Runde 3/7" */
+/* klein gehalten, damit man zwischen den Fragen die Stadt mit Fernsehturm sieht */
 .zwischen {
-  display: grid; place-items: center; gap: 4px; text-align: center;
-  min-height: 200px; max-width: 420px; margin: 12vh auto 0;
+  display: grid; place-items: center; gap: 2px; text-align: center;
+  width: fit-content; min-width: 230px; margin: 8vh auto 0;
 }
+.screen.zwischen { padding: 16px 34px 18px; }
 .zwischen b { font-size: clamp(34px, 8vw, 52px); }
-.zwischen span { color: var(--red); font-weight: 600; letter-spacing: .04em; }
+.zwischen.rein b { animation: zw-zahl .6s var(--weich) both; }
+.zwischen.rein span { animation: rein .5s var(--weich) .12s both; }
+@keyframes zw-zahl { from { opacity: 0; transform: scale(.7) translateY(10px); } 60% { transform: scale(1.06); } }
+.zwischen span { color: var(--red-t); font-weight: 600; letter-spacing: .04em; }
+/* kleiner Balken, der sich füllt, solange das Zwischenbild steht */
+.zw-lauf { display: block; position: relative; width: 140px; height: 4px; margin-top: 14px; border-radius: 99px; overflow: hidden; background: rgba(127, 127, 127, .22); }
+.zw-lauf::after { content: ''; position: absolute; inset: 0; background: var(--red); transform-origin: left; animation: zw-lauf var(--zw-dauer, 1.5s) linear both; }
+@keyframes zw-lauf { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .zw-lauf { display: none; } }
 
 /* Start */
+/* Kurze Punkte statt Fließtext, sie kommen nacheinander rein */
+.start-punkte { list-style: none; margin: 4px 0 14px; padding: 0; display: grid; gap: 7px; font-size: 17px; line-height: 1.35; }
+.start-punkte li { position: relative; padding-left: 22px; }
+.start-punkte li::before { content: ""; position: absolute; left: 2px; top: .42em; width: 9px; height: 9px; background: var(--gold); box-shadow: 2px 2px 0 var(--line); }
+.start-punkte li:last-child { font-weight: 700; }
+#screen-start.rein .start-punkte li { animation: punkt-rein .45s var(--weich) both; animation-delay: calc(350ms + var(--i, 0) * 420ms); }
+@keyframes punkt-rein { from { opacity: 0; transform: translateX(-12px); } }
+@media (prefers-reduced-motion: reduce) { #screen-start.rein .start-punkte li { animation: none; } }
 #screen-start { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; }
 .date { color: var(--teal-d); font-weight: 600; margin: 0 0 6px; }
-.strata { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.strata li {
-  display: flex; justify-content: space-between; gap: 10px; align-items: center;
-  padding: 8px 14px; border-radius: 8px; font-weight: 600; color: #fff;
-  animation: rein .4s var(--weich) both; animation-delay: calc(var(--i, 0) * 50ms);
+.vorschau { min-width: 0; }
+.vorschau .label { margin-bottom: 10px; }
+#vorschau-info { color: var(--muted); }
+/* Die 7 Fragen als verdeckte Karten: Rückseite wie eine Spielkarte */
+.kacheln { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.kacheln li {
+  position: relative; display: grid; grid-template-rows: auto auto 1fr; justify-items: center; align-content: center; text-align: center;
+  min-height: 92px; padding: 8px 6px 10px; border: 2px solid var(--line); border-radius: 10px; color: #14232f;
+  background: repeating-linear-gradient(135deg, #f5b62d 0 7px, #f0aa1f 7px 14px);
+  box-shadow: 3px 3px 0 var(--line); font-size: 13px; line-height: 1.25; font-weight: 600; hyphens: auto;
+  animation: rein .45s var(--weich) both; animation-delay: calc(120ms + var(--i, 0) * 60ms);
 }
-.strata li:nth-child(1) { background: #8ed1cc; color: #14232f; --i: 0; }
-.strata li:nth-child(2) { background: #4fb3b0; color: #14232f; --i: 1; }
-.strata li:nth-child(3) { background: #23908f; --i: 2; }
-.strata li:nth-child(4) { background: #1b6f7f; --i: 3; }
-.strata li:nth-child(5) { background: #194a66; --i: 4; }
-.strata li:nth-child(6) { background: #14232f; color: var(--gold); --i: 5; }
+.kacheln b { position: absolute; top: 4px; left: 7px; font-size: 13px; color: rgba(20, 35, 47, .65); }
+.kachel-zu { font: 700 38px/1 'Space Grotesk', 'DM Sans', sans-serif; }
+@media (hover: hover) { .kacheln li:hover { transform: rotate(-3deg) translateY(-2px); transition: transform .2s var(--weich); } }
 #played:empty { display: none; }
 
 /* Knöpfe */
@@ -121,29 +155,30 @@ button { cursor: pointer; box-shadow: 3px 3px 0 var(--line); transition: transfo
 button:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--line); }
 button:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--line); }
 button:disabled { opacity: .5; cursor: default; }
-.primary { background: var(--red); color: #fff; }
+.primary { background: var(--red-k); color: #fff; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-.pulsieren { animation: pulsieren 1.4s ease-in-out infinite; }
-@keyframes pulsieren { 50% { box-shadow: 3px 3px 0 var(--line), 0 0 0 6px rgba(245, 182, 45, .45); } }
 
 /* Archiv */
 .archiv { list-style: none; padding: 0; margin: 16px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
 .archiv li { animation: rein .35s var(--weich) both; animation-delay: calc(var(--i) * 35ms); }
 .archiv button { width: 100%; text-align: left; display: grid; gap: 2px; padding: 12px 14px; }
-.archiv button b { font-size: 20px; color: var(--red); }
+.archiv button b { font-size: 20px; color: var(--red-t); }
 .archiv button small { color: var(--muted); font-weight: 400; }
 .archiv button.heute { background: var(--heute); }
 
 /* Nenne-Runde */
 #answer-form { display: flex; gap: 10px; margin-top: 18px; }
 #answer { flex: 1; font-size: 20px; font-weight: 500; }
-#feedback { min-height: 1.6em; color: var(--red); font-weight: 600; margin: 10px 0 4px; }
+#feedback { min-height: 1.6em; color: var(--red-t); font-weight: 600; margin: 10px 0 4px; overflow-wrap: anywhere; }
 .wackeln { animation: wackeln .35s; }
 @keyframes wackeln { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 .timer { position: relative; height: 30px; border: 2px solid var(--line); border-radius: 99px; overflow: hidden; background: var(--feld); margin-top: 18px; }
-#timer-bar { position: absolute; inset: 0; background: var(--gold); transform-origin: left; transition: background .3s; }
-.timer.knapp #timer-bar { background: var(--red); }
-#timer { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 17px; font-weight: 700; }
+.timer-bar { position: absolute; inset: 0; background: var(--gold); transform-origin: left; transition: background .3s; }
+.timer.knapp .timer-bar { background: var(--red); }
+.timer-zahl { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 17px; font-weight: 700; }
+/* Bezirk- und Mal-Runden laufen auch auf Zeit: etwas schmaler, direkt über der Karte */
+.timer-karte { height: 24px; margin-top: 10px; }
+.timer-karte .timer-zahl { font-size: 15px; }
 
 /* Karte */
 #map { height: min(62vh, 560px); border: 2px solid var(--line); border-radius: 10px; margin-top: 14px;
@@ -154,6 +189,8 @@ button:disabled { opacity: .5; cursor: default; }
 .kiez { fill: var(--kiez); fill-opacity: 1; stroke: var(--kiez-rand); transition: fill .2s; cursor: pointer; }
 .kiez:hover { fill: var(--kiez-hover); }
 .kiez.on { fill: var(--gold); stroke: var(--ink); animation: leuchten 1.6s ease-in-out infinite; }
+/* Bezirks-Fragen: der ganze angetippte Bezirk leuchtet */
+.bezirk.on { fill: var(--gold); fill-opacity: .6; stroke: var(--ink); stroke-opacity: 1; }
 @keyframes leuchten {
   0%, 100% { filter: drop-shadow(0 0 3px rgba(245, 182, 45, .9)); }
   50% { filter: drop-shadow(0 0 12px rgba(245, 182, 45, 1)); }
@@ -170,19 +207,36 @@ button:disabled { opacity: .5; cursor: default; }
 .kiez-tip, .sol-tip { font-weight: 600; border: 2px solid var(--line); border-radius: 8px; box-shadow: 2px 2px 0 var(--line); }
 .sol-tip { background: var(--ink); color: #fff; }
 .map-buttons { justify-content: space-between; }
+/* Bestätigen/Weiter bleibt unten im Bild, auch wenn Karte oder Erklärung lang sind.
+   Scrollen braucht man nur noch für die Erklärung. */
+.knopf-leiste {
+  --rand: clamp(18px, 4vw, 36px);
+  position: sticky; bottom: 0; z-index: 5;
+  justify-content: flex-end;
+  margin: 16px calc(-1 * var(--rand)) calc(-1 * var(--rand));
+  padding: 14px var(--rand) calc(clamp(14px, 3vw, 22px) + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to bottom, transparent, var(--leiste) 14px);
+  border-radius: 0 0 var(--r) var(--r);
+}
+.map-buttons.knopf-leiste:not(:has(#bezirk-wahl[hidden])) { justify-content: space-between; }
+#map { isolation: isolate; }
 #karte-aufloesung { margin-top: 18px; }
+/* Nach dem Bohren wird zu den Punkten gescrollt: Platz lassen für die klebende Knopfleiste */
+.score { scroll-margin-top: 12px; scroll-margin-bottom: 130px; }
 #karte-aufloesung .score b { font-size: clamp(40px, 8vw, 56px); }
-.map-buttons:has(#bezirk-wahl[hidden]) { justify-content: flex-end; }
 
 /* Erklärung */
 .score { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
 .score b { font-size: clamp(48px, 10vw, 72px); color: var(--red); line-height: 1; animation: rein .5s var(--weich) both; }
+#i-antwort { font-size: clamp(24px, 5vw, 34px); font-weight: 700; line-height: 1.1; overflow-wrap: anywhere; animation: rein .5s var(--weich) .08s both; }
+#i-antwort:empty { display: none; }
+#karte-aufloesung #i-antwort { font-size: clamp(22px, 4.4vw, 30px); }
 #i-tier { background: var(--ink); color: var(--gold); padding: 4px 12px; border-radius: 8px; font-weight: 600; }
 #i-fix:empty { display: none; }
 .korrektur { display: inline-block; background: var(--zart); border: 2px dashed var(--teal); border-radius: 8px; padding: 4px 10px; font-size: 15px; }
 .korrektur s { color: var(--muted); }
-#feedback.vorschlag { color: var(--teal); }
-.vorschlag-knopf { font: inherit; color: var(--teal); background: var(--zart); border: 2px dashed var(--teal); border-radius: 8px; padding: 3px 10px; box-shadow: none; cursor: pointer; min-height: 0; animation: rein .25s var(--weich); }
+/* Korrektur vor dem Abgeben: kein Fehler, darum nicht rot */
+#feedback .vorschlag { color: var(--ink); font-weight: 500; }
 .insight { font-size: 18px; }
 .bars { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 6px; }
 .bars li { display: grid; grid-template-columns: minmax(90px, 30%) 1fr auto; gap: 10px; align-items: center; font-size: 15px; }
@@ -191,14 +245,43 @@ button:disabled { opacity: .5; cursor: default; }
 @keyframes wachsen { from { width: 0; } }
 .bars li.hl span { font-weight: 700; }
 .bars li.hl i { background: var(--red); }
+.bars small { font-size: 13px; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+/* „…“ zwischen den Top 5 und der eigenen Antwort weiter unten */
+.bars li.luecke { display: block; color: var(--muted); line-height: .6; padding-left: 2px; }
+/* rechte Spalte: Punkte, die diese Antwort gebracht hätte. Oben steht klein „Punkte“ drüber. */
+.bars.punkte li:not(.luecke) { grid-template-columns: minmax(90px, 30%) 1fr auto 2.6em; }
+.bars em { font-style: normal; font-size: 14px; font-weight: 700; color: var(--teal-d); justify-self: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bars li.hl em { color: inherit; }
+.bars li.kopf { margin-bottom: -4px; }
+.bars li.kopf em { font-size: 12px; font-weight: 500; color: var(--muted); }
 
 /* Ergebnis */
-.tier-big { font-size: clamp(26px, 6vw, 40px); color: var(--teal-d); margin: 0 0 10px; }
+.tier-big { font-size: clamp(26px, 6vw, 40px); color: var(--teal-d); margin: 0 0 10px; width: fit-content; }
+/* Ergebnis: der Titel kommt nach dem Hochzählen wie ein Stempel */
+#r-tier.wartet { opacity: 0; }
+/* Schaffst du mehr? Gleich unter dem Titel weiterspielen */
+.r-mehr { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; background: var(--heute); border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px 10px 14px; margin: 0 0 14px; transition: opacity .35s var(--weich), transform .35s var(--weich); }
+.r-mehr.wartet { opacity: 0; transform: translateY(8px); }
+.r-mehr-text { display: grid; gap: 2px; }
+.r-mehr-text b { font: 700 19px/1.2 'Space Grotesk', 'DM Sans', system-ui, sans-serif; }
+.r-mehr-text > span:not(.r-kacheln) { font-size: 14px; color: var(--muted); }
+.r-kacheln { display: flex; gap: 3px; margin-top: 4px; }
+.r-kacheln i { width: 12px; height: 12px; border: 2px solid var(--line); border-radius: 3px; background: var(--feld); }
+.r-kacheln i.an { background: var(--teal); }
+.r-kacheln i.jetzt { background: var(--red); }
+.r-mehr .primary { margin: 0; }
+@media (max-width: 520px) { .r-mehr .primary { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .r-mehr { transition: none; } }
+#r-tier.stempel { animation: stempel .45s cubic-bezier(.2, .9, .3, 1.15) both; }
+@keyframes stempel { from { opacity: 0; transform: scale(1.9) rotate(-7deg); } 55% { opacity: 1; transform: scale(.94) rotate(-1deg); } to { opacity: 1; transform: none; } }
 #r-rows { list-style: none; padding: 0; display: grid; gap: 4px; }
-#r-rows li { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; font-size: 15px; animation: rein .35s var(--weich) both; animation-delay: calc(var(--i) * 60ms); }
+#r-rows li { display: grid; grid-template-columns: 52px 46px 1fr; gap: 10px; align-items: center; font-size: 15px; animation: rein .35s var(--weich) both; animation-delay: calc(var(--i) * 60ms); }
+#r-rows li b { font: 700 21px/1 'Space Grotesk', 'DM Sans', system-ui, sans-serif; text-align: right; font-variant-numeric: tabular-nums; }
 #share-text { white-space: pre-wrap; background: var(--feld); border: 2px solid var(--line); border-radius: 10px; padding: 12px; font: 15px/1.5 'DM Sans', sans-serif; }
 
-footer { max-width: 980px; margin: 0 auto 30px; padding: 0 14px; }
+footer { max-width: 980px; margin: 0 auto calc(30px + env(safe-area-inset-bottom, 0px)); padding: 0 max(14px, env(safe-area-inset-right, 0px)) 0 max(14px, env(safe-area-inset-left, 0px)); }
+/* Zwischen den Fragen nur die Stadt zeigen: Info-Kasten kurz ausblenden */
+body.zwischenbild footer { opacity: 0; pointer-events: none; transition: opacity .2s; }
 footer details { background: var(--karte); border: 2px solid var(--line); border-radius: var(--r); padding: 10px 16px; font-size: 15px; }
 summary { cursor: pointer; font-weight: 600; }
 
@@ -206,13 +289,21 @@ summary { cursor: pointer; font-weight: 600; }
 @media (max-width: 680px) {
   body { font-size: 16px; }
   #screen-start { grid-template-columns: 1fr; gap: 18px; }
-  .strata li { padding: 6px 12px; font-size: 15px; }
+  .kacheln { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+  .kacheln li { min-height: 64px; padding: 6px 2px; }
+  .kachel-zu { font-size: 26px; }
+  .kacheln b { display: none; }
   #answer-form { flex-direction: column; }
   #map { height: 58vh; margin-left: -6px; margin-right: -6px; }
-  .map-buttons { position: sticky; bottom: 10px; }
-  .map-buttons button, .map-buttons select { flex: 1; }
+  /* Liste und Knopf in einer Zeile, damit die Karte mehr Platz hat */
+  .map-buttons.knopf-leiste { flex-wrap: nowrap; gap: 8px; }
+  #bezirk-wahl { flex: 1 1 0; min-width: 0; }
+  #bezirk-wahl select { width: 100%; min-width: 0; }
+  .map-buttons #confirm { flex: 0 0 auto; }
   .bars li { grid-template-columns: minmax(70px, 34%) 1fr auto; font-size: 14px; }
-  .buttons button { flex: 1; }
+  .bars.punkte li:not(.luecke) { grid-template-columns: minmax(70px, 32%) 1fr auto 2.4em; gap: 8px; }
+  .buttons button { flex: 1 1 auto; white-space: nowrap; }
+  #screen-result .buttons #share { flex-basis: 100%; }   /* Teilen groß oben, darunter Weiter und Alle Runden */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -221,12 +312,30 @@ summary { cursor: pointer; font-weight: 600; }
 
 /* Kein Fokus-Rahmen um geklickte Kieze (Tastatur-Fokus bleibt auf Buttons sichtbar) */
 .leaflet-interactive:focus { outline: none; }
+/* Tastatur: Fadenkreuz in der Mitte und ein kleiner Hinweis, nur sichtbar wenn die Karte per Tastatur fokussiert ist */
+#map:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+#map:focus-visible::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; z-index: 650; pointer-events: none;
+  border-radius: 50%; border: 2px solid #14232f; box-shadow: 0 0 0 2px #fff, inset 0 0 0 2px #fff;
+  background: linear-gradient(#14232f, #14232f) center / 2px 100% no-repeat, linear-gradient(#14232f, #14232f) center / 100% 2px no-repeat;
+}
+#map:focus-visible::before {
+  content: attr(data-tipp); position: absolute; left: 8px; top: 8px; z-index: 650; pointer-events: none;
+  background: #14232f; color: #fff; font: 600 13px 'DM Sans', system-ui, sans-serif; padding: 4px 8px; border-radius: 6px;
+}
 @media (max-width: 680px) {
   .leaflet-control-attribution { font-size: 9px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 }
 
 /* Malen auf der Karte */
 #karte-hinweis:empty { display: none; }
+/* „Bewertet nach: Datensatz“ unter jeder Frage */
+.bewertet { display: flex; gap: 8px; align-items: flex-start; width: fit-content; max-width: 100%; font-size: 14px; line-height: 1.35; color: var(--ink); background: var(--zart); border: 2px solid var(--teal); border-radius: 10px; padding: 6px 12px 6px 9px; margin: -4px 0 14px; }
+.bewertet svg { flex: none; margin-top: 1px; fill: none; stroke: var(--teal-d); stroke-width: 1.6; }
+.bewertet a { color: inherit; font-weight: 700; text-underline-offset: 2px; }
+.bewertet b { color: var(--teal-d); font-weight: 700; white-space: nowrap; }
+.bewertet:empty { display: none; }
+#karte-hinweis + .bewertet { margin-top: -2px; }
 #karte-hinweis { margin: -4px 0 10px; }
 .leaflet-container.malen { cursor: crosshair; touch-action: none; }
 .zeichnung { stroke: var(--red); stroke-linecap: round; stroke-linejoin: round; fill: none; }
@@ -238,20 +347,17 @@ summary { cursor: pointer; font-weight: 600; }
 #thema button[aria-pressed=true] { background: var(--ink); color: var(--card); }
 :root[data-thema=dunkel] #thema button[aria-pressed=true] { background: var(--gold); color: #14232f; }
 #thema button:hover:not([aria-pressed=true]) { transform: none; box-shadow: none; background: var(--zart); }
-:root[data-thema=dunkel] .strata li:nth-child(6) { background: #0b0f22; }
 :root[data-thema=dunkel] #i-tier, :root[data-thema=dunkel] .sol-tip { background: #0b0f22; }
 
 /* Intro */
 .intro-screen { max-width: 640px; margin-inline: auto; }
-.intro-screen .schritt { animation: rein .35s var(--weich) both; }
-.beispiel { list-style: none; padding: 0; margin: 14px 0; display: grid; gap: 8px; }
-.beispiel li { display: flex; justify-content: space-between; gap: 12px; background: var(--feld); border: 2px solid var(--line); border-radius: 10px; padding: 8px 12px; }
-.beispiel li:last-child { background: var(--zart); }
-.beispiel li > b { color: var(--red); white-space: nowrap; }
-.intro-nav { align-items: center; margin-top: 18px; }
-#intro-punkte { display: flex; gap: 6px; margin-right: auto; }
-#intro-punkte i { width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--line); }
-#intro-punkte i.an { background: var(--red); }
+.intro-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; }
+#intro-punkte { display: flex; gap: 2px; }
+#intro-punkte button { width: 28px; height: 28px; min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; display: grid; place-items: center; }
+#intro-punkte button::before { content: ''; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line); }
+#intro-punkte button[aria-current=true]::before { background: var(--red); }
+#intro-punkte button:hover:not(:disabled) { transform: none; box-shadow: none; }
+.intro-screen .label button.link { padding: 0; font-size: 15px; }
 button.link { background: none; border: 0; box-shadow: none; color: var(--teal-d); text-decoration: underline; padding: 6px 0; min-height: 0; font-weight: 600; }
 button.link:hover:not(:disabled) { transform: none; box-shadow: none; }
 #wie { margin-top: 10px; }
@@ -259,9 +365,32 @@ button.link:hover:not(:disabled) { transform: none; box-shadow: none; }
 /* Vergleich mit Freunden */
 #herausforderung:empty, #r-vergleich:empty { display: none; }
 #herausforderung, #r-vergleich { background: var(--zart); border: 2px dashed var(--teal); border-radius: 10px; padding: 8px 12px; }
-#r-rows.mit-vergleich li { grid-template-columns: 28px 1fr auto 3ch; }
+#r-rows.mit-vergleich li { grid-template-columns: 52px 46px 1fr 3ch; }
+@media (max-width: 520px) {
+  #r-rows li { grid-template-columns: 34px 44px 1fr; gap: 8px; }
+  #r-rows.mit-vergleich li { grid-template-columns: 34px 44px 1fr 3ch; }
+}
 #r-rows li small { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
 #r-name { width: 100%; max-width: 320px; margin: 4px 0 10px; }
+/* Ergebnis: was man in dieser Runde gelernt hat */
+/* „Was sagt das über Berlin?“: kleine Grafik nach jeder Runde, direkt unter „Schaffst du mehr?“ */
+.einsicht { background: var(--zart); border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px 10px; margin: 0 0 16px; box-shadow: 3px 3px 0 var(--line); animation: rein .45s var(--weich) .3s both; }
+.einsicht .label { margin: 0 0 6px; }
+.einsicht-text { font-size: 17px; line-height: 1.45; margin: 0 0 10px; }
+.einsicht-gruppen { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 4px 22px; }
+.einsicht-titel { font-size: 13px; font-weight: 600; color: var(--muted); margin: 4px 0 0; }
+.einsicht .bars { margin: 6px 0 8px; gap: 5px; }
+.einsicht .bars li { font-size: 14px; grid-template-columns: minmax(110px, 44%) 1fr auto; }
+/* Unter dem Logo: woraus das Spiel gebaut ist */
+.tagline { margin: -6px 0 12px; font-size: 15px; font-weight: 600; color: var(--teal-d); }
+.einsicht-grenze, .einsicht-quelle { font-size: 13px; line-height: 1.4; color: var(--muted); margin: 6px 0 0; }
+.einsicht-quelle a { color: inherit; }
+@media (prefers-reduced-motion: reduce) { .einsicht { animation: none; } }
+.gelernt { background: var(--zart); border: 2px solid var(--line); border-radius: 10px; padding: 10px 14px 12px; margin: 14px 0 16px; box-shadow: 3px 3px 0 var(--line); animation: rein .45s var(--weich) .5s both; }
+.gelernt .label { margin-bottom: 6px; }
+.gelernt ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 15px; line-height: 1.45; }
+.gelernt li b { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 1px; }
+@media (prefers-reduced-motion: reduce) { .gelernt { animation: none; } }
 label[for=r-name] { display: block; margin-top: 12px; }
 
 /* Handgezeichnetes Bild in der Ecke jeder Frage, leicht hinter dem Text */
@@ -272,14 +401,14 @@ label[for=r-name] { display: block; margin-top: 12px; }
   opacity: .9; transform: rotate(-4deg);
   -webkit-mask-image: linear-gradient(225deg, #000 45%, transparent 85%); mask-image: linear-gradient(225deg, #000 45%, transparent 85%);
 }
-.skizze svg { width: 100%; height: 100%; overflow: visible; }
-.skizze .farbe { opacity: .85; }
-.skizze .farbe .nt, .skizze .farbe .klar,
-.skizze .tinte .nf, .skizze .tinte .klar, .skizze .tinte text { display: none; }
-.skizze .tinte * { fill: none; stroke: #1b2430; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 1; stroke-dasharray: none; }
-.skizze .tinte .s { stroke-width: 1.3; opacity: .75; }
-.skizze .klar > :not(.klar) { display: none; }
-.skizze text { font-family: 'DM Sans', system-ui, sans-serif; }
+:is(.skizze, .wecker) svg { width: 100%; height: 100%; overflow: visible; }
+:is(.skizze, .wecker) .farbe { opacity: .85; }
+:is(.skizze, .wecker) .farbe .nt, :is(.skizze, .wecker) .farbe .klar,
+:is(.skizze, .wecker) .tinte .nf, :is(.skizze, .wecker) .tinte .klar, :is(.skizze, .wecker) .tinte text { display: none; }
+:is(.skizze, .wecker) .tinte * { fill: none; stroke: #1b2430; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 1; stroke-dasharray: none; }
+:is(.skizze, .wecker) .tinte .s { stroke-width: 1.3; opacity: .75; }
+:is(.skizze, .wecker) .klar > :not(.klar) { display: none; }
+:is(.skizze, .wecker) text { font-family: 'DM Sans', system-ui, sans-serif; }
 .skizze.neu { animation: skizze-rein .6s var(--weich) both; }
 @keyframes skizze-rein { from { opacity: 0; transform: rotate(-10deg) scale(.92); } }
 :root[data-thema=dunkel] .skizze { opacity: .75; }
@@ -318,7 +447,135 @@ label[for=r-name] { display: block; margin-top: 12px; }
 }
 .echt-marke b {
   position: absolute; top: 38px; left: 50%; transform: translateX(-50%); white-space: nowrap;
-  background: var(--red); color: #fff; padding: 2px 8px; border-radius: 6px; font: 700 14px 'Space Grotesk', system-ui, sans-serif;
+  background: var(--red-k); color: #fff; padding: 2px 8px; border-radius: 6px; font: 700 14px 'Space Grotesk', system-ui, sans-serif;
 }
 .regler-grenzen { display: flex; justify-content: space-between; margin: -22px 0 0; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
 #schaetzen-aufloesung { margin-top: 18px; }
+
+/* Karte ohne Hilfe: Fluss-Malen ohne Wasser, „leere Karte“ ohne Grenzen */
+#map.ohne-wasser .wasser { display: none; }
+#map.leer .bezirk { display: none; }
+#map.leer .kiez, #map.leer .kiez:hover, #map.leer .kiez.on { fill: var(--kiez); stroke: var(--kiez); animation: none; }
+#i-tier:empty { display: none; }
+
+/* Punkte pro Frage als kleiner Balken (statt Emoji-Quadraten) */
+.pegel { display: block; height: 8px; border-radius: 99px; background: rgba(127, 127, 127, .22); overflow: hidden; }
+.pegel i { display: block; height: 100%; width: var(--p); background: var(--teal); border-radius: inherit; animation: wachsen .7s var(--weich) both; animation-delay: calc(var(--i, 0) * 60ms + .15s); }
+.pegel.hoch i { background: var(--red); }
+/* Verlauf einer gespielten Runde: 7 kleine Säulen (Start und Archiv) */
+.verlauf { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; margin-left: 6px; vertical-align: -2px; }
+.verlauf i { display: block; width: 5px; height: max(2px, calc(var(--h) * 1%)); border-radius: 1px; background: var(--teal); }
+.verlauf i.hoch { background: var(--red); }
+
+/* Der Schacht: bohrt nach jeder Antwort weiter (js/schacht.js) */
+.schacht-box { margin: 0 0 16px; scroll-margin: 70px 0 100px; }
+.schacht { position: relative; height: 180px; border: 2px solid var(--line); border-radius: 10px; overflow: hidden; background: #2b1d16; box-shadow: 3px 3px 0 var(--line); cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.schacht canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.s-hud { position: absolute; left: 7px; top: 7px; display: grid; gap: 4px; justify-items: start; pointer-events: none; }
+.s-zaehler { display: flex; align-items: center; gap: 6px; background: #1b1e25; border-radius: 8px; padding: 4px 7px 4px 4px; box-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
+.s-klappen { display: flex; gap: 2px; }
+.s-klappen span { position: relative; width: 19px; height: 27px; background: #2c3039; border-radius: 4px; display: grid; place-items: center; color: #f4efe3; font: 700 18px/1 'Space Grotesk', sans-serif; }
+.s-klappen span::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: #15171c; }
+.s-zaehler small { color: #9aa3b5; font: 600 11px/1.1 'DM Sans', sans-serif; }
+.s-zaehler.fertig span { color: var(--gold); }
+.s-flap { display: flex; gap: 2px; background: #1b1e25; border-radius: 6px; padding: 3px; box-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
+.s-flap span { display: grid; place-items: center; width: 12px; height: 17px; background: #2c3039; border-radius: 2px; color: #f4efe3; font: 700 11px/1 'Space Grotesk', sans-serif; }
+.s-flap span.lz { background: transparent; width: 4px; }
+.s-flap.neu span { color: var(--gold); }
+.s-klappen .kipp, .s-flap .kipp { animation: s-kipp .08s linear; }
+@keyframes s-kipp { 50% { transform: scaleY(.12); filter: brightness(.5); } }
+.s-ton { position: absolute; right: 6px; top: 6px; width: 34px; height: 34px; border: 0; border-radius: 8px; background: rgba(27, 30, 37, .82); color: #f4efe3; display: grid; place-items: center; cursor: pointer; padding: 0; box-shadow: none; }
+.s-ton svg { width: 18px; height: 18px; }
+.s-ton[aria-pressed=false] { color: #9aa3b5; }
+.s-wie { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); background: #fffaf1; color: #14232f; border: 2px solid #14232f; border-radius: 8px; padding: 2px 10px; font: 700 14px 'Space Grotesk', sans-serif; opacity: 0; transition: opacity .2s; pointer-events: none; white-space: nowrap; }
+.schacht.wirbelt .s-wie { opacity: 1; animation: s-puls .4s ease-in-out infinite alternate; }
+@keyframes s-puls { to { transform: translateX(-50%) scale(1.07); } }
+.s-rekord { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%) rotate(-6deg); background: var(--red); color: #fff; border: 2px solid #14232f; border-radius: 10px; padding: 4px 12px; font: 700 20px 'Space Grotesk', sans-serif; box-shadow: 3px 3px 0 #14232f; opacity: 0; pointer-events: none; white-space: nowrap; }
+.s-rekord.da { animation: s-rekord 1.6s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes s-rekord { 0% { opacity: 0; transform: translate(-50%, -50%) rotate(-6deg) scale(.3); } 15% { opacity: 1; transform: translate(-50%, -50%) rotate(-6deg) scale(1.08); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -62%) rotate(-6deg) scale(1); } }
+.s-neu { margin: 10px 0 0; background: #1b1e25; color: #f4efe3; border-radius: 8px; padding: 7px 11px; font-size: 14px; line-height: 1.4; }
+.s-neu b { color: var(--gold); font-family: 'Space Grotesk', sans-serif; }
+.s-neu.da { animation: rein .45s var(--weich) both; }
+.s-naechste { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+.s-naechste:empty { display: none; }
+.s-naechste b { color: var(--ink); }
+.erkl-inhalt.wartet { visibility: hidden; }
+.erkl-inhalt.auf { animation: rein .4s var(--weich) both; }
+.erkl-inhalt.auf .score b { animation: s-knall .55s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes s-knall { from { opacity: 0; transform: scale(.35); } }
+@media (min-width: 760px) {
+  #erklaerung:has(> .schacht-box) { display: grid; grid-template-columns: minmax(230px, 290px) 1fr; gap: 0 26px; align-items: start; }
+  #erklaerung > .schacht-box { margin: 0; }
+  .schacht { height: 250px; }
+}
+/* Beim Bohren füllt der Schacht den ganzen Bildschirm, danach zieht er sich in den Kasten zurück */
+.s-platz { height: 180px; border-radius: 10px; background: #2b1d16; border: 2px solid var(--line); }
+.schacht.voll { position: fixed; inset: 0; z-index: 90; height: auto; border: 0; border-radius: 0; box-shadow: none; animation: s-voll .35s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes s-voll { from { opacity: 0; transform: scale(.94); } }
+.schacht.voll .s-hud { left: calc(16px + env(safe-area-inset-left, 0px)); top: calc(16px + env(safe-area-inset-top, 0px)); transform: scale(1.6); transform-origin: 0 0; }
+.schacht.voll .s-ton { right: calc(14px + env(safe-area-inset-right, 0px)); top: calc(14px + env(safe-area-inset-top, 0px)); width: 48px; height: 48px; border-radius: 12px; }
+.schacht.voll .s-ton svg { width: 26px; height: 26px; }
+.schacht.voll .s-wie { bottom: 14%; font-size: 24px; padding: 6px 20px; border-width: 3px; border-radius: 12px; }
+.schacht.voll .s-rekord { font-size: 34px; padding: 6px 20px; }
+.s-gross { position: absolute; left: 70%; top: 24%; transform: translate(-50%, -50%); color: #fff; font: 700 clamp(72px, 17vw, 150px)/1 'Space Grotesk', system-ui, sans-serif; letter-spacing: -.02em; text-shadow: 5px 5px 0 #14232f, -2px -2px 0 #14232f, 2px -2px 0 #14232f, -2px 2px 0 #14232f; opacity: 0; pointer-events: none; }
+.s-gross.hoch { color: var(--gold); }
+.s-gross.null { color: #c9c2b5; }
+.s-gross.da { animation: s-gross .55s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes s-gross { from { opacity: 0; transform: translate(-50%, -50%) scale(.3); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+.schacht:not(.voll) .s-gross { display: none; }
+@media (min-width: 760px) { .s-platz { height: 250px; } }
+
+/* am Ende der ganze Schacht */
+.r-schacht .schacht-box { margin: 16px 0 4px; max-width: 520px; }
+.r-schacht .schacht { height: 340px; }
+.schacht-box.ganz .s-wie, .schacht-box.ganz .s-rekord { display: none; }
+#r-schicht:empty { display: none; }
+@media (max-width: 600px) { .r-schacht .schacht { height: 300px; } }
+@media (prefers-reduced-motion: reduce) {
+  .s-klappen .kipp, .s-flap .kipp, .schacht.wirbelt .s-wie, .s-neu.da, .erkl-inhalt.auf, .erkl-inhalt.auf .score b, .schacht.voll, .s-gross.da { animation: none; }
+  .s-rekord.da { animation: none; opacity: 1; }
+}
+
+/* Ton-Knopf oben neben Hell/Auto/Dunkel */
+#oben { display: flex; gap: 8px; align-items: center; width: max-content; margin: calc(14px + env(safe-area-inset-top, 0px)) max(14px, calc((100% - 980px) / 2 + 14px), env(safe-area-inset-right, 0px)) -4px auto; position: relative; z-index: 2; }
+#oben #thema { margin: 0; }
+#ton-knopf { width: 38px; height: 38px; min-height: 0; padding: 0; border: 2px solid var(--line); border-radius: 50%; background: var(--karte); color: var(--ink); box-shadow: 3px 3px 0 var(--line); display: grid; place-items: center; }
+#ton-knopf svg { width: 18px; height: 18px; }
+#ton-knopf[aria-pressed=false] { color: var(--muted); }
+
+/* Wecker: taucht bei 5 Sekunden auf und klingelt */
+.timer-zeile { position: relative; }
+.wecker { display: none; position: absolute; right: -20px; top: 50%; width: 92px; height: 92px; margin-top: -60px; pointer-events: none; z-index: 2; transform-origin: 50% 70%; }
+.timer-zeile:has(.timer.knapp:not([hidden])) .wecker { display: block; animation: wecker-rein .3s var(--weich) both, klingeln 1s ease-in-out .3s infinite; }
+.timer-zeile:has(.timer.aus) .wecker { animation: none; }
+.timer.knapp .timer-zahl { right: 78px; }
+.timer-karte + .wecker { width: 76px; height: 76px; margin-top: -50px; }
+@media (max-width: 600px) { .wecker { width: 78px; height: 78px; margin-top: -52px; right: -12px; } .timer.knapp .timer-zahl { right: 66px; } }
+@keyframes klingeln { 0%, 45%, 100% { transform: rotate(0); } 5% { transform: rotate(-16deg); } 10% { transform: rotate(14deg); } 15% { transform: rotate(-12deg); } 20% { transform: rotate(10deg); } 25% { transform: rotate(-6deg); } 30% { transform: rotate(4deg); } }
+@keyframes wecker-rein { from { opacity: 0; transform: scale(.3) rotate(-30deg); } }
+
+/* Fragen: das Ziel ist markiert wie mit Textmarker */
+/* In den Hinweisen ist markiert, was Punkte bringt (wie in den Fragen) */
+:is(#hint, #karte-hinweis, #s-hinweis, #feedback .vorschlag) b { font-weight: 700; color: var(--ink); background: linear-gradient(transparent 42%, rgba(245, 182, 45, .6) 42%, rgba(245, 182, 45, .6) 94%, transparent 94%); padding: 0 3px; }
+h2 b { font-weight: inherit; background: linear-gradient(transparent 58%, rgba(245, 182, 45, .55) 58%, rgba(245, 182, 45, .55) 92%, transparent 92%); padding: 0 2px; }
+
+/* „So geht’s“: drei Folien zum Durchklicken oder Wischen, ohne eigene Animation */
+.karussell { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; margin-top: 4px; }
+.karussell::-webkit-scrollbar { display: none; }
+.folie { flex: 0 0 100%; scroll-snap-align: start; min-height: 220px; padding-right: 4px; }
+.folie h2 { margin: 0 0 8px; font: 700 clamp(25px, 6vw, 36px)/1.12 'Space Grotesk', 'DM Sans', system-ui, sans-serif; letter-spacing: -.01em; }
+.folie p { margin: 0; color: var(--muted); font-size: 17px; max-width: 34em; }
+.folie .arten { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.folie .arten span { border: 2px solid var(--line); border-radius: 99px; padding: 4px 12px; font-size: 14px; font-weight: 600; color: var(--ink); background: var(--karte); }
+.folie .beispiel { margin-top: 18px; max-width: 440px; }
+.folie .beispiel i { animation: none; min-width: 3px; }
+.schichten-mini { list-style: none; padding: 0; margin: 18px 0 0; max-width: 260px; border: 2px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 14px; font-weight: 600; }
+.schichten-mini li { padding: 5px 12px; color: #14232f; }
+.schichten-mini li:nth-child(1) { background: #b9bcc0; }
+.schichten-mini li:nth-child(2) { background: #c9a679; }
+.schichten-mini li:nth-child(3) { background: #a88c6b; }
+.schichten-mini li:nth-child(4) { background: #3a2c25; color: #f5e9d6; }
+@media (prefers-reduced-motion: reduce) {
+  .timer-zeile .wecker { animation: none !important; }
+}
+}

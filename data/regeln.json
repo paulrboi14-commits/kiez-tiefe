@@ -3,12 +3,12 @@
   "vornamen": {
    "titel": "Liste der häufigen Vornamen 2023",
    "url": "https://daten.berlin.de/datensaetze/liste-der-h-ufigen-vornamen-2023",
-   "lizenz": "CC BY"
+   "lizenz": "CC BY 3.0 DE, BerlinOnline GmbH auf Basis von Daten des LABO Berlin"
   },
   "badestellen": {
    "titel": "Liste der Badestellen (LAGeSo)",
    "url": "https://daten.berlin.de/datensaetze/liste-der-badestellen-opendata-1568631",
-   "lizenz": "CC BY"
+   "lizenz": "CC BY, Landesamt für Gesundheit und Soziales (LAGeSo)"
   },
   "baeume": {
    "titel": "Baumbestand Berlin, Straßenbäume",
@@ -33,12 +33,12 @@
   "weihnachtsmaerkte": {
    "titel": "Berliner und Brandenburger Weihnachtsmärkte",
    "url": "https://daten.berlin.de/datensaetze/simple_search_wwwberlindesenwebservicemaerktefesteweihnachtsmaerkte",
-   "lizenz": "CC BY"
+   "lizenz": "CC BY, Senatsverwaltung für Wirtschaft, Energie und Betriebe"
   },
   "ubahn": {
    "titel": "U-Bahn-Linien in OpenStreetMap",
    "url": "https://www.openstreetmap.org/copyright",
-   "lizenz": "© OpenStreetMap-Mitwirkende, ODbL"
+   "lizenz": "© OpenStreetMap-Mitwirkende, ODbL. U6 Nord: VBB-Fahrplandaten, CC BY, VBB Verkehrsverbund Berlin-Brandenburg GmbH"
   },
   "osm": {
    "titel": "OpenStreetMap",

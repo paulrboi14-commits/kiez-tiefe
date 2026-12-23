@@ -1,0 +1,13 @@
+{
+  "name": "wissenschacht-tests",
+  "private": true,
+  "description": "Automatische Tests für Wissenschacht: alle Runden per Tastatur und Randfälle",
+  "scripts": {
+    "test": "node alle-runden.mjs && node randfaelle.mjs",
+    "alle-runden": "node alle-runden.mjs",
+    "randfaelle": "node randfaelle.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

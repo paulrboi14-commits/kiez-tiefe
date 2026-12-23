@@ -1,0 +1,10 @@
+# Abhängigkeiten der Tests
+tests/node_modules/
+
+# Entwürfe und alte Bildschirmfotos, nicht Teil des Spiels
+design-vorschlaege/
+ubahn-vorschlaege/
+screenshots/
+
+# Tag auf der U-Bahn-Tür: Herkunft noch nicht geklärt, darum nicht öffentlich. Ohne Datei fährt der Zug ohne Tag.
+img/tag-siam.png

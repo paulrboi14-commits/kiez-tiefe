@@ -152,6 +152,11 @@ FARBEN = {"U1": "#7dad4c", "U2": "#da421e", "U3": "#16683d", "U4": "#f0d722", "U
 ub = json.loads((RAW / "ubahn_osm.json").read_text(encoding="utf-8"))
 linien = {ref: {"farbe": FARBEN[ref], "halte": [[n, lat, lon] for n, lat, lon in halte]}
           for ref, halte in sorted(ub.items())}
+# U6 Nord (Kurt-Schumacher-Platz bis Alt-Tegel): wegen Bauarbeiten gesperrt, darum nicht in OSM.
+# Die 5 Bahnhöfe kommen aus den VBB-Fahrplandaten (daten.berlin.de) und werden als gesperrt markiert.
+nord = json.loads((RAW / "vbb_u6_nord.json").read_text(encoding="utf-8"))
+linien["U6"]["halte"] += [[n, lat, lon] for n, lat, lon in nord["halte"]]
+linien["U6"]["gesperrt"] = [n for n, _, _ in nord["halte"]]
 # Bahnhöfe: Name -> Linien, Koordinate (Mittel aller Linien), Bezirk
 bf = {}
 for ref, l in linien.items():

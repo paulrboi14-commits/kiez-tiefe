@@ -1,38 +1,37 @@
 {
-  "start": "2026-12-14",
-  "hinweis": "Jede Ausgabe hat 7 Runden im Wechsel aus Nenne- und Karten-Runden, manche mit einer Schätz-Runde (Regler). Ausgabe des Tages = (Tage seit start) modulo Anzahl + 1.",
+  "hinweis": "Runde 1 ist der Einstieg mit den besten Fragen, sie kommt immer zuerst. Die anderen Runden zeigen, wie es weitergeht (später zum Beispiel jeden Tag eine neue). Jede Runde hat 7 Fragen aus Nenne-, Karten- und Schätz-Runden.",
   "ausgaben": [
     { "nr": 1, "titel": "Der Einstieg", "runden": [
-      {"art": "name", "b": "T"},
-      {"art": "ortsteil_finden", "name": "Kreuzberg"},
-      {"art": "ubahn", "linie": "U8"},
-      {"art": "rang", "daten": "clubs", "ersatz": {"art": "rang", "daten": "baeume"}},
-      {"art": "baum"},
-      {"art": "mauer"},
-      {"art": "gewaesser", "typ": "S"}
-    ] },
-    { "nr": 2, "titel": "Nass und grün", "runden": [
-      {"art": "schaetzen", "was": "baeume"},
-      {"art": "see_finden", "name": "Großer Müggelsee"},
       {"art": "ortsteil"},
       {"art": "fluss_malen", "name": "Spree"},
-      {"art": "badesee"},
-      {"art": "kreis", "daten": "baeume"},
-      {"art": "name", "b": "M", "g": "w"}
+      {"art": "name", "b": "T"},
+      {"art": "rang", "daten": "clubs", "ersatz": {"art": "rang", "daten": "baeume"}},
+      {"art": "endstation"},
+      {"art": "rang", "daten": "bahnhoefe", "richtung": "min"},
+      {"art": "schaetzen", "was": "baeume"}
+    ] },
+    { "nr": 2, "titel": "Querbeet", "runden": [
+      {"art": "name", "b": "J"},
+      {"art": "rang", "daten": "doener", "ersatz": {"art": "rang", "daten": "bahnhoefe"}},
+      {"art": "baum"},
+      {"art": "ortsteil_malen", "name": "Prenzlauer Berg"},
+      {"art": "ubahn", "linie": "U8"},
+      {"art": "gewaesser", "typ": "F"},
+      {"art": "schaetzen", "was": "mueggelsee"}
     ] },
     { "nr": 3, "titel": "Unterm Asphalt", "runden": [
       {"art": "ubahn", "linie": "U2"},
       {"art": "bahnhof_finden", "name": "Hermannplatz"},
-      {"art": "name", "b": "J"},
-      {"art": "rang", "daten": "doener", "ersatz": {"art": "rang", "daten": "bahnhoefe"}},
+      {"art": "name", "b": "M", "g": "w"},
+      {"art": "ortsteil_finden", "name": "Kreuzberg"},
       {"art": "ortsteil", "bezirk": "Pankow"},
-      {"art": "ortsteil_finden", "name": "Prenzlauer Berg"},
+      {"art": "kreis", "daten": "baeume"},
       {"art": "baum"}
     ] },
     { "nr": 4, "titel": "Ostwärts", "runden": [
-      {"art": "schaetzen", "was": "mueggelsee"},
+      {"art": "see_finden", "name": "Großer Müggelsee"},
       {"art": "ortsteil_finden", "name": "Friedrichshain"},
-      {"art": "endstation"},
+      {"art": "ortsteil"},
       {"art": "mauer"},
       {"art": "gewaesser", "typ": "F"},
       {"art": "see_finden", "name": "Rummelsburger See"},
@@ -44,7 +43,7 @@
       {"art": "name", "b": "K"},
       {"art": "bahnhof_finden", "name": "Olympia-Stadion"},
       {"art": "ortsteil", "bezirk": "Spandau"},
-      {"art": "badestelle", "name": "Wannsee, Strandbad"},
+      {"art": "badesee"},
       {"art": "name", "b": "E"}
     ] },
     { "nr": 6, "titel": "Ab ins Wasser", "runden": [
@@ -58,11 +57,11 @@
     ] },
     { "nr": 7, "titel": "Nachtschicht", "runden": [
       {"art": "name", "b": "N"},
-      {"art": "rang", "daten": "clubs", "ersatz": {"art": "rang", "daten": "bahnhoefe"}},
+      {"art": "rang", "daten": "bahnhoefe"},
       {"art": "ubahn", "linie": "U9"},
-      {"art": "bahnhof_finden", "name": "Kottbusser Tor"},
+      {"art": "bahnhof_finden", "name": "Schlesisches Tor"},
       {"art": "baum"},
-      {"art": "ortsteil_finden", "name": "Wedding"},
+      {"art": "ortsteil_malen", "name": "Wedding"},
       {"art": "schaetzen", "was": "ortsteile"}
     ] },
     { "nr": 8, "titel": "Weihnachtskiez", "runden": [
@@ -81,15 +80,15 @@
       {"art": "ortsteil_finden", "name": "Tempelhof"},
       {"art": "endstation"},
       {"art": "see_finden", "name": "Großer Wannsee"},
-      {"art": "gewaesser", "typ": "F"}
+      {"art": "bahnhof_finden", "name": "Kottbusser Tor"}
     ] },
     { "nr": 10, "titel": "Stadtrand", "runden": [
-      {"art": "ortsteil"},
+      {"art": "ortsteil", "bezirk": "Reinickendorf"},
       {"art": "bahnhof_finden", "name": "Hönow"},
       {"art": "name", "b": "P"},
-      {"art": "rang", "daten": "bahnhoefe", "richtung": "min"},
+      {"art": "badestelle", "name": "Wannsee, Strandbad"},
       {"art": "ubahn", "linie": "U4"},
-      {"art": "ortsteil_finden", "name": "Köpenick"},
+      {"art": "ortsteil_malen", "name": "Köpenick"},
       {"art": "schaetzen", "was": "u7"}
     ] },
     { "nr": 11, "titel": "Döner und Dämmerung", "runden": [
@@ -104,7 +103,7 @@
     { "nr": 12, "titel": "Für Profis", "runden": [
       {"art": "name", "b": "D"},
       {"art": "bahnhof_finden", "name": "Warschauer Straße"},
-      {"art": "ortsteil", "bezirk": "Reinickendorf"},
+      {"art": "mauer"},
       {"art": "fluss_malen", "name": "Panke"},
       {"art": "gewaesser"},
       {"art": "rang", "daten": "baeume", "richtung": "min"},

@@ -235,6 +235,21 @@ const Skizzen = (() => {
       ${schraffur(126, 64, 26, 70, 6)}
       <circle cx="120" cy="90" r="13" fill="#fff"/>
       <ellipse class="nf" cx="106" cy="72" rx="8" ry="5" fill="#fff" opacity=".5"/>`),
+
+    // ---- Wecker mit zwei Glocken, klingelt in den letzten 5 Sekunden ----
+    wecker: `${schatten(120, 224, 60)}
+      <path d="M78 196 l-18 24 M162 196 l18 24" stroke="#3b434c" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <g transform="rotate(-30 70 64)"><path d="M38 80 c0 -24 14 -38 32 -38 c18 0 32 14 32 38 z" fill="#f5b62d"/><path class="nf" d="M48 74 c2 -14 10 -22 20 -24" stroke="#fff3c4" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="70" cy="38" r="6" fill="#3b434c"/></g>
+      <g transform="rotate(30 170 64)"><path d="M138 80 c0 -24 14 -38 32 -38 c18 0 32 14 32 38 z" fill="#f5b62d"/><path class="nf" d="M148 74 c2 -14 10 -22 20 -24" stroke="#fff3c4" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="170" cy="38" r="6" fill="#3b434c"/></g>
+      <path d="M120 58 v-22 M106 36 h28" stroke="#3b434c" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <circle cx="120" cy="134" r="76" fill="#e0543a"/>
+      <path class="nf" d="M66 110 c10 -34 40 -50 70 -48" stroke="#ff9b84" stroke-width="10" fill="none" stroke-linecap="round" opacity=".8"/>
+      <path class="nt s" d="M176 172 l8 -8 M168 184 l10 -10 M156 194 l12 -12 M142 202 l12 -12"/>
+      <circle cx="120" cy="134" r="57" fill="#fffaf1"/>
+      <path class="nt s" d="M120 84 v9 M120 175 v9 M70 134 h9 M161 134 h9 M95 91 l4 7 M145 91 l-4 7 M95 177 l4 -7 M145 177 l-4 -7 M77 109 l7 4 M163 109 l-7 4 M77 159 l7 -4 M163 159 l-7 -4"/>
+      <path d="M120 134 l-4 -40 M120 134 l30 16" stroke="#14232f" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <circle cx="120" cy="134" r="7" fill="#14232f"/>
+      <path class="nt" d="M24 70 l-16 -6 M22 96 l-18 2 M30 46 l-12 -12 M216 70 l16 -6 M218 96 l18 2 M210 46 l12 -12"/>`,
   };
 
   // Welches Bild zu welcher Frage gehört
@@ -253,7 +268,7 @@ const Skizzen = (() => {
       case 'ortsteil_finden': return S.nadel;
       case 'mauer': return S.mauer;
       case 'markt': return S.markt;
-      case 'fluss_malen': return S.malen;
+      case 'fluss_malen': case 'ortsteil_malen': return S.malen;
       case 'kreis': return d === 'clubs' ? S.club : d === 'doener' ? S.doener : S.kreis;
       case 'rang': return { clubs: S.club, doener: S.doener, bahnhoefe: ubahn({ name: 'Bahnhof' }), badestellen: S.sprung, weihnachtsmaerkte: S.markt }[d] || S.baum;
       case 'schaetzen': return { baeume: S.baum, linden: S.baum, mueggelsee: S.sprung, u7: linienBild('U7'), maerkte: S.markt, badestellen: S.sprung, ortsteile: S.nadel }[spec.was] || S.turm;
@@ -293,5 +308,5 @@ const Skizzen = (() => {
     }
   }
 
-  return { setze, svg, filterEinsetzen, alle: { ...S, ubahn: ubahn({ name: 'Alexanderplatz' }), ubahnLinie: ubahn({ linie: 'U8', farbe: '#224f86' }) } };
+  return { setze, svg, fuer, filterEinsetzen, alle: { ...S, ubahn: ubahn({ name: 'Alexanderplatz' }), ubahnLinie: ubahn({ linie: 'U8', farbe: '#224f86' }) } };
 })();

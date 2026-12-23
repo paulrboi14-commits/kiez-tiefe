@@ -1,13 +1,14 @@
 // Karten-Runden: Leaflet-Karte mit allen 97 Ortsteilen (Kiezen), Seen und Flüssen
 // und den Bezirksgrenzen. Ein Kiez leuchtet beim Antippen. Ohne Kartenkacheln,
-// damit das Spiel ohne fremde Server läuft (nur Leaflet kommt von cdnjs).
+// damit das Spiel ohne fremde Server läuft (Leaflet liegt in vendor/).
 
 const GameMap = (() => {
-  let map, kiezLayer, wasserLayer, bezirkLayer, markLayer, guess, onPick, picked, showNames = true;
+  let map, kiezLayer, bezirkLayer, markLayer, guess, onPick, picked, showNames = true, ganzerBezirk = false;
 
   function init(elementId, ortsteile, gewaesser, bezirke) {
     map = L.map(elementId, { zoomSnap: 0.25, maxBounds: [[52.25, 12.95], [52.75, 13.95]], zoomControl: false });
-    L.control.zoom({ position: 'bottomright' }).addTo(map);
+    // Zoom oben rechts: unten liegt auf dem Handy die feste Leiste mit „Bestätigen“ darüber
+    L.control.zoom({ position: 'topright' }).addTo(map);
     map.attributionControl.setPrefix(false);
     map.attributionControl.addAttribution('Geoportal Berlin · © OpenStreetMap-Mitwirkende');
 
@@ -20,10 +21,40 @@ const GameMap = (() => {
       },
     }).addTo(map);
     // Wasser liegt über den Kiezen, lässt Klicks aber durch
-    wasserLayer = L.geoJSON(gewaesser, { style: { className: 'wasser', weight: 0.8 }, interactive: false }).addTo(map);
+    L.geoJSON(gewaesser, { style: { className: 'wasser', weight: 0.8 }, interactive: false }).addTo(map);
     bezirkLayer = L.geoJSON(bezirke, { style: { className: 'bezirk', weight: 2.2, fill: false }, interactive: false }).addTo(map);
     markLayer = L.layerGroup().addTo(map);
+    map.getContainer().addEventListener('keydown', taste);
+    map.getContainer().dataset.tipp = t('karte_tasten');
     reset();
+  }
+
+  // Tastatur: Pfeiltasten verschieben, + und - zoomen (macht Leaflet), Enter oder Leertaste setzt den Punkt
+  // im Fadenkreuz in der Mitte. Beim Malen setzt die Leertaste einen Punkt der Linie, Enter schließt sie ab.
+  function taste(e) {
+    if (e.target !== map.getContainer() || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    const m = map.getCenter();
+    if (malen) {
+      if (e.key === ' ' || !malen.linie) {
+        if (!malen.linie) { markLayer.clearLayers(); malen.punkte = []; malen.linie = L.polyline([], { className: 'zeichnung', weight: 4, interactive: false }).addTo(markLayer); }
+        malen.punkte.push(m); malen.linie.addLatLng(m);
+        if (malen.punkte.length === 1) L.circleMarker(m, { radius: 3, className: 'pin', weight: 2 }).addTo(markLayer);
+      } else {
+        const pk = malen.punkte;
+        if (pk.length >= 2) malen.cb(pk.length > 3 ? pk.slice() : verdichten(pk.map((q) => [q.lng, q.lat]), 0.05).concat(pk.at(-1)).map((q) => L.latLng(q.lat, q.lng)));
+        malen.linie = null;
+      }
+      return;
+    }
+    if (!onPick) return;
+    let layer = null;
+    kiezLayer.eachLayer((l) => {
+      const g = l.feature.geometry, polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+      if (!layer && polys.some((r) => insideRing(m, r[0]))) layer = l;
+    });
+    pick(m, layer);
   }
 
   function setPicked(layer) {
@@ -36,20 +67,31 @@ const GameMap = (() => {
   }
 
   // Neue Runde: Pins löschen, ganze Stadt zeigen. namen=false versteckt die Kiez-Namen.
-  function reset(callback, namen = true) {
+  // bezirk=true: Bei Bezirks-Fragen leuchtet beim Antippen der ganze Bezirk, nicht nur der Ortsteil.
+  function reset(callback, namen = true, bezirk = false) {
     zeichnenAus();
     onPick = callback;
+    ganzerBezirk = bezirk;
     guess = null;
     showNames = namen;
     setPicked(null);
     markLayer.clearLayers();
     map.invalidateSize();
+    map.setMinZoom(0);
     map.fitBounds(kiezLayer.getBounds(), { padding: [4, 4] });
+    // Rauszoomen über die ganze Stadt hinaus bringt nichts (Mausrad machte Berlin briefmarkenklein)
+    map.setMinZoom(map.getZoom());
+    // Die 97 Ortsteile sollen keine 97 Tab-Stopps sein: die Karte selbst ist per Tastatur bedienbar (taste)
+    kiezLayer.eachLayer((l) => l.getElement()?.setAttribute('tabindex', '-1'));
   }
 
   function pick(latlng, layer) {
     if (!onPick) return;
     guess = latlng;
+    if (ganzerBezirk) {
+      const name = bezirkAt(latlng);
+      layer = bezirkLayer.getLayers().find((x) => x.feature.properties.name === name) || null;
+    }
     setPicked(layer);
     markLayer.clearLayers();
     L.circleMarker(latlng, { radius: 7, className: 'pin', weight: 3 }).addTo(markLayer);
@@ -59,7 +101,10 @@ const GameMap = (() => {
   // Auswahl per Liste (Tastatur, Screenreader): Mitte des Bezirks
   function pickBezirk(name) {
     const l = bezirkLayer.getLayers().find((x) => x.feature.properties.name === name);
-    if (l) pick(l.getBounds().getCenter(), null);
+    if (!l) return;
+    // Nicht die Mitte des Rahmens: die kann bei krummen Bezirken draußen liegen
+    const m = flaechenMitte(l.feature.geometry);
+    pick(L.latLng(m.lat, m.lng), l);
   }
 
   // ----- Malen: Linie oder Kreis mit Maus oder Finger -----
@@ -73,6 +118,7 @@ const GameMap = (() => {
     map.doubleClickZoom.disable();
     const el = map.getContainer();
     el.classList.add('malen');
+    el.dataset.tipp = t('karte_tasten_malen');
     malen = { cb, punkte: [], linie: null, zeiger: new Set() };
     el.addEventListener('pointerdown', runter);
     el.addEventListener('pointermove', ziehen);
@@ -84,6 +130,7 @@ const GameMap = (() => {
     if (!malen) return;
     const el = map.getContainer();
     el.classList.remove('malen');
+    el.dataset.tipp = t('karte_tasten');
     el.removeEventListener('pointerdown', runter);
     el.removeEventListener('pointermove', ziehen);
     el.removeEventListener('pointerup', hoch);
@@ -119,6 +166,12 @@ const GameMap = (() => {
     malen.linie = null;
   }
 
+  // Eine Linie, die gerade noch gemalt wird, zählt noch (z. B. wenn die Zeit abläuft)
+  function strichAbschliessen() {
+    if (malen?.linie && malen.punkte.length > 3) malen.cb(malen.punkte.slice());
+    if (malen) malen.linie = null;
+  }
+
   // Lösung zeigen und Malen beenden
   function zeigeZeichnungLoesung() {
     zeichnenAus();
@@ -140,11 +193,26 @@ const GameMap = (() => {
   function linienAbstand(punkte, geometry) {
     const polys = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
     const gemalt = verdichten(punkte.map((p) => [p.lng, p.lat]));
-    if (!gemalt.length) return Infinity;
+    if (!gemalt.length) return { km: Infinity };
     const genau = gemalt.reduce((s, p) => s + distanceToArea(p, geometry), 0) / gemalt.length;
     const ziel = polys.flatMap((rings) => verdichten(rings[0], 0.3));
     const linie = [gemalt.map((p) => [p.lng, p.lat])];
     const abdeckung = ziel.reduce((s, p) => s + distanceToLines(p, linie), 0) / ziel.length;
+    return { km: (genau + abdeckung) / 2, genau, abdeckung };
+  }
+
+  // Wie gut passt ein gemalter Umriss zur Grenze einer Fläche (z. B. Wedding)?
+  // Mittel aus: wie weit die gemalten Punkte von der Grenze weg sind, und wie weit die Grenze vom Umriss weg ist.
+  function umrissAbstand(punkte, geometry) {
+    const polys = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+    const linie = punkte.map((p) => [p.lng, p.lat]);
+    linie.push(linie[0]);                       // Anfang und Ende verbinden
+    const gemalt = verdichten(linie);
+    if (!gemalt.length) return { km: Infinity };
+    const raender = polys.map((rings) => rings[0]);
+    const genau = gemalt.reduce((s, p) => s + distanceToLines(p, raender), 0) / gemalt.length;
+    const ziel = raender.flatMap((r) => verdichten(r, 0.2));
+    const abdeckung = ziel.reduce((s, p) => s + distanceToLines(p, [linie]), 0) / ziel.length;
     return { km: (genau + abdeckung) / 2, genau, abdeckung };
   }
 
@@ -189,17 +257,62 @@ const GameMap = (() => {
     return hit;
   }
 
+  // Liegt der Punkt wirklich in der (Multi-)Fläche? (Löcher zählen nicht)
+  function innen(p, geometry) {
+    const polys = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+    return polys.some((rings) => insideRing(p, rings[0]) && !rings.slice(1).some((h) => insideRing(p, h)));
+  }
+
   // Abstand zu einer (Multi-)Fläche in km: 0, wenn der Punkt drin liegt (oder fast: die Ränder sind vereinfacht)
   function distanceToArea(p, geometry) {
     const polys = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
-    if (polys.some((rings) => insideRing(p, rings[0]) && !rings.slice(1).some((h) => insideRing(p, h)))) return 0;
+    if (innen(p, geometry)) return 0;
     const d = distanceToLines(p, polys.flat());
     return d < 0.15 ? 0 : d;
   }
 
+  // Mitte einer Fläche: der Punkt, der am weitesten vom Rand weg liegt (für das Namensschild).
+  // Bei krummen Formen (z. B. Wannsee) liegt er anders als der Schwerpunkt immer in der Fläche.
+  const mitten = new WeakMap();
+  function flaechenMitte(geometry) {
+    if (mitten.has(geometry)) return mitten.get(geometry);
+    const kx = 67.8, ky = 111.2;
+    const flaeche = (ring) => Math.abs(ring.reduce((s, [x1, y1], i) => {
+      const [x2, y2] = ring[(i + 1) % ring.length];
+      return s + (x1 * y2 - x2 * y1);
+    }, 0)) / 2 * kx * ky;
+    const polys = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+    const { rings, km2 } = polys
+      .map((r) => ({ rings: r, km2: flaeche(r[0]) - r.slice(1).reduce((s, h) => s + flaeche(h), 0) }))
+      .sort((a, b) => b.km2 - a.km2)[0];
+    const drin = (p) => insideRing(p, rings[0]) && !rings.slice(1).some((h) => insideRing(p, h));
+    const xs = rings[0].map((c) => c[0]), ys = rings[0].map((c) => c[1]);
+    let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    let best = null, bestD = -1;
+    // grob suchen, dann zweimal enger um den besten Punkt
+    for (let runde = 0; runde < 3; runde++) {
+      const n = 24;
+      for (let i = 0; i <= n; i++) {
+        for (let j = 0; j <= n; j++) {
+          const p = { lng: x0 + ((x1 - x0) * i) / n, lat: y0 + ((y1 - y0) * j) / n };
+          if (!drin(p)) continue;
+          const d = distanceToLines(p, rings);
+          if (d > bestD) { bestD = d; best = p; }
+        }
+      }
+      if (!best) break;
+      const wx = (x1 - x0) / 6, wy = (y1 - y0) / 6;
+      x0 = best.lng - wx; x1 = best.lng + wx; y0 = best.lat - wy; y1 = best.lat + wy;
+    }
+    if (!best) best = { lng: (Math.min(...xs) + Math.max(...xs)) / 2, lat: (Math.min(...ys) + Math.max(...ys)) / 2 };
+    const m = { lat: best.lat, lng: best.lng, km2 };
+    mitten.set(geometry, m);
+    return m;
+  }
+
   // In welchem Bezirk liegt ein Punkt?
   function bezirkAt(latlng) {
-    const l = bezirkLayer.getLayers().find((x) => insideRing(latlng, x.feature.geometry.coordinates[0]));
+    const l = bezirkLayer.getLayers().find((x) => innen(latlng, x.feature.geometry));
     return l ? l.feature.properties.name : null;
   }
 
@@ -219,11 +332,13 @@ const GameMap = (() => {
     fly(L.latLngBounds([t, guess || t]));
   }
 
-  function showArea(feature, label) {
+  // labelPunkt (optional): wo der Name stehen soll, z. B. flaechenMitte (sonst Mitte des Rahmens)
+  function showArea(feature, label, labelPunkt) {
     onPick = null;
     const layer = L.geoJSON(feature, { style: { className: 'solution', weight: 3 }, interactive: false }).addTo(markLayer);
     L.tooltip({ permanent: true, direction: 'center', className: 'sol-tip' })
-      .setLatLng(layer.getBounds().getCenter()).setContent(esc(label)).addTo(markLayer);
+      .setLatLng(labelPunkt ? L.latLng(labelPunkt.lat, labelPunkt.lng) : layer.getBounds().getCenter())
+      .setContent(esc(label)).addTo(markLayer);
     const b = layer.getBounds();
     fly(guess ? b.extend(guess) : b);
   }
@@ -246,5 +361,5 @@ const GameMap = (() => {
     if (l) showArea(l.feature, name);
   }
 
-  return { init, reset, zeichnen, zeigeZeichnungLoesung, linienAbstand, mitte, pickBezirk, distanceKm, distanceToLines, distanceToArea, bezirkAt, showPoint, showArea, showLines, showUbahn, showBezirk };
+  return { init, reset, zeichnen, strichAbschliessen, zeigeZeichnungLoesung, linienAbstand, umrissAbstand, mitte, pickBezirk, distanceKm, distanceToLines, distanceToArea, flaechenMitte, bezirkAt, showPoint, showArea, showLines, showUbahn, showBezirk };
 })();
