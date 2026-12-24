@@ -52,6 +52,10 @@ function starteTimer(wrap, sekunden, fertig) {
   timer = setInterval(tick, 200);
 }
 
+// „Ohne Zeitdruck spielen“ auf der Startseite: für alle, die länger lesen, tippen oder zielen
+const OHNE_ZEIT = 'kiez-tiefe-ohne-zeit';
+const ohneZeit = () => $('ohne-zeit').checked;
+
 // Hält alle Zeitbalken an der aktuellen Stelle an
 function stoppeTimer() {
   clearInterval(timer);
@@ -429,7 +433,8 @@ async function spieleNenne(r) {
 
   // Läuft die Zeit ab, zählt, was schon eindeutig im Feld steht: die Korrektur nach dem ersten Enter
   // oder ein Name, der genau so in der Liste steht (nur Enter vergessen). Tippfehler zählen nicht.
-  starteTimer($('timer-wrap'), NENNE_SEKUNDEN, () => {
+  $('timer-wrap').hidden = ohneZeit();
+  if (!ohneZeit()) starteTimer($('timer-wrap'), NENNE_SEKUNDEN, () => {
     const v = r.vorschlag, eingabe = $('answer').value.trim();
     if (v && eingabe === v.h.label) return beendeNenne(r, v.h, v.eingabe);
     const h = eingabe && (!r.spec.b || eingabe[0].toUpperCase() === r.spec.b)
@@ -499,8 +504,14 @@ function nenneStufe(r, h) {
   if (r.messung === 'weite') return h.count / r.weitester < 0.4 ? D.R.stufen[1] : nachWeite();
   // Seltenste Namen (nur zweimal vergeben, weniger zeigen die Daten nicht) geben immer 85:
   // Bei kleinen Buchstaben-Listen wie T reichte der Anteil sonst nur für 60.
-  if (r.art === 'name' && h.count === r.liste.at(-1).count) return D.R.stufen.find((s) => s.punkte === 85) || stufeNachAnteil(h.count, r.max);
-  return stufeNachAnteil(h.count, r.max);
+  const stufe = stufeNachAnteil(h.count, r.max), mitPunkten = (p) => D.R.stufen.find((s) => s.punkte === p) || stufe;
+  if (r.art === 'name' && h.count === r.liste.at(-1).count) return mitPunkten(85);
+  // Bäume: 100 nur für Gattungen mit unter 10 Bäumen in der ganzen Stadt. Nach Anteil gab es sie schon für
+  // jede unter 300, also für 59 von 89 (sogar für die Tanne).
+  if (r.art === 'baum' && stufe.punkte === 100 && h.count >= 10) return mitPunkten(85);
+  // Badeseen: Gut die Hälfte hat genau eine Badestelle, das ist die beste Antwort. Nach Anteil brachte sie nur 30.
+  if (r.art === 'badesee' && h.count === r.liste.at(-1).count) return mitPunkten(60);
+  return stufe;
 }
 
 // Zeigt erst nach dem Abschicken, was aus der Eingabe geworden ist: "pberg → Prenzlauer Berg".
@@ -710,15 +721,18 @@ function schaetzenFertig() {
 
 let tipp = null, wartend = null;
 
-// Handy: Die Karte endet genau über der Knopfleiste. Sonst liegt der Süden Berlins (Treptow-Köpenick!)
+// Die Karte endet genau über der Knopfleiste. Sonst liegt der Süden Berlins (Treptow-Köpenick!)
 // unter „Bestätigen“, und Wischen auf der Karte scrollt die Seite nicht.
 function karteHoehe() {
-  const m = $('map');
-  if (!matchMedia('(max-width: 680px)').matches) { m.style.height = ''; return; }
-  const leiste = document.querySelector('#screen-karte .knopf-leiste');
+  const m = $('map'), leiste = document.querySelector('#screen-karte .knopf-leiste');
   const oben = m.getBoundingClientRect().top + scrollY;
-  m.style.height = `${Math.max(260, Math.round(innerHeight - oben - leiste.offsetHeight - 4))}px`;
+  m.style.height = `${Math.min(600, Math.max(220, Math.round(innerHeight - oben - leiste.offsetHeight - 4)))}px`;
 }
+addEventListener('resize', () => {
+  if (sichtbar !== 'screen-karte' || wartend || !karteBereit) return;
+  karteHoehe();
+  GameMap.einpassen();
+});
 
 async function spieleKarte(r) {
   $('q-karte').innerHTML = r.text;
@@ -732,6 +746,8 @@ async function spieleKarte(r) {
   $('alt-bezirk').disabled = false;
   tipp = null;
   wartend = null;
+  const sekunden = ohneZeit() ? 0 : KARTE_SEKUNDEN[r.art];
+  $('karte-timer').hidden = !sekunden;
   await zeige('screen-karte');
   karteHoehe();
   if (!karteBereit) { GameMap.init('map', D.ORT, D.GEW, D.BEZIRKE); karteBereit = true; }
@@ -744,8 +760,6 @@ async function spieleKarte(r) {
   } else {
     GameMap.reset((latlng) => { tipp = latlng; $('confirm').disabled = false; Ton.plopp(); }, !r.ohneNamen, r.art === 'rang');
   }
-  const sekunden = KARTE_SEKUNDEN[r.art];
-  $('karte-timer').hidden = !sekunden;
   if (sekunden) starteTimer($('karte-timer'), sekunden, zeitUmKarte);
 }
 
@@ -1210,6 +1224,12 @@ function introWeiter() {
 }
 const introGesehen = () => { try { return localStorage.getItem(INTRO) === '1'; } catch { return true; } };
 
+// Klick auf eine Runde startet sie gleich, ohne Umweg über die Startseite (Paul, 22.12.)
+function rundeStarten(nr) {
+  gewaehlt = D.AUSGABEN.ausgaben.find((a) => a.nr === nr);
+  if (introGesehen()) starteAusgabe(gewaehlt); else introZeigen(() => starteAusgabe(gewaehlt));
+}
+
 function archiv() {
   const alle = gespeichert(), erste = ersteRunde();
   $('archiv-liste').innerHTML = D.AUSGABEN.ausgaben.map((a, i) => {
@@ -1220,6 +1240,26 @@ function archiv() {
   }).join('');
   zeige('screen-archiv').then(tiefe);
 }
+
+// ----- Berlin in 12 Grafiken -----
+
+// Alle Grafiken der Rundenenden auf einer Seite: als Fragen zum Aufklappen. Gezeichnet wird erst beim Öffnen.
+// #grafiken öffnet die Seite mit der ersten Grafik, #grafik-5 gleich die fünfte.
+function grafiken(nr) {
+  stoppeTimer();
+  runden = []; ergebnisse = [];
+  $('grafiken-liste').innerHTML = D.AUSGABEN.ausgaben.filter((a) => Einsicht.PRO_RUNDE[a.nr]).map((a) => `<details class="grafik" data-nr="${a.nr}">
+    <summary>${t(`einsicht.${Einsicht.PRO_RUNDE[a.nr]}.frage`)}<small>${t('grafiken_runde', { nr: a.nr })}</small></summary>
+    <div class="einsicht"></div>
+    <button type="button" class="grafik-spielen">${t('grafiken_spielen', { nr: a.nr })}</button></details>`).join('');
+  for (const d of $('grafiken-liste').children) {
+    d.addEventListener('toggle', () => { const e = d.querySelector('.einsicht'); if (d.open && !e.innerHTML) Einsicht.zeigen(Number(d.dataset.nr), e, false); });
+  }
+  const offen = $('grafiken-liste').querySelector(`[data-nr="${nr || 1}"]`);
+  if (offen) offen.open = true;
+  zeige('screen-grafiken').then(() => { tiefe(); if (nr) offen?.scrollIntoView({ block: 'start' }); });
+}
+const grafikAusLink = () => { const m = location.hash.match(/^#grafik(?:en|-(\d+))$/); return m && { nr: Number(m[1]) || 0 }; };
 
 // ---------- Laden ----------
 
@@ -1248,8 +1288,18 @@ async function laden() {
     D.BEZIRKE.features.map((f) => `<option>${esc(f.properties.name)}</option>`).join('');
   $('start').disabled = false;
   vergleichAusLink();
-  startBildschirm(ausgabeAusLink() || ersteRunde());
-  addEventListener('hashchange', () => { vergleichAusLink(); const a = ausgabeAusLink(); if (a) startBildschirm(a); });
+  const anzahl = D.AUSGABEN.ausgaben.length;
+  $('grafiken-titel').textContent = t('grafiken', { n: anzahl });
+  $('open-grafiken').textContent = t('grafiken', { n: anzahl });
+  $('r-grafiken').textContent = t('grafiken_link', { n: anzahl });
+  gewaehlt = ersteRunde();
+  const ausLink = () => {
+    const g = grafikAusLink(), a = ausgabeAusLink();
+    if (g) grafiken(g.nr); else if (a) startBildschirm(a);
+    return g || a;
+  };
+  if (!ausLink()) startBildschirm(ersteRunde());
+  addEventListener('hashchange', () => { vergleichAusLink(); ausLink(); });
 }
 
 // Link wie ".../#ausgabe-3" öffnet direkt diese Ausgabe
@@ -1309,17 +1359,20 @@ $('r-name').addEventListener('input', () => {
 });
 $('wie').addEventListener('click', () => introZeigen(() => startBildschirm(gewaehlt)));
 $('open-archive').addEventListener('click', archiv);
+$('open-grafiken').addEventListener('click', () => grafiken());
+$('r-grafiken').addEventListener('click', () => grafiken());
+$('grafiken-zurueck').addEventListener('click', () => { if (grafikAusLink()) history.replaceState(null, '', location.pathname + location.search); startBildschirm(gewaehlt || ersteRunde()); });
+$('grafiken-liste').addEventListener('click', (e) => { const d = e.target.closest('.grafik-spielen')?.closest('details'); if (d) rundeStarten(Number(d.dataset.nr)); });
 $('r-archive').addEventListener('click', archiv);
 $('archiv-zurueck').addEventListener('click', () => startBildschirm(gewaehlt || ersteRunde()));
 $('r-weiter').addEventListener('click', () => { if (weiterZiel) starteAusgabe(weiterZiel); });
 $('r-weiter-oben').addEventListener('click', () => { if (weiterZiel) starteAusgabe(weiterZiel); });
 $('archiv-liste').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-nr]');
-  if (!b) return;
-  // Klick auf eine Runde startet sie gleich, ohne Umweg über die Startseite (Paul, 22.12.)
-  gewaehlt = D.AUSGABEN.ausgaben.find((a) => a.nr === Number(b.dataset.nr));
-  if (introGesehen()) starteAusgabe(gewaehlt); else introZeigen(() => starteAusgabe(gewaehlt));
+  if (b) rundeStarten(Number(b.dataset.nr));
 });
+try { $('ohne-zeit').checked = localStorage.getItem(OHNE_ZEIT) === '1'; } catch { /* privater Modus */ }
+$('ohne-zeit').addEventListener('change', () => { try { localStorage.setItem(OHNE_ZEIT, ohneZeit() ? '1' : '0'); } catch { /* privater Modus */ } });
 $('answer-form').addEventListener('submit', antwortGeben);
 $('alt-bezirk').addEventListener('change', (e) => e.target.value && GameMap.pickBezirk(e.target.value));
 $('confirm').addEventListener('click', bestaetigen);

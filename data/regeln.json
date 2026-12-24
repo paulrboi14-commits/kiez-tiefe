@@ -20,6 +20,11 @@
    "url": "https://daten.berlin.de/datensaetze/alkis-berlin-ortsteile-wfs-61bd3084",
    "lizenz": "dl-de/zero-2.0"
   },
+  "bezirke": {
+   "titel": "ALKIS Berlin Bezirke",
+   "url": "https://daten.berlin.de/datensaetze/alkis-berlin-bezirke-wfs-ced31d7d",
+   "lizenz": "dl-de/zero-2.0"
+  },
   "mauer": {
    "titel": "Verlauf der Berliner Mauer, 1989",
    "url": "https://daten.berlin.de/datensaetze/verlauf-der-berliner-mauer-1989-wfs-3dcda64c",

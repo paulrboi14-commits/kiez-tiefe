@@ -5,10 +5,10 @@
       {"art": "ortsteil"},
       {"art": "fluss_malen", "name": "Spree"},
       {"art": "name", "b": "T"},
+      {"art": "schaetzen", "was": "baeume"},
       {"art": "rang", "daten": "clubs", "ersatz": {"art": "rang", "daten": "baeume"}},
       {"art": "endstation"},
-      {"art": "rang", "daten": "bahnhoefe", "richtung": "min"},
-      {"art": "schaetzen", "was": "baeume"}
+      {"art": "rang", "daten": "bahnhoefe", "richtung": "min"}
     ] },
     { "nr": 2, "titel": "Querbeet", "runden": [
       {"art": "name", "b": "J"},

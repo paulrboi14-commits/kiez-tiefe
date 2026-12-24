@@ -81,32 +81,35 @@ def bezirk_of(pt):
 # Mauer: Linien der Grenzmauer 1989
 lines = [decode(s) for s in json.loads((RAW / "mauer_polyline.json").read_text(encoding="utf-8"))]
 lines = [l for l in lines if len(l) >= 2]
-write("mauer.geojson", {"type": "Feature", "properties": {"name": "Grenzmauer 1989"},
-                        "geometry": {"type": "MultiLineString", "coordinates": lines}})
 
 
-def west_berlin(stuecke):
-    """Fläche West-Berlins, nur aus dem Mauerverlauf.
+def rund_um_west_berlin(stuecke):
+    """Bringt die Mauerstücke in die Reihenfolge, in der sie um West-Berlin herum standen.
 
     Die Mauer lief einmal ganz um West-Berlin herum. Der Datensatz hat sie in vielen einzelnen
     Stücken. Hier wird vom längsten aus immer das nächste freie Stück angehängt, bis der Kreis zu ist.
     Lücken (höchstens rund 700 m, dort lag die Grenze im Wasser) werden gerade überbrückt.
+    Gibt die geordneten Stücke und den Rest zurück (Stücke, die nicht zum Kreis gehören).
     """
     laenge = lambda l: sum(km(a, b) for a, b in zip(l, l[1:]))
     rest = sorted(stuecke, key=laenge, reverse=True)
-    ring = list(rest.pop(0))
+    kette = [rest.pop(0)]
     while rest:
-        ende = ring[-1]
+        ende = kette[-1][-1]
         naechstes = min(rest, key=lambda l: min(km(ende, l[0]), km(ende, l[-1])))
         sprung = min(km(ende, naechstes[0]), km(ende, naechstes[-1]))
-        if laenge(ring) > 100 and km(ende, ring[0]) < sprung:
-            break                       # Kreis geschlossen, übrig sind nur doppelte Stücke
+        if sum(map(laenge, kette)) > 100 and km(ende, kette[0][0]) < sprung:
+            break                       # Kreis geschlossen
         rest.remove(naechstes)
-        ring += naechstes if km(ende, naechstes[0]) <= km(ende, naechstes[-1]) else naechstes[::-1]
-    return ring
+        kette.append(naechstes if km(ende, naechstes[0]) <= km(ende, naechstes[-1]) else naechstes[::-1])
+    return kette, rest
 
 
-WEST = west_berlin(lines)
+kette, uebrig = rund_um_west_berlin(lines)
+# Fläche West-Berlins, nur aus dem Mauerverlauf
+WEST = [p for l in kette for p in l]
+write("mauer.geojson", {"type": "Feature", "properties": {"name": "Grenzmauer 1989"},
+                        "geometry": {"type": "MultiLineString", "coordinates": kette + uebrig}})
 
 
 def seite(pt):

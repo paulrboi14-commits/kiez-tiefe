@@ -38,7 +38,7 @@
 <main>
   <section id="screen-start" class="screen" hidden>
     <div class="intro">
-      <p class="logo">Wissen<span>schacht</span></p>
+      <h1 class="logo">Wissen<span>schacht</span></h1>
       <p class="tagline" data-t="tagline"></p>
       <p class="date" id="today"></p>
       <h2 data-t="start_titel"></h2>
@@ -49,7 +49,11 @@
         <button type="button" id="start" class="primary" disabled></button>
         <button type="button" id="open-archive" data-t="archiv"></button>
       </div>
-      <button id="wie" class="link" type="button" data-t="wie"></button>
+      <div class="start-links">
+        <button id="wie" class="link" type="button" data-t="wie"></button>
+        <button id="open-grafiken" class="link" type="button"></button>
+      </div>
+      <label class="ohne-zeit"><input type="checkbox" id="ohne-zeit"><span data-t="ohne_zeit"></span></label>
     </div>
     <div class="vorschau">
       <p class="label"><span id="vorschau-titel"></span><span id="vorschau-info"></span></p>
@@ -73,6 +77,13 @@
     <button type="button" id="archiv-zurueck" data-t="zurueck"></button>
   </section>
 
+  <section id="screen-grafiken" class="screen" hidden>
+    <h2 id="grafiken-titel"></h2>
+    <p data-t="grafiken_text"></p>
+    <div id="grafiken-liste" class="grafiken"></div>
+    <div class="buttons"><button type="button" id="grafiken-zurueck" data-t="zurueck"></button></div>
+  </section>
+
   <section id="screen-zwischen" class="screen zwischen" hidden aria-live="polite">
     <b id="zw-nr"></b>
     <span id="zw-art"></span>
@@ -80,8 +91,8 @@
   </section>
 
   <section id="screen-nenne" class="screen" hidden>
-    <div class="skizze" aria-hidden="true"></div>
     <p class="label"><span data-t="nenne_runde"></span><span class="stand"></span></p>
+    <div class="skizze" aria-hidden="true"></div>
     <h2 id="q-nenne"></h2>
     <p class="small" id="hint"></p>
     <p class="bewertet" id="b-nenne"></p>
@@ -95,8 +106,8 @@
   </section>
 
   <section id="screen-karte" class="screen" hidden>
-    <div class="skizze" aria-hidden="true"></div>
     <p class="label"><span data-t="karten_runde"></span><span class="stand"></span></p>
+    <div class="skizze" aria-hidden="true"></div>
     <h2 id="q-karte"></h2>
     <p class="small" id="karte-hinweis"></p>
     <p class="bewertet" id="b-karte"></p>
@@ -113,8 +124,8 @@
   </section>
 
   <section id="screen-schaetzen" class="screen" hidden>
-    <div class="skizze" aria-hidden="true"></div>
     <p class="label"><span data-t="schaetzen_runde"></span><span class="stand"></span></p>
+    <div class="skizze" aria-hidden="true"></div>
     <h2 id="q-schaetzen"></h2>
     <p class="small" id="s-hinweis"></p>
     <p class="bewertet" id="b-schaetzen"></p>
@@ -156,10 +167,17 @@
       <button id="r-weiter-oben" class="primary" type="button"></button>
     </div>
     <section id="r-einsicht" class="einsicht" data-t-label="einsicht.titel" hidden></section>
-    <div id="r-schacht" class="r-schacht"></div>
-    <p id="r-schicht" class="small"></p>
-    <p id="r-vergleich"></p>
-    <ol id="r-rows"></ol>
+    <button id="r-grafiken" class="link" type="button"></button>
+    <div class="r-zwei">
+      <div>
+        <div id="r-schacht" class="r-schacht"></div>
+        <p id="r-schicht" class="small"></p>
+      </div>
+      <div>
+        <p id="r-vergleich"></p>
+        <ol id="r-rows"></ol>
+      </div>
+    </div>
     <div id="r-gelernt" class="gelernt" hidden><p class="label" id="r-gelernt-titel"></p><ul id="r-gelernt-liste"></ul></div>
     <label for="r-name" class="small" data-t="name_label"></label>
     <input id="r-name" type="text" maxlength="20" autocomplete="nickname" data-t-placeholder="name_platzhalter">
@@ -175,10 +193,9 @@
 <footer>
   <details>
     <summary>Über das Spiel, Daten und Methode</summary>
-    <p>Beitrag zum Open-Data-Ideenwettbewerb Berlin 2026/27. Antworten werden nur mit den Datensätzen geprüft, ohne KI und ohne Server. Die Grafik „Was sagt das über Berlin?“ nach jeder Runde rechnet das Spiel aus denselben Daten. Jede Runde hat 7 feste Fragen. Runde 1 ist der Einstieg, die anderen Runden zeigen, wie es weitergeht (zum Beispiel jeden Tag eine neue).</p>
+    <p>Beitrag zum Open-Data-Ideenwettbewerb Berlin 2026/27. Antworten werden nur mit den Datensätzen geprüft, ohne KI und ohne Server. Die Grafik „Was sagt das über Berlin?“ nach jeder Runde rechnet das Spiel aus denselben Daten, alle zusammen stehen auf <a href="#grafiken">Berlin in 12 Grafiken</a>. Jede Runde hat 7 feste Fragen. Runde 1 ist der Einstieg, die anderen Runden zeigen, wie es weitergeht (zum Beispiel jeden Tag eine neue).</p>
     <ul>
-      <li>daten.berlin.de und Geoportal Berlin: Vornamen 2023 (BerlinOnline GmbH auf Basis von Daten des LABO), Badestellen (LAGeSo), Straßenbäume, Ortsteile, Gewässerkarte, Berliner Mauer 1989, Weihnachtsmärkte 2026 (Senatsverwaltung für Wirtschaft, Energie und Betriebe), VBB-Fahrplandaten (VBB, für die gesperrte U6 nach Alt-Tegel)</li>
-      <li>Bezirksgrenzen: berlin-shapes (Amt für Statistik Berlin-Brandenburg, CC BY 3.0 DE)</li>
+      <li>daten.berlin.de und Geoportal Berlin: Vornamen 2023 (BerlinOnline GmbH auf Basis von Daten des LABO), Badestellen (LAGeSo), Straßenbäume, Ortsteile und Bezirke (ALKIS), Gewässerkarte, Berliner Mauer 1989, Weihnachtsmärkte 2026 (Senatsverwaltung für Wirtschaft, Energie und Betriebe), VBB-Fahrplandaten (VBB, für die gesperrte U6 nach Alt-Tegel)</li>
       <li>U-Bahn-Linien, Clubs und Dönerläden: © OpenStreetMap-Mitwirkende (ODbL)</li>
     </ul>
     <p>Der Schacht: Die Punkte einer Runde bohren immer weiter unter Berlin. Rohrpost, Kanalisation, U-Bahn, Geisterbahnhöfe, Bunker, Eiszeit-Sand, Braunkohle, Rupelton mit Haizähnen und das Salzwasser darunter gibt es wirklich. Höhle, Schatz, Mücke im Bernstein, Riesenkiefer, Leuchtquallen und Magma in dieser Tiefe sind ausgedacht.</p>

@@ -1,6 +1,7 @@
 // Prüft Randfälle im Browser: Zeit läuft ab, Doppelklick auf „Weiter“, HTML als Antwort, Link eines Freundes,
 // Korrektur vor dem Abgeben, eigene Antwort in der Liste, Punkte im Bezirks-Ranking, „So geht’s“ zum Durchklicken,
-// Antwort im Feld bei Zeitende, Klick in „Alle Runden“, Grafik „Was sagt das über Berlin?“ zu jeder Runde.
+// Antwort im Feld bei Zeitende, Klick in „Alle Runden“, Grafik „Was sagt das über Berlin?“ zu jeder Runde,
+// Seite mit allen Grafiken, „Ohne Zeitdruck“, Karte endet über der Knopfleiste, 100 Punkte bei Bäumen sind selten.
 // Start:  cd tests && npm install && npx playwright install chromium && npm run randfaelle
 import { chromium } from 'playwright';
 import http from 'node:http';
@@ -182,12 +183,86 @@ function pruefe(ok, text) { console.log(`${ok ? 'ok  ' : 'FEHLER'} ${text}`); if
   await s.close();
 }
 
-// 10) „Was sagt das über Berlin?“: Zu jeder Runde gibt es eine Grafik mit Zahlen aus den Daten
+// 10) „Was sagt das über Berlin?“: Zu jeder Runde gibt es eine Grafik mit Aussage, Zahlen, Quelle und CSV.
+//     Karten und Zeitstrahl haben eine Beschreibung für Screenreader, kein Text hat einen vergessenen {Platzhalter}.
 {
   const s = await neueSeite('#ausgabe-1');
-  const boxen = await s.evaluate(() => D.AUSGABEN.ausgaben.map((a) => { const el = document.createElement('section'); Einsicht.zeigen(a.nr, el); return !el.hidden && /\d/.test(el.textContent) && el.querySelectorAll('.bars li').length >= 2; }));
-  pruefe(boxen.every(Boolean), `Was sagt das über Berlin: ${boxen.filter(Boolean).length} von ${boxen.length} Runden mit Grafik`);
+  const boxen = await s.evaluate(() => D.AUSGABEN.ausgaben.map((a) => {
+    const el = document.createElement('section');
+    Einsicht.zeigen(a.nr, el);
+    const bild = [...el.querySelectorAll('svg[role=img]')], balken = el.querySelectorAll('.bars li').length;
+    const gut = !el.hidden && /\d/.test(el.querySelector('.einsicht-kopf').textContent + el.querySelector('.einsicht-text').textContent)
+      && (balken >= 2 || bild.length > 0) && bild.every((b) => b.getAttribute('aria-label').length > 40 && b.querySelectorAll('path').length >= 4)
+      && !/[{}]|undefined|NaN|einsicht\./.test(el.textContent) && !!el.querySelector('.einsicht-quelle a[href^="http"]');
+    const zeilen = decodeURIComponent(el.querySelector('a.csv')?.href.split(',').slice(1).join(',') || '').trim().split('\n').length;
+    return gut && zeilen > 10;
+  }));
+  pruefe(boxen.every(Boolean), `Was sagt das über Berlin: ${boxen.filter(Boolean).length} von ${boxen.length} Runden mit Grafik, Quelle und CSV`);
+  // Die Aussage zu Runde 1 aus den Daten nachgezählt
+  const [west, ost, text] = await s.evaluate(() => {
+    const el = document.createElement('section');
+    Einsicht.zeigen(1, el);
+    const z = (x) => D.UB.bahnhoefe.filter((b) => b.seite === x).length;
+    return [z('West'), z('Ost'), el.textContent];
+  });
+  pruefe(west + ost === 175 && text.includes(`${west} von 175`), `Runde 1: ${west} U-Bahnhöfe im früheren Westen, ${ost} im Osten`);
   pruefe(!s.fehler.length, `Grafiken: keine JavaScript-Fehler ${s.fehler.join(' | ')}`);
+  await s.close();
+}
+
+// 11) Seite mit allen Grafiken: Link öffnet sie, die passende ist aufgeklappt, von dort lässt sich die Runde starten
+{
+  const s = await browser.newPage({ viewport: { width: 1100, height: 800 } });
+  await s.addInitScript(() => { window.__ohneIntro = true; });
+  await s.goto(`${basis}#grafik-12`);
+  await s.waitForSelector('#screen-grafiken:not([hidden]) details[data-nr="12"][open] svg', { timeout: 10000 });
+  const anzahl = await s.locator('#grafiken-liste details').count(), offen = await s.locator('#grafiken-liste details[open]').count();
+  pruefe(anzahl === 12 && offen === 1, `Alle Grafiken: ${anzahl} Stück, ${offen} aufgeklappt`);
+  await s.click('details[data-nr="12"] .grafik-spielen');
+  await s.click('#intro-ueberspringen');
+  await s.waitForFunction(() => ausgabe?.nr === 12, null, { timeout: 5000 });
+  pruefe(true, 'Alle Grafiken: „Runde 12 spielen“ startet Runde 12');
+  await s.close();
+}
+
+// 12) „Ohne Zeitdruck spielen“: kein Zeitbalken, und auch nach langer Zeit läuft nichts ab
+{
+  const s = await neueSeite('#ausgabe-1');
+  await frageDa(s);
+  await s.evaluate(() => { startBildschirm(ersteRunde()); });
+  await s.waitForSelector('#screen-start:not([hidden])');
+  await s.check('#ohne-zeit');
+  await s.click('#start');
+  await frageDa(s);
+  await s.evaluate(() => window.__uhrVor(600000));
+  await s.waitForTimeout(700);
+  pruefe(await s.isHidden('#timer-wrap') && await s.evaluate(() => ergebnisse.length === 0 && timer === null), 'Ohne Zeitdruck: kein Zeitbalken, die Frage bleibt offen');
+  await s.close();
+}
+
+// 13) Die Karte endet über der Knopfleiste, damit der Süden Berlins nicht verdeckt ist
+for (const [w, h] of [[1180, 800], [1440, 900], [390, 664]]) {
+  const s = await neueSeite('#ausgabe-1');
+  await s.setViewportSize({ width: w, height: h });
+  await frageDa(s);
+  await s.evaluate(() => { stoppeTimer(); aktuell = 6; ergebnisse = Array(6).fill({ punkte: 0 }); spieleRunde(); });
+  await s.waitForFunction(() => sichtbar === 'screen-karte' && !document.querySelector('.screen.raus') && !!document.querySelector('#map path'), null, { timeout: 10000 });
+  await s.waitForTimeout(700);
+  const [unten, leiste] = await s.evaluate(() => [document.getElementById('map').getBoundingClientRect().bottom, document.querySelector('#screen-karte .knopf-leiste').getBoundingClientRect().top]);
+  pruefe(unten <= leiste + 1, `Karte bei ${w} × ${h}: endet bei ${Math.round(unten)}, Knopfleiste ab ${Math.round(leiste)}`);
+  await s.close();
+}
+
+// 14) 100 Punkte sind bei Bäumen selten, beim Badesee bringt die beste Antwort 60
+{
+  const s = await neueSeite('#ausgabe-2');
+  const z = await s.evaluate(() => {
+    const p = (spec) => { const r = baueRunde(spec); return r.liste.map((a) => nenneStufe(r, a).punkte); };
+    const baum = p({ art: 'baum' });
+    return { hundert: baum.filter((x) => x === 100).length, baeume: baum.length, see: Math.max(...p({ art: 'badesee' })) };
+  });
+  pruefe(z.hundert > 0 && z.hundert < z.baeume / 3, `Bäume: 100 Punkte für ${z.hundert} von ${z.baeume} Gattungen`);
+  pruefe(z.see === 60, `Badesee: beste Antwort bringt ${z.see}`);
   await s.close();
 }
 

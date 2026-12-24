@@ -1,7 +1,7 @@
 // Die gelbe Berliner U-Bahn als Pixel-Bild, für den Hintergrund (szene.js) und das Intro (intro.js).
 // Ein Wagen ist 168 × 48 Einheiten groß und wird mit 2 Pixeln pro Einheit gezeichnet (336 × 96 Pixel).
 // Die Szenen malen das Bild in voller Auflösung, so bleibt das Graffiti scharf.
-// Das Piece kommt aus img/piece-foto.png, der Tag aus img/tag-siam.png. Fehlt eine Datei, fährt der Zug ohne.
+// Das Piece kommt aus img/piece-foto.png. Fehlt die Datei, fährt der Zug ohne.
 
 const UBahn = (() => {
   const CW = 168, CH = 48, S = 2;               // Wagen in Einheiten, Pixel pro Einheit
@@ -13,7 +13,7 @@ const UBahn = (() => {
   const TOENUNG = { abend: 'rgba(84, 46, 98, 0.26)', nacht: 'rgba(34, 18, 44, 0.4)' };
 
   const leinwand = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
-  const bilder = { piece: null, tag: null };
+  const bilder = { piece: null };
   const fertig = {};
   let laedt = null;
 
@@ -23,11 +23,11 @@ const UBahn = (() => {
     return b.decode().then(() => b, () => null);
   }
 
-  // Lädt Piece und Tag. Danach werden die Züge neu gebaut.
+  // Lädt das Piece. Danach werden die Züge neu gebaut.
   function laden() {
     if (!laedt) {
-      laedt = Promise.all([holen('img/piece-foto.png'), holen('img/tag-siam.png')]).then(([piece, tag]) => {
-        bilder.piece = piece; bilder.tag = tag;
+      laedt = holen('img/piece-foto.png').then((piece) => {
+        bilder.piece = piece;
         for (const k of Object.keys(fertig)) delete fertig[k];
       });
     }
@@ -67,12 +67,11 @@ const UBahn = (() => {
     g.globalCompositeOperation = 'source-over';
   }
 
-  // Piece und Tag für einen Wagen, als eigene Ebene in Wagengröße
+  // Das Piece für einen Wagen, als eigene Ebene in Wagengröße
   function bemalung(nr) {
-    if (nr !== BEMALT || (!bilder.piece && !bilder.tag)) return null;
+    if (nr !== BEMALT || !bilder.piece) return null;
     const c = leinwand(CW * S, CH * S), g = c.getContext('2d');
-    if (bilder.piece) g.drawImage(bilder.piece, 46 * S, 10 * S);    // zwischen den Türen, unten bis zur Kante
-    if (bilder.tag) g.drawImage(bilder.tag, 132 * S, 36 * S);        // kleiner Tag auf der Tür
+    g.drawImage(bilder.piece, 46 * S, 10 * S);    // zwischen den Türen, unten bis zur Kante
     return c;
   }
 

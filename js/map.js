@@ -85,6 +85,15 @@ const GameMap = (() => {
     kiezLayer.eachLayer((l) => l.getElement()?.setAttribute('tabindex', '-1'));
   }
 
+  // Fenster verändert oder Handy gedreht: wieder die ganze Stadt zeigen, das Gewählte bleibt
+  function einpassen() {
+    if (!map) return;
+    map.invalidateSize();
+    map.setMinZoom(0);
+    map.fitBounds(kiezLayer.getBounds(), { padding: [4, 4], animate: false });
+    map.setMinZoom(map.getZoom());
+  }
+
   function pick(latlng, layer) {
     if (!onPick) return;
     guess = latlng;
@@ -361,5 +370,5 @@ const GameMap = (() => {
     if (l) showArea(l.feature, name);
   }
 
-  return { init, reset, zeichnen, strichAbschliessen, zeigeZeichnungLoesung, linienAbstand, umrissAbstand, mitte, pickBezirk, distanceKm, distanceToLines, distanceToArea, flaechenMitte, bezirkAt, showPoint, showArea, showLines, showUbahn, showBezirk };
+  return { init, reset, einpassen, zeichnen, strichAbschliessen, zeigeZeichnungLoesung, linienAbstand, umrissAbstand, mitte, pickBezirk, distanceKm, distanceToLines, distanceToArea, flaechenMitte, bezirkAt, showPoint, showArea, showLines, showUbahn, showBezirk };
 })();
