@@ -577,16 +577,17 @@ label[for=r-name] { display: block; margin-top: 12px; }
   background: var(--gold); border: 2px solid var(--line); box-shadow: 2px 2px 0 var(--line);
 }
 #s-regler::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: var(--gold); border: 2px solid var(--line); box-shadow: 2px 2px 0 var(--line); }
-#s-regler:disabled { opacity: 1; cursor: default; }
+/* Aufgelöst wie überall: der eigene Tipp rot, die richtige Antwort türkis */
+#s-regler:disabled { opacity: 1; cursor: default; background: linear-gradient(90deg, var(--red) var(--stand, 50%), var(--feld) var(--stand, 50%)); }
 #s-regler:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
 .echt-marke {
   position: absolute; top: -4px; left: calc(15px + (100% - 30px) * var(--pos));
-  width: 4px; height: 34px; margin-left: -2px; background: var(--red); border-radius: 2px;
+  width: 4px; height: 34px; margin-left: -2px; background: var(--teal-d); border-radius: 2px;
   animation: rein .5s var(--weich) both;
 }
 .echt-marke b {
   position: absolute; top: 38px; left: 50%; transform: translateX(-50%); white-space: nowrap;
-  background: var(--red-k); color: #fff; padding: 2px 8px; border-radius: 6px; font: 700 14px 'Space Grotesk', system-ui, sans-serif;
+  background: var(--teal-d); color: var(--feld); padding: 2px 8px; border-radius: 6px; font: 700 14px 'Space Grotesk', system-ui, sans-serif;
 }
 .regler-grenzen { display: flex; justify-content: space-between; margin: -22px 0 0; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
 #schaetzen-aufloesung { margin-top: 18px; }

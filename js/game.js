@@ -730,7 +730,7 @@ function schaetzenFertig() {
     kopf: t(punkte === 100 ? 's_genau' : 's_kopf', werte),
     text: t(`e_schaetzen.${r.spec.was}`, r.werte || {}),
     fakt: t('fakt_schaetzen', werte),
-    balken: [{ label: t('dein_tipp'), wert: tipp, text: fmt(tipp) }, { label: t('richtig'), wert: r.wert, text: fmt(r.wert), hl: true }],
+    balken: [{ label: t('dein_tipp'), wert: tipp, text: fmt(tipp), hl: true }, { label: t('richtig'), wert: r.wert, text: fmt(r.wert) }],
   });
   const ziel = $('schaetzen-aufloesung');
   ziel.appendChild($('erklaerung'));

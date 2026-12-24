@@ -6,6 +6,7 @@ oder schaut, ob Teile und Summe zusammenpassen. Stimmt etwas nicht, endet das Sk
 Aufruf (im Projektordner):  python scripts/pruefe_daten.py
 """
 
+import csv
 import json
 import math
 import re
@@ -110,6 +111,23 @@ pruefe(sum(b["gattung"].values()) + b["ohne_gattung"] == sum(b["bezirk"].values(
 # 7. Vornamen: Keine Bezirkszahl darf größer sein als die Zahl für ganz Berlin
 namen = [v for g in lade("vornamen_2023.json")["names"].values() for v in g.values()]
 pruefe(all(v[0] >= v[1] and v[0] >= sum(v[2:]) for v in namen), f"Vornamen: {zahl(sum(v[0] for v in namen), 0)} vergebene Namen, keine Teilzahl ist größer als ihre Summe")
+
+# 8. datapackage.json beschreibt jede Datei für andere Programme (Standard von Frictionless Data).
+# Die Dateien müssen da sein, und in den beiden CSV-Listen müssen Spalten, Werte und Schlüssel zur Beschreibung passen.
+paket = json.loads((DATA.parent / "datapackage.json").read_text(encoding="utf-8"))["resources"]
+fehlt = [r["path"] for r in paket if not (DATA.parent / r["path"]).exists()]
+fehlt += [f.name for f in DATA.glob("*.*json") if f.name not in ("ausgaben.json", "regeln.json") and f"data/{f.name}" not in [r["path"] for r in paket]]
+passt = {"string": lambda x, f: re.fullmatch(f.get("pattern", ".+"), x) and x in f.get("enum", [x]), "integer": lambda x, f: int(x) >= f.get("minimum", 0),
+         "number": lambda x, f: f["minimum"] <= float(x) <= f["maximum"], "boolean": lambda x, f: x in ("ja", "nein")}
+listen = []
+for r in (r for r in paket if "schema" in r):
+    with open(DATA.parent / r["path"], encoding="utf-8", newline="") as datei:
+        zeilen = list(csv.DictReader(datei))
+    felder, schluessel = r["schema"]["fields"], r["schema"]["primaryKey"]
+    gut = list(zeilen[0]) == [f["name"] for f in felder] and len({tuple(z[k] for k in schluessel) for z in zeilen}) == len(zeilen) \
+        and all(passt[f["type"]](z[f["name"]], f.get("constraints", {})) for z in zeilen for f in felder)
+    listen.append((gut, f"{r['name']}.csv mit {len(zeilen)} Zeilen"))
+pruefe(not fehlt and all(g for g, _ in listen), f"datapackage.json: {len(paket)} Dateien beschrieben, {' und '.join(x for _, x in listen)} passen dazu" + (f", es fehlen {fehlt}" if fehlt else ""))
 
 print(f"\n{fehler} Fehler." if fehler else "\nAlles stimmt.")
 raise SystemExit(1 if fehler else 0)

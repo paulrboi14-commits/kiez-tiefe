@@ -10,6 +10,9 @@ const Einsicht = (() => {
     7: 'ortsteile_ohne_ubahn', 8: 'maerkte_dauer', 9: 'mauer_ortsteile', 10: 'ortsteile_weite', 11: 'clubs_doener', 12: 'baeume_dichte',
   };
 
+  // So viele Straßenbäume soll Berlin bis Ende 2027 haben: § 6 Berliner Klimaanpassungsgesetz (GVBl. 2025, Nr. 33, S. 542)
+  const ZIEL_2027 = 440000;
+
   // ----- Rechnen -----
 
   // Kilometer pro Grad bei 52,5° Nord. Flach gerechnet kommt ganz Berlin so auf 891,1 km², genau wie in der Statistik.
@@ -157,7 +160,7 @@ const Einsicht = (() => {
       while (k < g.length && ha <= alle / 2) ha += g[k++].ha;
       const riesen = g.slice(0, k).map((x) => x.name);
       return {
-        werte: { k, m: fmt(g.length - k), n: fmt(g.length), liste: undListe(riesen), mitte: fmt(g[Math.floor(g.length / 2)].ha) },
+        werte: { k, m: fmt(g.length - k), n: fmt(g.length), pf: g.filter((x) => /pfuhl/i.test(x.name)).length, liste: undListe(riesen), mitte: fmt(g[Math.floor(g.length / 2)].ha) },
         karte: {
           flaechen: [...land(), ...D.GEW.features.map((f) => ({ form: f.geometry, art: riesen.includes(f.properties.name) ? 'k-riese' : 'k-wasser', name: f.properties.name }))],
         },
@@ -312,7 +315,7 @@ const Einsicht = (() => {
         };
       };
       return {
-        werte: { a: letzter, a_n: fmt(T[letzter]), a_d: rund10(dichte[letzter]), n },
+        werte: { a: letzter, a_n: fmt(T[letzter]), a_d: rund10(dichte[letzter]), n, gesamt: fmt(D.BAEUME.total), fehlt: fmt(Math.max(0, ZIEL_2027 - D.BAEUME.total)) },
         karten: [karte(t('einsicht.platz_gesamt', { platz: n }), T, fmt), karte(t('einsicht.platz_km2', { platz: 1 }), dichte, rund10)],
         legende: [
           { art: 'k-um', flaeche: true, text: letzter },

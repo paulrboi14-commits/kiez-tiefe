@@ -25,7 +25,8 @@ jobs:
 
   spiel:
     name: Spiel, ${{ matrix.teil }}
-    runs-on: ${{ matrix.system || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
+    container: ${{ matrix.container }}   # nur für Safari: Der Motor von Safari (WebKit) braucht Pakete, die auf dem Server fehlen
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -35,9 +36,9 @@ jobs:
           - { teil: Runden 1 bis 4, befehl: alle-runden, runden: "1,2,3,4" }
           - { teil: Runden 5 bis 8, befehl: alle-runden, runden: "5,6,7,8" }
           - { teil: Runden 9 bis 12, befehl: alle-runden, runden: "9,10,11,12" }
-          - { teil: "Safari, Randfälle", befehl: randfaelle, browser: webkit, system: macos-latest }
-          - { teil: "Safari, Runden 1 bis 6", befehl: alle-runden, runden: "1,2,3,4,5,6", browser: webkit, system: macos-latest }
-          - { teil: "Safari, Runden 7 bis 12", befehl: alle-runden, runden: "7,8,9,10,11,12", browser: webkit, system: macos-latest }
+          - { teil: "Safari, Randfälle", befehl: randfaelle, browser: webkit, container: "mcr.microsoft.com/playwright:v1.66.1-noble" }
+          - { teil: "Safari, Runden 1 bis 6", befehl: alle-runden, runden: "1,2,3,4,5,6", browser: webkit, container: "mcr.microsoft.com/playwright:v1.66.1-noble" }
+          - { teil: "Safari, Runden 7 bis 12", befehl: alle-runden, runden: "7,8,9,10,11,12", browser: webkit, container: "mcr.microsoft.com/playwright:v1.66.1-noble" }
           - { teil: "Firefox, Randfälle", befehl: randfaelle, browser: firefox }
           - { teil: "Firefox, Runden 1 bis 6", befehl: alle-runden, runden: "1,2,3,4,5,6", browser: firefox }
           - { teil: "Firefox, Runden 7 bis 12", befehl: alle-runden, runden: "7,8,9,10,11,12", browser: firefox }

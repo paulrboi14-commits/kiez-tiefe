@@ -136,7 +136,11 @@ for name, rings in json.loads((RAW / "ortsteile_polyline.json").read_text(encodi
 write("ortsteile.geojson", {"type": "FeatureCollection", "features": features})
 
 # Bäume: Zusammenfassung (keine Einzelbäume)
-write("baeume.json", json.loads((RAW / "strassenbaeume_agg.json").read_text(encoding="utf-8")))
+# Zwei Gattungen sind im Datensatz falsch geschrieben. Im Spiel stehen sie richtig, die Rohdaten bleiben, wie sie sind.
+SCHREIBFEHLER = {"Hollunder": "Holunder", "Gelnholz": "Gelbholz"}
+baeume = json.loads((RAW / "strassenbaeume_agg.json").read_text(encoding="utf-8"))
+baeume["gattung"] = {SCHREIBFEHLER.get(g, g): n for g, n in baeume["gattung"].items()}
+write("baeume.json", baeume)
 
 # Weihnachtsmärkte: nur Berlin
 wm = json.loads((RAW / "weihnachtsmaerkte_2026.json").read_text(encoding="utf-8"))

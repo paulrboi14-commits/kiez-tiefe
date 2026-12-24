@@ -1,0 +1,479 @@
+{
+  "name": "wissenschacht-berlin",
+  "title": "Wissenschacht: aufbereitete offene Daten über Berlin",
+  "description": "Alle Daten, mit denen das Berlin-Quiz Wissenschacht rechnet, dazu zwei Listen zum Weiterverwenden: alle U-Bahnhöfe und alle Tram-Haltestellen in Berlin mit Bezirk und früherer Seite der Mauer. Aufbau der JSON-Dateien, Prüfung und Grenzen stehen in DATA.md.",
+  "homepage": "https://github.com/paulrboi14-commits/kiez-tiefe",
+  "created": "2026-12-24T00:00:00Z",
+  "keywords": [
+    "Berlin",
+    "Open Data",
+    "U-Bahn",
+    "Tram",
+    "Berliner Mauer",
+    "Ortsteile",
+    "Straßenbäume"
+  ],
+  "licenses": [
+    {
+      "title": "Jede Datei nach ihrer Quelle, siehe resources",
+      "path": "https://github.com/paulrboi14-commits/kiez-tiefe/blob/main/DATA.md"
+    }
+  ],
+  "resources": [
+    {
+      "name": "ubahnhoefe",
+      "type": "table",
+      "path": "data/ubahnhoefe.csv",
+      "title": "U-Bahnhöfe in Berlin mit Linie, Bezirk und früherer Seite der Mauer",
+      "description": "Eine Zeile pro Bahnhof und Linie. Umsteigebahnhöfe stehen darum mehrmals drin.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "linie",
+            "type": "string",
+            "description": "U-Bahn-Linie",
+            "constraints": {
+              "pattern": "U[1-9]"
+            }
+          },
+          {
+            "name": "halt_nr",
+            "type": "integer",
+            "description": "Der wievielte Halt auf der Linie",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "bahnhof",
+            "type": "string",
+            "description": "Name des Bahnhofs"
+          },
+          {
+            "name": "vbb_id",
+            "type": "string",
+            "description": "Nummer der Haltestelle beim VBB"
+          },
+          {
+            "name": "lat",
+            "type": "number",
+            "description": "Breitengrad (WGS 84)",
+            "constraints": {
+              "minimum": 52.3,
+              "maximum": 52.7
+            }
+          },
+          {
+            "name": "lon",
+            "type": "number",
+            "description": "Längengrad (WGS 84)",
+            "constraints": {
+              "minimum": 13.0,
+              "maximum": 13.8
+            }
+          },
+          {
+            "name": "bezirk",
+            "type": "string",
+            "description": "Bezirk von heute, aus der Lage berechnet"
+          },
+          {
+            "name": "seite_1989",
+            "type": "string",
+            "description": "Lag der Halt im früheren West- oder Ost-Berlin? Berechnet aus dem Verlauf der Mauer",
+            "constraints": {
+              "enum": [
+                "West",
+                "Ost"
+              ]
+            }
+          },
+          {
+            "name": "gesperrt",
+            "type": "boolean",
+            "description": "Im Dezember 2026 wegen Bauarbeiten gesperrt",
+            "trueValues": [
+              "ja"
+            ],
+            "falseValues": [
+              "nein"
+            ]
+          }
+        ],
+        "primaryKey": [
+          "linie",
+          "halt_nr"
+        ]
+      },
+      "licenses": [
+        {
+          "title": "CC BY, VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+          "path": "https://daten.berlin.de/datensaetze/vbb-fahrplandaten-gtfs"
+        }
+      ],
+      "sources": [
+        {
+          "title": "VBB-Fahrplandaten",
+          "path": "https://daten.berlin.de/datensaetze/vbb-fahrplandaten-gtfs"
+        },
+        {
+          "title": "Verlauf der Berliner Mauer, 1989",
+          "path": "https://daten.berlin.de/datensaetze/verlauf-der-berliner-mauer-1989-wfs-3dcda64c"
+        },
+        {
+          "title": "ALKIS Berlin Bezirke",
+          "path": "https://daten.berlin.de/datensaetze/alkis-berlin-bezirke-wfs-ced31d7d"
+        }
+      ]
+    },
+    {
+      "name": "tramhalte",
+      "type": "table",
+      "path": "data/tramhalte.csv",
+      "title": "Tram-Haltestellen in Berlin mit Linien, Bezirk und früherer Seite der Mauer",
+      "description": "Eine Zeile pro Haltestelle, alle Bahnsteige zusammengefasst.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "haltestelle",
+            "type": "string",
+            "description": "Name der Haltestelle"
+          },
+          {
+            "name": "vbb_id",
+            "type": "string",
+            "description": "Nummer der Haltestelle beim VBB"
+          },
+          {
+            "name": "linien",
+            "type": "string",
+            "description": "Tram-Linien, mit Leerzeichen getrennt"
+          },
+          {
+            "name": "lat",
+            "type": "number",
+            "description": "Breitengrad (WGS 84)",
+            "constraints": {
+              "minimum": 52.3,
+              "maximum": 52.7
+            }
+          },
+          {
+            "name": "lon",
+            "type": "number",
+            "description": "Längengrad (WGS 84)",
+            "constraints": {
+              "minimum": 13.0,
+              "maximum": 13.8
+            }
+          },
+          {
+            "name": "bezirk",
+            "type": "string",
+            "description": "Bezirk von heute, aus der Lage berechnet"
+          },
+          {
+            "name": "seite_1989",
+            "type": "string",
+            "description": "Lag der Halt im früheren West- oder Ost-Berlin? Berechnet aus dem Verlauf der Mauer",
+            "constraints": {
+              "enum": [
+                "West",
+                "Ost"
+              ]
+            }
+          }
+        ],
+        "primaryKey": [
+          "vbb_id"
+        ]
+      },
+      "licenses": [
+        {
+          "title": "CC BY, VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+          "path": "https://daten.berlin.de/datensaetze/vbb-fahrplandaten-gtfs"
+        }
+      ],
+      "sources": [
+        {
+          "title": "VBB-Fahrplandaten",
+          "path": "https://daten.berlin.de/datensaetze/vbb-fahrplandaten-gtfs"
+        },
+        {
+          "title": "Verlauf der Berliner Mauer, 1989",
+          "path": "https://daten.berlin.de/datensaetze/verlauf-der-berliner-mauer-1989-wfs-3dcda64c"
+        },
+        {
+          "title": "ALKIS Berlin Bezirke",
+          "path": "https://daten.berlin.de/datensaetze/alkis-berlin-bezirke-wfs-ced31d7d"
+        }
+      ]
+    },
+    {
+      "name": "ortsteile",
+      "path": "data/ortsteile.geojson",
+      "title": "97 Ortsteile mit Bezirk, Abstand zum Alexanderplatz und früherer Seite der Mauer",
+      "format": "geojson",
+      "mediatype": "application/geo+json",
+      "encoding": "utf-8",
+      "licenses": [
+        {
+          "name": "DL-DE-ZERO-2.0",
+          "title": "Datenlizenz Deutschland Zero 2.0",
+          "path": "https://www.govdata.de/dl-de/zero-2-0"
+        }
+      ],
+      "sources": [
+        {
+          "title": "ALKIS Berlin Ortsteile",
+          "path": "https://daten.berlin.de/datensaetze/alkis-berlin-ortsteile-wfs-61bd3084"
+        },
+        {
+          "title": "Verlauf der Berliner Mauer, 1989",
+          "path": "https://daten.berlin.de/datensaetze/verlauf-der-berliner-mauer-1989-wfs-3dcda64c"
+        }
+      ]
+    },
+    {
+      "name": "bezirke",
+      "path": "data/bezirke.geojson",
+      "title": "12 Bezirke, Grenzen vereinfacht",
+      "format": "geojson",
+      "mediatype": "application/geo+json",
+      "encoding": "utf-8",
+      "licenses": [
+        {
+          "name": "DL-DE-ZERO-2.0",
+          "title": "Datenlizenz Deutschland Zero 2.0",
+          "path": "https://www.govdata.de/dl-de/zero-2-0"
+        }
+      ],
+      "sources": [
+        {
+          "title": "ALKIS Berlin Bezirke",
+          "path": "https://daten.berlin.de/datensaetze/alkis-berlin-bezirke-wfs-ced31d7d"
+        }
+      ]
+    },
+    {
+      "name": "mauer",
+      "path": "data/mauer.geojson",
+      "title": "Verlauf der Berliner Mauer 1989, die ersten 115 Linien als Ring um West-Berlin sortiert",
+      "format": "geojson",
+      "mediatype": "application/geo+json",
+      "encoding": "utf-8",
+      "licenses": [
+        {
+          "name": "DL-DE-ZERO-2.0",
+          "title": "Datenlizenz Deutschland Zero 2.0",
+          "path": "https://www.govdata.de/dl-de/zero-2-0"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Verlauf der Berliner Mauer, 1989",
+          "path": "https://daten.berlin.de/datensaetze/verlauf-der-berliner-mauer-1989-wfs-3dcda64c"
+        }
+      ]
+    },
+    {
+      "name": "gewaesser",
+      "path": "data/gewaesser.geojson",
+      "title": "Gewässer über 2 Hektar als Flächen, vereinfacht",
+      "format": "geojson",
+      "mediatype": "application/geo+json",
+      "encoding": "utf-8",
+      "licenses": [
+        {
+          "name": "DL-DE-ZERO-2.0",
+          "title": "Datenlizenz Deutschland Zero 2.0",
+          "path": "https://www.govdata.de/dl-de/zero-2-0"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Gewässerkarte Berlin",
+          "path": "https://daten.berlin.de/datensaetze/gewasserkarte-wms-e1bd384a"
+        }
+      ]
+    },
+    {
+      "name": "gewaesser-namen",
+      "path": "data/gewaesser_namen.json",
+      "title": "Alle Gewässer mit Namen, Fläche und Art",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "licenses": [
+        {
+          "name": "DL-DE-ZERO-2.0",
+          "title": "Datenlizenz Deutschland Zero 2.0",
+          "path": "https://www.govdata.de/dl-de/zero-2-0"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Gewässerkarte Berlin",
+          "path": "https://daten.berlin.de/datensaetze/gewasserkarte-wms-e1bd384a"
+        }
+      ]
+    },
+    {
+      "name": "baeume",
+      "path": "data/baeume.json",
+      "title": "Straßenbäume, gezählt pro Gattung und pro Bezirk",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "licenses": [
+        {
+          "name": "DL-DE-ZERO-2.0",
+          "title": "Datenlizenz Deutschland Zero 2.0",
+          "path": "https://www.govdata.de/dl-de/zero-2-0"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Baumbestand Berlin, Straßenbäume",
+          "path": "https://daten.berlin.de/datensaetze/baumbestand-berlin-wfs-48ad3a23"
+        }
+      ]
+    },
+    {
+      "name": "vornamen-2023",
+      "path": "data/vornamen_2023.json",
+      "title": "Vornamen 2023, gezählt pro Name, Geschlecht und Bezirk",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "licenses": [
+        {
+          "name": "CC-BY-3.0-DE",
+          "title": "CC BY 3.0 DE, BerlinOnline GmbH auf Basis von Daten des LABO Berlin",
+          "path": "https://creativecommons.org/licenses/by/3.0/de/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Liste der häufigen Vornamen 2023",
+          "path": "https://daten.berlin.de/datensaetze/liste-der-h-ufigen-vornamen-2023"
+        }
+      ]
+    },
+    {
+      "name": "badestellen",
+      "path": "data/badestellen.json",
+      "title": "Offizielle Badestellen mit Lage und Gewässer",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "licenses": [
+        {
+          "title": "CC BY, Landesamt für Gesundheit und Soziales (LAGeSo)",
+          "path": "https://daten.berlin.de/datensaetze/liste-der-badestellen-opendata-1568631"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Liste der Badestellen (LAGeSo)",
+          "path": "https://daten.berlin.de/datensaetze/liste-der-badestellen-opendata-1568631"
+        }
+      ]
+    },
+    {
+      "name": "weihnachtsmaerkte",
+      "path": "data/weihnachtsmaerkte.json",
+      "title": "Berliner Weihnachtsmärkte 2026 mit Lage und Datum",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "licenses": [
+        {
+          "title": "CC BY, Senatsverwaltung für Wirtschaft, Energie und Betriebe",
+          "path": "https://daten.berlin.de/datensaetze/simple_search_wwwberlindesenwebservicemaerktefesteweihnachtsmaerkte"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Berliner und Brandenburger Weihnachtsmärkte",
+          "path": "https://daten.berlin.de/datensaetze/simple_search_wwwberlindesenwebservicemaerktefesteweihnachtsmaerkte"
+        }
+      ]
+    },
+    {
+      "name": "ubahn",
+      "path": "data/ubahn.json",
+      "title": "U-Bahn-Netz: Linien mit Halten in Fahrtreihenfolge und alle Bahnhöfe",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "licenses": [
+        {
+          "title": "CC BY, VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+          "path": "https://daten.berlin.de/datensaetze/vbb-fahrplandaten-gtfs"
+        }
+      ],
+      "sources": [
+        {
+          "title": "VBB-Fahrplandaten",
+          "path": "https://daten.berlin.de/datensaetze/vbb-fahrplandaten-gtfs"
+        },
+        {
+          "title": "Verlauf der Berliner Mauer, 1989",
+          "path": "https://daten.berlin.de/datensaetze/verlauf-der-berliner-mauer-1989-wfs-3dcda64c"
+        }
+      ]
+    },
+    {
+      "name": "tram",
+      "path": "data/tram.json",
+      "title": "Tram-Netz: Haltestellen und welche nacheinander kommen",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "licenses": [
+        {
+          "title": "CC BY, VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+          "path": "https://daten.berlin.de/datensaetze/vbb-fahrplandaten-gtfs"
+        }
+      ],
+      "sources": [
+        {
+          "title": "VBB-Fahrplandaten",
+          "path": "https://daten.berlin.de/datensaetze/vbb-fahrplandaten-gtfs"
+        },
+        {
+          "title": "Verlauf der Berliner Mauer, 1989",
+          "path": "https://daten.berlin.de/datensaetze/verlauf-der-berliner-mauer-1989-wfs-3dcda64c"
+        }
+      ]
+    },
+    {
+      "name": "osm-bezirke",
+      "path": "data/osm_bezirke.json",
+      "title": "Clubs und Dönerläden aus OpenStreetMap, als Punkte und pro Bezirk gezählt",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "licenses": [
+        {
+          "name": "ODbL-1.0",
+          "title": "© OpenStreetMap-Mitwirkende, ODbL 1.0",
+          "path": "https://opendatacommons.org/licenses/odbl/1-0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "OpenStreetMap",
+          "path": "https://www.openstreetmap.org/copyright"
+        }
+      ]
+    }
+  ]
+}

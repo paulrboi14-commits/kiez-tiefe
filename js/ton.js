@@ -18,7 +18,7 @@ const Ton = (() => {
 
   function kontext() {
     if (!entsperrt || !AC) return null;
-    try { ac = ac || new AC(); if (ac.state === 'suspended') ac.resume(); } catch { return null; }
+    try { ac = ac || new AC(); if (ac.state === 'suspended') ac.resume()?.catch(() => {}); } catch { return null; }   // ohne catch meldet Firefox beim Verlassen der Seite einen Fehler
     return ac;
   }
   // Darf schon Ton kommen, bevor jemand getippt hat? (Manche Browser erlauben das, wenn man die Seite kennt.)
@@ -26,7 +26,7 @@ const Ton = (() => {
     if (!an || !AC) return false;
     if (navigator.userActivation?.hasBeenActive) entsperrt = true;
     if (!entsperrt) {
-      try { const a = new AC(); if (a.state === 'running') { ac = a; entsperrt = true; } else a.close(); } catch { /* kein Ton */ }
+      try { const a = new AC(); if (a.state === 'running') { ac = a; entsperrt = true; } else a.close()?.catch(() => {}); } catch { /* kein Ton */ }
     }
     return entsperrt;
   }
