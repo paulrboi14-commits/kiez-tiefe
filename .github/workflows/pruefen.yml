@@ -1,0 +1,42 @@
+# Läuft bei jeder Änderung: Lassen sich die Daten nachbauen, stimmen sie, und lässt sich das Spiel fehlerfrei spielen?
+name: Prüfen
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  daten:
+    name: Daten
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Aus den Rohdaten neu bauen, dabei darf sich nichts ändern
+        run: |
+          python3 scripts/prepare_data.py
+          python3 scripts/prepare_extra.py
+          git diff --exit-code data/
+      - name: Gegen andere Quellen prüfen
+        run: python3 scripts/pruefe_daten.py
+
+  spiel:
+    name: Spiel
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Browser einrichten
+        working-directory: tests
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+      - name: Randfälle
+        working-directory: tests
+        run: npm run randfaelle
+      - name: Alle 12 Runden
+        working-directory: tests
+        run: npm run alle-runden

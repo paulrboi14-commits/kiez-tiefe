@@ -31,14 +31,19 @@ function starteTimer(wrap, sekunden, fertig) {
   bar.style.transition = 'none';
   bar.style.transform = 'scaleX(1)';
   bar.getBoundingClientRect();
-  bar.style.transition = `transform ${sekunden}s linear, background .3s`;
-  bar.style.transform = 'scaleX(0)';
+  // Mit „weniger Bewegung“ läuft keine Animation: Dann springt der Balken jede Sekunde ein Stück weiter (siehe tick)
+  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!ruhig) {
+    bar.style.transition = `transform ${sekunden}s linear, background .3s`;
+    bar.style.transform = 'scaleX(0)';
+  }
   const ende = Date.now() + sekunden * 1000;
   clearInterval(timer);
   let zuletzt = null;
   const tick = () => {
     const rest = Math.max(0, Math.ceil((ende - Date.now()) / 1000));
     zahl.textContent = rest;
+    if (ruhig) bar.style.transform = `scaleX(${rest / sekunden})`;
     wrap.classList.toggle('knapp', rest <= 5);
     if (rest !== zuletzt && zuletzt !== null) {
       if (rest === 5) Ton.klingel(.7);

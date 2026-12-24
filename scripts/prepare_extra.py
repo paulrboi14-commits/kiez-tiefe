@@ -7,6 +7,7 @@ Die Rohdaten in data/raw/ wurden im Browser von den offiziellen Diensten geladen
 Aufruf (im Projektordner):  python scripts/prepare_extra.py
 """
 
+import csv
 import json
 import math
 from pathlib import Path
@@ -108,7 +109,7 @@ def rund_um_west_berlin(stuecke):
 kette, uebrig = rund_um_west_berlin(lines)
 # Fläche West-Berlins, nur aus dem Mauerverlauf
 WEST = [p for l in kette for p in l]
-write("mauer.geojson", {"type": "Feature", "properties": {"name": "Grenzmauer 1989"},
+write("mauer.geojson", {"type": "Feature", "properties": {"name": "Grenzmauer 1989", "ring": len(kette)},
                         "geometry": {"type": "MultiLineString", "coordinates": kette + uebrig}})
 
 
@@ -205,3 +206,14 @@ for n, b in sorted(bf.items()):
                       "bezirk": bezirk_of([lon, lat]), "km": round(km([lon, lat], ALEX), 1),
                       "seite": seite([lon, lat])})
 write("ubahn.json", {"linien": linien, "bahnhoefe": bahnhoefe})
+
+# Dasselbe als Tabelle zum Weiterverwenden: eine Zeile pro Linie und Halt
+BF = {b["name"]: b for b in bahnhoefe}
+with (OUT / "ubahnhoefe.csv").open("w", encoding="utf-8", newline="") as datei:
+    tabelle = csv.writer(datei, lineterminator="\n")
+    tabelle.writerow(["linie", "halt_nr", "bahnhof", "vbb_id", "lat", "lon", "bezirk", "seite_1989", "gesperrt"])
+    for ref, halte in sorted(ub.items()):
+        for nr, (vbb_id, n, lat, lon) in enumerate(halte, 1):
+            tabelle.writerow([ref, nr, n, vbb_id, lat, lon, BF[n]["bezirk"], BF[n]["seite"],
+                              "ja" if n in linien[ref].get("gesperrt", []) else "nein"])
+print(f"data/ubahnhoefe.csv: {sum(map(len, ub.values()))} Halte")

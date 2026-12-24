@@ -52,6 +52,9 @@ const Einsicht = (() => {
   const tag = (s) => { const [d, m, j] = String(s || '').split('.').map(Number); return j ? Date.UTC(j, m - 1, d) / 864e5 : NaN; };
   const datumText = (x) => new Date(x * 864e5).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 
+  // Der Ring um West-Berlin: Die ersten Stücke in mauer.geojson liegen der Reihe nach, der Rest gehört nicht dazu
+  const mauerRing = () => D.MAUER.geometry.coordinates.slice(0, D.MAUER.properties.ring).flat();
+
   // Ortsteile, die direkt an der Mauer lagen: ein Randpunkt höchstens 200 m von der Mauer weg,
   // oder ein Stück Mauer mitten im Ortsteil. Wird erst gerechnet, wenn die Grafik gebraucht wird.
   function anDerMauer() {
@@ -95,7 +98,8 @@ const Einsicht = (() => {
       return {
         werte: { n: B.length, w: west.length, o: ost.length, p_w: pro(west.length, B.length), p_f: pro(F.West, summe(F)) },
         karte: {
-          flaechen: D.ORT.features.map((f) => ({ form: f.geometry, art: f.properties.seite === 'West' ? 'k-land' : 'k-land k-ost' })),
+          // Erst alles wie der Osten, darüber die Fläche innerhalb der Mauer. So stimmt es auch in Staaken, das geteilt war.
+          flaechen: [...D.ORT.features.map((f) => ({ form: f.geometry, art: 'k-land k-ost' })), { form: { type: 'Polygon', coordinates: [mauerRing()] }, art: 'k-land' }],
           linien: [...netz(), { wege: D.MAUER.geometry.coordinates, art: 'k-mauer' }],
           punkte: [...west.map(bahnhof('k-a')), ...ost.map(bahnhof('k-b', true))],
           namen: [{ text: t('einsicht.west'), lng: 13.205, lat: 52.42 }, { text: t('einsicht.ost'), lng: 13.635, lat: 52.452, art: 'k-im-osten' },
@@ -422,8 +426,8 @@ const Einsicht = (() => {
   function enthuellen(bild) {
     const mauer = bild.querySelector('.k-mauer');
     if (!mauer || matchMedia('(prefers-reduced-motion: reduce)').matches || !window.IntersectionObserver) return;
-    const id = `mauer-${++masken}`, ring = D.MAUER.geometry.coordinates.flat().map(xy).join('L');
-    // Die Stücke liegen in mauer.geojson der Reihe nach um West-Berlin herum. Eine Maske fährt den Ring einmal ab.
+    const id = `mauer-${++masken}`, ring = mauerRing().map(xy).join('L');
+    // Eine Maske fährt den Ring einmal ab, dahinter erscheint die Mauer
     mauer.insertAdjacentHTML('beforebegin', `<mask id="${id}" maskUnits="userSpaceOnUse" x="-20" y="-20" width="600" height="600"><path class="k-spur" pathLength="1" d="M${ring}"/></mask>`);
     mauer.setAttribute('mask', `url(#${id})`);
     bild.classList.add('verdeckt');

@@ -1,20 +1,22 @@
 # Wissenschacht
 
-Ein Berlin-Quiz aus offenen Daten. Beitrag von Paul zum Open-Data-Ideenwettbewerb Berlin 2026/27. Arbeitstitel, vorher „Kiez-Tiefe“.
+Ein Berlin-Quiz aus zehn offenen Datensätzen. Beitrag von Paul zum Open-Data-Ideenwettbewerb Berlin 2026/27.
 
-Live: https://paulrboi14-commits.github.io/kiez-tiefe/
+**[Spielen](https://paulrboi14-commits.github.io/kiez-tiefe/)** · **[Berlin in 12 Grafiken](https://paulrboi14-commits.github.io/kiez-tiefe/#grafiken)** · [Daten](DATA.md) · [Methode](METHODE.md)
 
-- **12 Runden mit je 7 Fragen.** Runde 1 („Der Einstieg“) kommt immer zuerst, die anderen sind unter „Alle Runden“ spielbar.
+| Raten | Verstehen |
+|---|---|
+| ![Frage: Nenne einen Berliner Ortsteil, möglichst weit draußen](docs/spiel.png) | ![Karte: 128 von 175 U-Bahnhöfen liegen im früheren West-Berlin](docs/mauer.png) |
+
+- **12 Runden mit je 7 Fragen.** Runde 1 („Der Einstieg“) kommt immer zuerst, die anderen stehen unter „Alle Runden“.
 - **Nenne-Fragen:** Nenne etwas, das in einem Datensatz steht, zum Beispiel einen Vornamen oder einen U-Bahnhof. Je seltener die richtige Antwort, desto mehr Punkte.
 - **Karten-Fragen:** Tippe auf die Karte oder male nach, etwa die Spree oder die Grenze eines Ortsteils. Je näher dran, desto mehr Punkte.
-- **Der Schacht:** Die Punkte einer Runde bohren immer tiefer unter Berlin, durch Kanalisation, U-Bahn und Bunker bis zum Rupelton und weiter.
-- **Unter jeder Frage** steht, nach welchem Datensatz sie bewertet wird (zum Beispiel „Straßenbäume · daten.berlin.de“), mit Link.
-- Nach jeder Antwort erklärt das Spiel, was die Daten zeigen, mit Quelle: die Top 5 und die eigene Antwort mit ihrem Platz.
-- **Am Ende der Runde** zählen die Punkte hoch, gleich darunter geht es mit der nächsten offenen Runde weiter, und unter „Das wusstest du noch nicht“ stehen die Fakten zu den Fragen, die am schlechtesten liefen.
-- **Was sagt das über Berlin?** Nach jeder Runde eine kleine Grafik aus denselben Daten, zum Beispiel: Treptow-Köpenick ist der größte Bezirk und hat keinen einzigen U-Bahnhof. Alle Zahlen rechnet das Spiel beim Anzeigen aus den Dateien in `data/`, keine steht von Hand im Text. Darunter steht jeweils, was die Daten nicht zeigen (`js/einsicht.js`).
+- **Der Datensatz steht unter jeder Frage**, mit Link. Nach der Antwort zeigt das Spiel, was in den Daten steht: die besten drei, die eigene Antwort mit ihrem Platz und die letzte.
+- **Was sagt das über Berlin?** Nach jeder Runde kommt eine Karte oder Grafik aus denselben Daten. Runde 1 legt das U-Bahn-Netz auf den Verlauf der Mauer: 128 von 175 U-Bahnhöfen liegen im früheren West-Berlin. Darunter steht, was die Daten nicht zeigen, und die Zahlen gibt es als CSV.
+- **Der Schacht:** Die Punkte bohren immer tiefer unter Berlin, durch Kanalisation, U-Bahn und Bunker bis zum Rupelton und weiter.
 - **Teilen wie bei Wordle:** Der Link enthält die eigenen Punkte. Wer ihn öffnet, spielt dieselbe Runde und sieht am Ende den Vergleich.
 
-Keine KI im Spiel, kein Server, kein Login, keine fremden Server beim Spielen. Ergebnisse speichert nur der eigene Browser (`localStorage`).
+Kein Server, kein Login, keine KI im Spiel und keine fremden Server beim Spielen. Ergebnisse speichert nur der eigene Browser (`localStorage`). Das Projekt hieß am Anfang Kiez-Tiefe, darum heißt das Repository noch so.
 
 ## Starten
 
@@ -28,28 +30,49 @@ Dann http://localhost:8000 öffnen.
 
 ## Testen
 
-Zwei Tests im Browser: `alle-runden.mjs` spielt alle 12 Runden durch, nur mit der Tastatur, und meldet JavaScript-Fehler. `randfaelle.mjs` prüft, was beim Spielen schiefgehen kann: Die Zeit läuft bei jeder Frage ab, ein Doppelklick auf „Weiter“, HTML als Antwort, der Link eines Freundes, Tippfehler (Korrektur erst nach Enter), die eigene Antwort in der Liste, die Bezirks-Punkte, „So geht’s“, eine richtige Antwort, die bei Zeitende nur im Feld steht, der Klick in „Alle Runden“ und die Grafik zu jeder Runde.
-
 ```
+python scripts/pruefe_daten.py     # Daten gegen Statistikamt, BVG, berlin.de und OpenStreetMap
 cd tests
 npm install
 npx playwright install chromium
-npm test
+npm test                           # Spiel im Browser
 ```
+
+`alle-runden.mjs` spielt alle 12 Runden durch, nur mit der Tastatur, und meldet JavaScript-Fehler. `randfaelle.mjs` prüft 30 Dinge, die schiefgehen können: Die Zeit läuft ab, ein Doppelklick auf „Weiter“, HTML als Antwort, der Link eines Freundes, Tippfehler, die Bezirks-Punkte, die Grafik zu jeder Runde, „Ohne Zeitdruck“ und ob die Karte auf drei Bildschirmgrößen über der Knopfleiste endet.
 
 `npm run alle-runden` oder `npm run randfaelle` startet nur einen der beiden. `RUNDEN=1,5 npm run alle-runden` spielt nur diese Runden, `SICHTBAR=1` zeigt das Browser-Fenster.
 
 ## Daten neu aufbereiten
 
-Quellen, Lizenzen und gefundene Datenfehler stehen in `DATA.md`. Rohdaten liegen in `data/raw/`. Dann:
+Quellen, Lizenzen, Prüfung und gefundene Datenfehler stehen in [DATA.md](DATA.md). Rohdaten liegen in `data/raw/`.
 
 ```
+python scripts/fetch_odis.py       # optional neu laden: Bezirke
+python scripts/fetch_vbb.py        # optional neu laden: U-Bahn
+python scripts/fetch_osm.py        # optional neu laden: Clubs und Dönerläden
 python scripts/prepare_data.py     # Vornamen, Badestellen, Bezirke
-python scripts/fetch_osm.py        # optional: Clubs und Dönerläden aus OpenStreetMap
 python scripts/prepare_extra.py    # Ortsteile, Mauer, Bäume, Märkte, Gewässer, U-Bahn
+python scripts/pruefe_daten.py     # stimmt alles?
 ```
 
-Die beiden Skripte bauen aus `data/raw/` genau die Dateien, die das Spiel lädt (zuletzt nachgebaut und verglichen am 21.12.2026). Welche Rohdaten kein Skript lädt, steht in `DATA.md` unter „Grenzen und Nachbauen“.
+Die Skripte brauchen nur Python, keine Pakete. Sie bauen aus `data/raw/` genau die Dateien, die das Spiel lädt.
+
+## Für eine andere Stadt
+
+Am Spiel hängt wenig, das nur zu Berlin passt. Für eine andere Stadt:
+
+1. **Daten:** die Dateien in `data/` im selben Aufbau anlegen (Tabelle in [DATA.md](DATA.md)). Ortsteile, Bezirke und Vornamen hat fast jede Stadt. Fragen zu Daten, die es nicht gibt, lässt man in Schritt 2 weg.
+2. **Runden:** `data/ausgaben.json` neu schreiben. Eine Frage ist eine Zeile, zum Beispiel `{"art": "name", "b": "T"}` oder `{"art": "bahnhof_finden", "name": "Hermannplatz"}`.
+3. **Quellen und Spitznamen:** `data/regeln.json`. Von dort kommt der Datensatz unter jeder Frage.
+4. **Texte:** alle in `js/texte.js`. Eine zweite Sprache wäre dort ein zweiter Block.
+5. **Mitte der Stadt:** `ALEX` in `js/einsicht.js` und `scripts/prepare_extra.py`.
+
+## Neue Runde oder Frage
+
+1. Neue Runde in `data/ausgaben.json` eintragen (7 Fragen, `art` wie in den anderen Runden).
+2. Für eine neue `art`: Text in `js/texte.js`, Antwortliste oder Ziel in `js/game.js` (`baueRunde`).
+3. Slang und Spitznamen in `data/regeln.json` unter `slang` ergänzen.
+4. Grafik zur Runde in `js/einsicht.js` (`PRO_RUNDE` und `ARTEN`).
 
 ## Dateien
 
@@ -61,20 +84,22 @@ js/texte.js              ALLE Texte (Deutsch). Für Englisch: TEXTE.en ergänzen
 js/game.js               Ablauf, Runden, Punkte, Erklärungen, Teilen
 js/match.js              Antworten prüfen: Schreibweisen, Slang, Tippfehler (Korrektur erst nach Enter, zweites Enter gibt ab)
 js/map.js                Leaflet-Karte: Ortsteile, Gewässer, Bezirke, Abstände, Malen, Tastatur
+js/einsicht.js           „Was sagt das über Berlin?“ und „Berlin in 12 Grafiken“: Karten und Grafiken, aus den Daten gerechnet
 js/schacht.js            Der Schacht unter Berlin: Pixel-Welt, Bohrer, Vollbild, Schichten
 js/ton.js                Alle Sounds, im Browser erzeugt (keine Audiodateien)
 js/intro.js              Intro beim Öffnen: Pixel-Berlin mit Hochbahn, 100er-Bus und Späti, dann bohrt ein Bohrturm bis zur Startseite
 js/szene.js              Pixel-Berlin im Hintergrund (Fernsehturm, U-Bahn, Wolken, Tageszeit)
 js/ubahn.js              Die U-Bahn mit Pauls Graffiti-Piece als Pixel-Bild
 js/skizzen.js            Handgezeichnete Skizze zu jeder Frage
-js/einsicht.js           „Was sagt das über Berlin?“: eine Grafik nach jeder Runde, aus den Daten gerechnet
 data/ausgaben.json       Die 12 Runden mit je 7 Fragen
 data/regeln.json         Quellen, Punktestufen, Slang-Liste
-scripts/                 Datenaufbereitung (Python)
+data/ubahnhoefe.csv      Alle U-Bahnhöfe als Tabelle zum Weiterverwenden
+scripts/                 Daten laden, aufbereiten und prüfen (Python)
 tests/                   Automatische Tests (Playwright)
 vendor/leaflet/          Leaflet 1.9.4
 fonts/                   Jersey 10 (Logo), Pixelify Sans, Space Grotesk, DM Sans
-img/                     Graffiti-Piece und Tag für die U-Bahn, Vorschaubild für geteilte Links
+img/                     Graffiti-Piece für die U-Bahn, Vorschaubild für geteilte Links
+docs/                    Bilder für dieses README
 ```
 
 ## Punkte
@@ -82,6 +107,8 @@ img/                     Graffiti-Piece und Tag für die U-Bahn, Vorschaubild f�
 Pro Frage höchstens 100, pro Runde höchstens 700. 95 bis 100 Punkte sollen selten sein.
 
 - **Nenne-Fragen:** Anteil der Antwort an der häufigsten Antwort, Stufen in `data/regeln.json` (10 bis 100). Namen erreichen höchstens 85, weil Namen, die nur einmal vergeben wurden, nicht einzeln in den Daten stehen. Die seltensten Namen der Liste (zweimal vergeben) geben immer 85, auch bei Buchstaben mit kurzer Liste.
+- **Bäume:** wie oben, aber 100 nur für Gattungen, von denen weniger als 10 an Berlins Straßen stehen. Das sind 24 von 89.
+- **Badeseen:** Je weniger Badestellen, desto mehr. Seen mit nur einer Badestelle geben 60, mehr geht nicht, weil das gut die Hälfte ist.
 - **Ortsteil:** Abstand zum Alexanderplatz, weiter draußen gibt mehr. **Gewässer:** kleiner gibt mehr.
 - **U-Bahnhof einer Linie:** Umsteigebahnhof 10, Endstation 15, sonst Abstand zum Alexanderplatz im Verhältnis zum weitesten Bahnhof der Linie (ab 97 % = 100, ab 85 % = 85, ab 65 % = 60, sonst 30). So kann jede Linie 100 geben.
 - **Endstation:** Abstand zum Alexanderplatz im Verhältnis zur weitesten Endstation (Hönow): ab 97 % = 100, ab 85 % = 85, ab 65 % = 60, ab 40 % = 30, sonst 15. Kurt-Schumacher-Platz zählt mit, solange die U6 dort wegen Bauarbeiten endet.
@@ -96,23 +123,19 @@ Pro Frage höchstens 100, pro Runde höchstens 700. 95 bis 100 Punkte sollen sel
 ## Barrierefreiheit
 
 - Alles geht mit der Tastatur. Auf der Karte: Pfeiltasten verschieben, Plus und Minus zoomen, Enter setzt den Punkt im Fadenkreuz. Beim Malen setzt die Leertaste Punkte, Enter schließt die Linie ab. Für Bezirks-Fragen gibt es zusätzlich eine Auswahlliste.
-- Kontrast mindestens 4,5 : 1 für Text, geprüft mit axe-core (0 Verstöße auf Start, Frage, Karte, Erklärung und Ergebnis, hell und dunkel). Lighthouse: Barrierefreiheit 100.
+- „Ohne Zeitdruck spielen“ auf der Startseite schaltet alle Zeitbalken ab.
+- Karten und Grafiken haben eine Beschreibung für Screenreader und eine CSV mit allen Zahlen. Bedeutung hängt nie nur an der Farbe: West ist ein Kreis, Ost ein Quadrat.
+- Kontrast mindestens 4,5 : 1 für Text. axe-core findet 0 Verstöße auf Start, Frage, Ergebnis, „Alle Runden“ und „Berlin in 12 Grafiken“, hell am Laptop und dunkel am Handy (24.12.2026). Lighthouse: Barrierefreiheit 100.
 - „Bewegung reduzieren“ im System schaltet Animationen, Vollbild und Wackeln ab.
 - Hell- und Dunkel-Modus, Ton abschaltbar.
 
 ## Ladezeit
 
-Keine Frameworks, keine fremden Server, Schriften und Leaflet liegen im Projekt. Die Pixel-Bilder (Stadt, Intro, Schacht) werden beim Start im Browser gemalt, die Farbverläufe dabei direkt in den Bildspeicher statt mit einem Zeichenbefehl pro Pixel. Lighthouse (Handy, lokal ohne Komprimierung): Leistung 94, Total Blocking Time 140 ms.
-
-## Neue Runde oder Frage
-
-1. Neue Runde in `data/ausgaben.json` eintragen (7 Fragen, `art` wie in den anderen Runden).
-2. Für eine neue `art`: Text in `js/texte.js`, Antwortliste bzw. Ziel in `js/game.js` (`baueRunde`).
-3. Slang und Spitznamen in `data/regeln.json` unter `slang` ergänzen.
+Keine Frameworks, keine fremden Server, Schriften und Leaflet liegen im Projekt. Die Pixel-Bilder (Stadt, Intro, Schacht) werden beim Start im Browser gemalt, die Farbverläufe dabei direkt in den Bildspeicher statt mit einem Zeichenbefehl pro Pixel. Lighthouse (Handy, lokal ohne Komprimierung, 24.12.2026): Leistung 92, Total Blocking Time 130 ms.
 
 ## Methode und KI
 
-Wie ich vorgegangen bin, wofür ich KI (Claude von Anthropic) genutzt habe und wie geprüft wurde, steht in `METHODE.md`.
+Wie ich vorgegangen bin, wofür ich KI (Claude von Anthropic) genutzt habe und wie geprüft wurde, steht in [METHODE.md](METHODE.md).
 
 ## Lizenzen
 
