@@ -199,14 +199,21 @@ function pruefe(ok, text) { console.log(`${ok ? 'ok  ' : 'FEHLER'} ${text}`); if
     return gut && zeilen > 10;
   }));
   pruefe(boxen.every(Boolean), `Was sagt das über Berlin: ${boxen.filter(Boolean).length} von ${boxen.length} Runden mit Grafik, Quelle und CSV`);
-  // Die Aussage zu Runde 1 aus den Daten nachgezählt
-  const [west, ost, text] = await s.evaluate(() => {
+  // Die Aussage zu Runde 1 aus den Daten nachgezählt: U-Bahn vor allem im Westen, Tram vor allem im Osten
+  const r1 = await s.evaluate(() => {
     const el = document.createElement('section');
     Einsicht.zeigen(1, el);
-    const z = (x) => D.UB.bahnhoefe.filter((b) => b.seite === x).length;
-    return [z('West'), z('Ost'), el.textContent];
+    const z = (liste, x) => liste.filter((h) => h.seite === x).length, B = D.UB.bahnhoefe, H = D.TRAM.halte;
+    return { u: [z(B, 'West'), z(B, 'Ost')], h: [z(H, 'West'), z(H, 'Ost')], text: el.textContent };
   });
-  pruefe(west + ost === 175 && text.includes(`${west} von 175`), `Runde 1: ${west} U-Bahnhöfe im früheren Westen, ${ost} im Osten`);
+  pruefe(r1.u[0] + r1.u[1] === 175 && r1.text.includes(`${r1.u[0]} von 175`), `Runde 1: ${r1.u[0]} U-Bahnhöfe im früheren Westen, ${r1.u[1]} im Osten`);
+  pruefe(r1.text.includes(`${r1.h[1]} von ${r1.h[0] + r1.h[1]}`), `Runde 1: ${r1.h[0]} Tram-Haltestellen im früheren Westen, ${r1.h[1]} im Osten`);
+  // Die Erklärung zur letzten Frage: Der Bezirk ohne U-Bahnhof hat die meisten Tram-Haltestellen
+  const [bezirk, halte, ohneBahn] = await s.evaluate(() => {
+    const [b, n] = Object.entries(proBezirk('tram')).sort((x, y) => y[1] - x[1])[0];
+    return [b, n, proBezirk('bahnhoefe')[b] === 0];
+  });
+  pruefe(ohneBahn, `Meiste Tram-Haltestellen: ${bezirk} (${halte}), dort gibt es keinen U-Bahnhof`);
   // Die 100 Kinder zu Runde 3 müssen zum echten Anteil der Top-10-Vornamen passen
   const [kinder, top, anteil] = await s.evaluate(() => {
     const el = document.createElement('section');

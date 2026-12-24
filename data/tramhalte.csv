@@ -1,0 +1,409 @@
+haltestelle,vbb_id,linien,lat,lon,bezirk,seite_1989
+Lübecker Straße,de:11000:900002205,M5 M8 M10,52.5262,13.346,Mitte,West
+Kriminalgericht Moabit,de:11000:900002206,M5 M8 M10,52.5266,13.3546,Mitte,West
+Turmstraße,de:11000:900003174,M5 M8 M10,52.5264,13.3406,Mitte,West
+Hauptbahnhof,de:11000:900003201,M5 M8 M10 12,52.5266,13.3697,Mitte,West
+Alt-Moabit/Rathenower Straße,de:11000:900003203,M5 M8 M10,52.5235,13.358,Mitte,West
+Clara-Jaschke-Straße,de:11000:900003255,M5 M8 12,52.5251,13.3662,Mitte,West
+Lesser-Ury-Weg,de:11000:900003257,M5 M8 M10 12,52.5243,13.3623,Mitte,West
+Lüneburger Straße,de:11000:900003259,M5 M8 12,52.5231,13.3618,Mitte,West
+Nordbahnhof,de:11000:900007104,M8 M10 12,52.532,13.3883,Mitte,Ost
+Wolliner Straße,de:11000:900007105,M10,52.5399,13.4017,Mitte,West
+Bernauer Straße,de:11000:900007110,M10,52.5383,13.396,Mitte,West
+Gedenkstätte Berliner Mauer,de:11000:900007150,M10,52.5358,13.3907,Mitte,West
+Grüntaler Straße,de:11000:900007160,M13 50,52.5554,13.3906,Mitte,West
+Seestraße,de:11000:900009103,M13 50,52.5501,13.3514,Mitte,West
+Seestraße/Amrumer Straße,de:11000:900009105,M13 50,52.5466,13.3446,Mitte,West
+Osloer Straße,de:11000:900009202,M13 50,52.5567,13.3729,Mitte,West
+Osloer Straße/Prinzenallee,de:11000:900009204,M13 50,52.556,13.3834,Mitte,West
+Drontheimer Straße,de:11000:900009206,M13 50,52.5564,13.3782,Mitte,West
+Virchow-Klinikum,de:11000:900010251,M13 50,52.5438,13.3393,Mitte,West
+Louise-Schroeder-Platz,de:11000:900011201,M13 50,52.557,13.3664,Mitte,West
+Osram-Höfe,de:11000:900011252,M13 50,52.5537,13.3582,Mitte,West
+Friedrichstraße,de:11000:900100001,M1 12,52.5194,13.3884,Mitte,Ost
+Hackescher Markt,de:11000:900100002,M1 M4 M5 M6,52.5227,13.4028,Mitte,Ost
+Alexanderplatz,de:11000:900100005,M4 M5 M6,52.5221,13.4146,Mitte,Ost
+Oranienburger Straße,de:11000:900100007,M1 M5,52.5251,13.3924,Mitte,Ost
+Naturkundemuseum,de:11000:900100009,M5 M8 M10 12,52.5304,13.3826,Mitte,Ost
+Rosa-Luxemburg-Platz,de:11000:900100016,M8,52.5285,13.411,Mitte,Ost
+Oranienburger Tor,de:11000:900100019,M1 M5 12,52.5254,13.3877,Mitte,Ost
+Rosenthaler Platz,de:11000:900100023,M1 M8,52.53,13.402,Mitte,Ost
+Alexanderplatz Bhf/Dircksenstraße,de:11000:900100024,M2,52.5215,13.412,Mitte,Ost
+Alexanderplatz Bhf/Gontardstraße,de:11000:900100026,M4 M5 M6,52.521,13.4113,Mitte,Ost
+Alexanderplatz Bhf/Memhardstraße,de:11000:900100030,M2,52.5235,13.4114,Mitte,Ost
+Am Kupfergraben,de:11000:900100038,M1 12,52.5193,13.3945,Mitte,Ost
+Mollstraße/Otto-Braun-Straße,de:11000:900100040,M2 M4 M5 M6 M8,52.5251,13.42,Mitte,Ost
+Brunnenstraße/Invalidenstraße,de:11000:900100041,M8 12,52.5324,13.3987,Mitte,Ost
+Zionskirchplatz,de:11000:900100042,M1 12,52.5345,13.4056,Mitte,Ost
+Weinmeisterstraße/Gipsstraße,de:11000:900100080,M1,52.5253,13.4035,Mitte,Ost
+Invalidenpark,de:11000:900100503,M5 M8 M10 12,52.5287,13.3767,Mitte,Ost
+Pappelplatz,de:11000:900100504,M8 12,52.5323,13.3946,Mitte,Ost
+Hannoversche Straße,de:11000:900100506,M5 12,52.5276,13.3867,Mitte,Ost
+Monbijouplatz,de:11000:900100512,M1 M5,52.5238,13.3979,Mitte,Ost
+Spandauer Straße/Marienkirche,de:11000:900100515,M4 M5 M6,52.5205,13.4048,Mitte,Ost
+Universitätsstraße,de:11000:900100540,M1 12,52.5191,13.3915,Mitte,Ost
+Georgenstraße/Am Kupfergraben,de:11000:900100541,M1 12,52.5203,13.3937,Mitte,Ost
+Naturkundemuseum,de:11000:900100710,M5 12,52.5302,13.3835,Mitte,Ost
+Oranienburger Tor,de:11000:900100819,M1 M5,52.5262,13.3881,Mitte,Ost
+Schönhauser Allee,de:11000:900110001,M1,52.5494,13.4137,Pankow,Ost
+Prenzlauer Allee,de:11000:900110002,M2,52.5451,13.4276,Pankow,Ost
+Greifswalder Straße,de:11000:900110003,M2 M4,52.5408,13.4384,Pankow,Ost
+Landsberger Allee,de:11000:900110004,M4 M5 M6 M8 M10 18,52.5287,13.4566,Pankow,Ost
+Eberswalder Straße,de:11000:900110006,M1 M2 M10 12,52.5406,13.4119,Pankow,Ost
+Schönhauser Allee/Bornholmer Straße,de:11000:900110007,M1 M2 M13 50,52.5537,13.4145,Pankow,Ost
+Schönfließer Straße,de:11000:900110008,M1 M2 M13 50,52.5541,13.4087,Pankow,Ost
+Eberswalder Straße/Pappelallee,de:11000:900110009,M1 12,52.5415,13.4128,Pankow,Ost
+Björnsonstraße,de:11000:900110010,M1 M2 M13 50,52.5544,13.4035,Pankow,Ost
+Bornholmer Straße,de:11000:900110011,M13 50,52.5549,13.3958,Mitte,West
+Prenzlauer Allee/Ostseestraße,de:11000:900110013,M2,52.5506,13.4299,Pankow,Ost
+Stahlheimer Straße/Wisbyer Straße,de:11000:900110015,M1 M2 M13 12 50,52.5525,13.4245,Pankow,Ost
+Greifswalder Straße/Ostseestraße,de:11000:900110016,M2 M4,52.5455,13.4446,Pankow,Ost
+Prenzlauer Allee/Danziger Straße,de:11000:900110017,M2 M10,52.5392,13.4242,Pankow,Ost
+Friedrich-Ludwig-Jahn-Sportpark,de:11000:900110018,M2 M10,52.541,13.4062,Pankow,Ost
+Am Friedrichshain,de:11000:900110019,M2 M4,52.5287,13.4244,Pankow,Ost
+Greifswalder Straße/Danziger Straße,de:11000:900110020,M2 M4 M10,52.5362,13.4331,Pankow,Ost
+Kniprodestraße/Danziger Straße,de:11000:900110021,M2 M10,52.532,13.4414,Pankow,Ost
+Mollstraße/Prenzlauer Allee,de:11000:900110022,M2 M8,52.5271,13.4164,Pankow,Ost
+Arnswalder Platz,de:11000:900110025,M2 M10,52.5341,13.4375,Pankow,Ost
+Karl-Lade-Straße,de:11000:900110029,M4 M5 M6 M8 M10 18,52.5292,13.4628,Lichtenberg,Ost
+Oderbruchstraße,de:11000:900110030,M5 M6,52.5305,13.4615,Pankow,Ost
+Humannplatz,de:11000:900110500,M1 12,52.5496,13.4215,Pankow,Ost
+Stargarder Straße,de:11000:900110501,M1 12,52.5465,13.4182,Pankow,Ost
+Raumerstraße,de:11000:900110502,M1 12,52.544,13.4155,Pankow,Ost
+Milastraße,de:11000:900110503,M1,52.5453,13.4128,Pankow,Ost
+Schwedter Straße,de:11000:900110505,M1 12,52.5369,13.4079,Pankow,Ost
+Prenzlauer Allee/Metzer Straße,de:11000:900110506,M2,52.531,13.4194,Pankow,Ost
+Knaackstraße,de:11000:900110507,M2,52.5332,13.4207,Pankow,Ost
+Marienburger Straße,de:11000:900110508,M2,52.5356,13.4221,Pankow,Ost
+Erich-Weinert-Straße,de:11000:900110509,M2,52.5478,13.4287,Pankow,Ost
+Fröbelstraße,de:11000:900110510,M2,52.542,13.4259,Pankow,Ost
+Husemannstraße,de:11000:900110511,M2 M10,52.54,13.4188,Pankow,Ost
+Winsstraße,de:11000:900110512,M2 M10,52.5377,13.4286,Pankow,Ost
+Thomas-Mann-Straße,de:11000:900110515,M2 M4,52.5434,13.4414,Pankow,Ost
+Hufelandstraße,de:11000:900110521,M2 M4,52.5326,13.4289,Pankow,Ost
+Paul-Heyse-Straße,de:11000:900110523,M10,52.5291,13.4448,Pankow,Ost
+Björnsonstraße,de:11000:900110710,M1 M2 50,52.5553,13.4026,Pankow,Ost
+Prenzlauer Allee/Ostseestraße,de:11000:900110713,M1 M2 M13 12 50,52.5515,13.4292,Pankow,Ost
+Friedrich-Ludwig-Jahn-Sportpark,de:11000:900110718,M2 M10,52.5415,13.4067,Pankow,Ost
+Frankfurter Allee,de:11000:900120001,M13 16,52.514,13.4775,Lichtenberg,Ost
+Warschauer Straße,de:11000:900120004,M10,52.505,13.4486,Friedrichshain-Kreuzberg,Ost
+Frankfurter Tor,de:11000:900120008,M10 21,52.5154,13.4539,Friedrichshain-Kreuzberg,Ost
+Warschauer Straße,de:11000:900120011,M10 M13,52.5081,13.4506,Friedrichshain-Kreuzberg,Ost
+Holteistraße,de:11000:900120013,M13 21,52.5086,13.4663,Friedrichshain-Kreuzberg,Ost
+Grünberger Straße/Warschauer Straße,de:11000:900120014,M10,52.5121,13.4524,Friedrichshain-Kreuzberg,Ost
+Landsberger Allee/Petersburger Straße,de:11000:900120016,M4 M5 M6 M8 M10 18,52.526,13.4463,Friedrichshain-Kreuzberg,Ost
+Virchowstraße,de:11000:900120017,M5 M6 M8 M10 18,52.5258,13.442,Friedrichshain-Kreuzberg,Ost
+Platz der Vereinten Nationen,de:11000:900120019,M4 M5 M6 M8,52.5233,13.433,Friedrichshain-Kreuzberg,Ost
+Revaler Straße,de:11000:900120021,M10 M13,52.5093,13.4513,Friedrichshain-Kreuzberg,Ost
+Jessnerstraße,de:11000:900120029,M13 16,52.512,13.474,Friedrichshain-Kreuzberg,Ost
+Büschingstraße,de:11000:900120511,M4 M5 M6 M8,52.5231,13.4272,Friedrichshain-Kreuzberg,Ost
+Klinikum im Friedrichshain,de:11000:900120513,M4 M5 M6 M8,52.5241,13.4402,Friedrichshain-Kreuzberg,Ost
+Straßmannstraße,de:11000:900120515,M10,52.5227,13.4502,Friedrichshain-Kreuzberg,Ost
+Bersarinplatz,de:11000:900120516,M10,52.5194,13.4524,Friedrichshain-Kreuzberg,Ost
+Niederbarnimstraße,de:11000:900120517,21,52.5128,13.4578,Friedrichshain-Kreuzberg,Ost
+Wismarplatz,de:11000:900120518,21,52.5111,13.4634,Friedrichshain-Kreuzberg,Ost
+Neue Bahnhofstraße,de:11000:900120519,21,52.5065,13.4697,Friedrichshain-Kreuzberg,Ost
+Kopernikusstraße/Warschauer Straße,de:11000:900120526,M13,52.5106,13.4526,Friedrichshain-Kreuzberg,Ost
+Libauer Straße,de:11000:900120527,M13,52.5102,13.4546,Friedrichshain-Kreuzberg,Ost
+Simplonstraße,de:11000:900120528,M13,52.5099,13.4564,Friedrichshain-Kreuzberg,Ost
+Wühlischstraße/Gärtnerstraße,de:11000:900120529,M13,52.509,13.46,Friedrichshain-Kreuzberg,Ost
+Proskauer Straße,de:11000:900120538,M10 21,52.5199,13.4633,Friedrichshain-Kreuzberg,Ost
+James-Hobrecht-Straße,de:11000:900120539,M10 21,52.5202,13.4676,Friedrichshain-Kreuzberg,Ost
+Traveplatz,de:11000:900120540,M13 16,52.512,13.4697,Friedrichshain-Kreuzberg,Ost
+Forckenbeckplatz,de:11000:900120542,M10 21,52.5203,13.459,Friedrichshain-Kreuzberg,Ost
+Landsberger Allee/Petersburger Straße,de:11000:900120716,M10,52.5269,13.4472,Pankow,Ost
+Bersarinplatz,de:11000:900120816,M10 21,52.519,13.4543,Friedrichshain-Kreuzberg,Ost
+Pankow-Heinersdorf,de:11000:900130001,50,52.5775,13.4279,Pankow,Ost
+Pankow,de:11000:900130002,M1 50,52.5673,13.4122,Pankow,Ost
+Vinetastraße,de:11000:900130011,M1 50,52.5594,13.4132,Pankow,Ost
+Pankow Kirche,de:11000:900130013,M1 50,52.5704,13.4096,Pankow,Ost
+Galenusstraße,de:11000:900130016,50,52.582,13.4286,Pankow,Ost
+Pankower Straße,de:11000:900130017,50,52.585,13.4289,Pankow,Ost
+Rathaus Pankow,de:11000:900130501,M1,52.5695,13.4042,Pankow,Ost
+Stiftsweg,de:11000:900130502,50,52.5726,13.4154,Pankow,Ost
+Masurenstraße,de:11000:900130512,M1 50,52.5634,13.4128,Pankow,Ost
+Mendelstraße,de:11000:900130520,50,52.575,13.4194,Pankow,Ost
+Würtzstraße,de:11000:900130522,50,52.5761,13.4245,Pankow,Ost
+Pankow Kirche,de:11000:900130713,50,52.5712,13.4109,Pankow,Ost
+Schillerstraße,de:11000:900131001,M1,52.5922,13.4109,Pankow,Ost
+Bürgerpark Pankow,de:11000:900131004,M1,52.5715,13.3984,Pankow,Ost
+Pastor-Niemöller-Platz,de:11000:900131005,M1,52.5802,13.3969,Pankow,Ost
+Nordend,de:11000:900131006,M1,52.5902,13.4027,Pankow,Ost
+Tschaikowskistraße,de:11000:900131505,M1,52.576,13.3987,Pankow,Ost
+Friedrich-Engels-Straße/Eichenstraße,de:11000:900131508,M1,52.585,13.3903,Pankow,Ost
+Kuckhoffstraße,de:11000:900131510,M1,52.5838,13.4031,Pankow,Ost
+Waldemarstraße,de:11000:900131519,M1,52.5908,13.4062,Pankow,Ost
+Heinrich-Böll-Straße,de:11000:900131526,M1,52.5876,13.4017,Pankow,Ost
+Hermann-Hesse-Straße/Waldstraße,de:11000:900131527,M1,52.5806,13.4017,Pankow,Ost
+Grabbeallee/Pastor-Niemöller-Platz,de:11000:900131528,M1,52.5788,13.3983,Pankow,Ost
+Am Iderfenngraben,de:11000:900131529,M1,52.5825,13.3922,Pankow,Ost
+Hauptstraße/Friedrich-Engels-Straße,de:11000:900132010,M1,52.597,13.3765,Pankow,Ost
+Rosenthal Nord,de:11000:900132014,M1,52.5986,13.3728,Pankow,Ost
+Wiesenwinkel,de:11000:900132500,M1,52.5944,13.381,Pankow,Ost
+Angerweg,de:11000:900132501,M1,52.5918,13.3839,Pankow,Ost
+Nordendstraße,de:11000:900132502,M1,52.5886,13.3883,Pankow,Ost
+Französisch Buchholz Kirche,de:11000:900134011,50,52.6071,13.4336,Pankow,Ost
+Blankenfelder Straße,de:11000:900134500,50,52.6018,13.4315,Pankow,Ost
+Rosenthaler Straße,de:11000:900134501,50,52.596,13.4328,Pankow,Ost
+Marienstraße/Pasewalker Straße,de:11000:900134502,50,52.5925,13.4315,Pankow,Ost
+Pasewalker Straße/Blankenburger Weg,de:11000:900134503,50,52.5895,13.4304,Pankow,Ost
+Hugenottenplatz,de:11000:900134509,50,52.606,13.4193,Pankow,Ost
+Guyotstraße,de:11000:900134511,50,52.6053,13.4164,Pankow,Ost
+Franz. Buchholz Friedhof,de:11000:900134512,50,52.6082,13.4289,Pankow,Ost
+Arnouxstraße,de:11000:900134513,50,52.6072,13.4239,Pankow,Ost
+Pasedagplatz,de:11000:900140002,12 27,52.5597,13.4606,Pankow,Ost
+Albertinenstraße,de:11000:900140005,M1 M2 M4 M13 12 50,52.5498,13.4577,Pankow,Ost
+Weißer See,de:11000:900140006,M1 M2 M4 M13 12 50,52.5517,13.4656,Pankow,Ost
+Hansastraße/Buschallee,de:11000:900140007,M4 27,52.5534,13.4804,Pankow,Ost
+Antonplatz,de:11000:900140011,M1 M2 M4 M13 12 50,52.5485,13.452,Pankow,Ost
+Falkenberger Straße/Berliner Allee,de:11000:900140012,M1 M2 M4 M13 12 27 50,52.5546,13.4677,Pankow,Ost
+Giersstraße,de:11000:900140014,M4,52.5545,13.4825,Pankow,Ost
+Gustav-Adolf-Straße/Langhansstraße,de:11000:900140017,M1 M2 M13 12 50,52.5536,13.4348,Pankow,Ost
+Friesickestraße,de:11000:900140505,M1 M2 M13 12 50,52.5518,13.4405,Pankow,Ost
+Behaimstraße,de:11000:900140506,M1 M2 M13 12 50,52.5497,13.4472,Pankow,Ost
+Stadion Buschallee/Hansastraße,de:11000:900140517,M4,52.5568,13.4873,Pankow,Ost
+Sulzfelder Straße,de:11000:900140518,M4 M13 27,52.5534,13.4758,Pankow,Ost
+Buschallee,de:11000:900140519,M4 M13 27,52.5537,13.4695,Pankow,Ost
+Berliner Allee/Rennbahnstraße,de:11000:900140713,M1 M2 M4 M13 12 27 50,52.5572,13.4667,Pankow,Ost
+Heinersdorf,de:11000:900141001,M2,52.5726,13.4372,Pankow,Ost
+Heinersdorf Kirche,de:11000:900141002,M2,52.5685,13.439,Pankow,Ost
+Tino-Schwierzina-Straße,de:11000:900141502,M2,52.5622,13.4348,Pankow,Ost
+Rothenbachstraße,de:11000:900141503,M2,52.5701,13.4377,Pankow,Ost
+Am Wasserturm,de:11000:900141504,M2,52.5651,13.436,Pankow,Ost
+Am Steinberg,de:11000:900141506,M2,52.5584,13.4333,Pankow,Ost
+Prenzlauer Promenade/Am Steinberg,de:11000:900141507,M2,52.5566,13.4297,Pankow,Ost
+Hansastraße/Malchower Weg,de:11000:900150002,M4,52.5613,13.4997,Lichtenberg,Ost
+Rhinstraße/Plauener Straße,de:11000:900150005,M4 M5 M17 27,52.5396,13.5142,Lichtenberg,Ost
+Oberseestraße,de:11000:900150007,M5,52.547,13.498,Lichtenberg,Ost
+Rhinstraße/Gärtnerstraße,de:11000:900150008,M4 M5 M17 27,52.5459,13.5098,Lichtenberg,Ost
+Degnerstraße/Suermondtstraße,de:11000:900150010,27,52.5498,13.498,Lichtenberg,Ost
+Hohenschönhauser Straße,de:11000:900150011,M5 M6,52.5358,13.4725,Lichtenberg,Ost
+Alt-Hohenschönhausen,de:11000:900150020,M5 27,52.5488,13.5048,Lichtenberg,Ost
+Anna-Ebermann-Straße,de:11000:900150500,M4 M5 M17,52.5549,13.5122,Lichtenberg,Ost
+Feldtmannstraße,de:11000:900150501,M4,52.5598,13.4954,Lichtenberg,Ost
+Gehrenseestraße,de:11000:900150504,M4 M5 M17 27,52.551,13.5093,Lichtenberg,Ost
+Altenhofer Straße,de:11000:900150509,M6 16,52.5349,13.4802,Lichtenberg,Ost
+Sandinostraße,de:11000:900150510,M5 M6,52.5382,13.4798,Lichtenberg,Ost
+Simon-Bolivar-Straße,de:11000:900150511,M5 M6,52.5397,13.484,Lichtenberg,Ost
+Werneuchener Straße,de:11000:900150512,M5 M6,52.5425,13.4895,Lichtenberg,Ost
+Freienwalder Straße,de:11000:900150513,M5 M6,52.5444,13.4932,Lichtenberg,Ost
+Am Faulen See,de:11000:900150514,27,52.5506,13.4946,Lichtenberg,Ost
+Orankestrand,de:11000:900150515,27,52.5523,13.4858,Pankow,Ost
+Betriebshof Indira-Gandhi-Straße,de:11000:900150518,M4 M13 12,52.5443,13.4687,Lichtenberg,Ost
+Sportforum,de:11000:900150519,M4 M13 12,52.5385,13.4713,Lichtenberg,Ost
+Gounodstraße,de:11000:900150522,M4 M13 12,52.5484,13.4671,Pankow,Ost
+Hohenschönhauser Straße,de:11000:900150711,M4 M5 M13 12 16,52.5355,13.4741,Lichtenberg,Ost
+Zingster Straße,de:11000:900151003,M4 M5,52.5726,13.4951,Lichtenberg,Ost
+Zingster Straße/Ribnitzer Straße,de:11000:900151004,M4 M5,52.5702,13.4973,Lichtenberg,Ost
+Prerower Platz,de:11000:900151006,M4 M5 M17,52.5633,13.5052,Lichtenberg,Ost
+Ahrenshooper Straße,de:11000:900151501,M4 M5,52.5662,13.5019,Lichtenberg,Ost
+Hohenschönhausen,de:11000:900152001,M4 M5 M17,52.5664,13.5135,Lichtenberg,Ost
+Welsestraße,de:11000:900152003,M4 M5 M17,52.5692,13.5255,Lichtenberg,Ost
+Prendener Straße,de:11000:900152006,M4 M5 M17,52.5685,13.5199,Lichtenberg,Ost
+Falkenberg,de:11000:900152007,M4 M5 M17,52.57,13.5269,Lichtenberg,Ost
+Rüdickenstraße,de:11000:900152508,M4 M5 M17,52.56,13.51,Lichtenberg,Ost
+Arnimstraße,de:11000:900152509,M4 M5 M17,52.5586,13.5149,Lichtenberg,Ost
+Rummelsburg,de:11000:900160001,21,52.5008,13.4767,Lichtenberg,Ost
+Heizkraftwerk Klingenberg,de:11000:900160006,21,52.4879,13.4961,Lichtenberg,Ost
+Köpenicker Chaussee/Blockdammweg,de:11000:900160007,21,52.4833,13.5019,Lichtenberg,Ost
+Roederplatz,de:11000:900160010,M4 M5 M13 12 16,52.5273,13.4795,Lichtenberg,Ost
+Herzbergstraße/Siegfriedstraße,de:11000:900160012,M4 M5 M10 M13 M17 12 21 27 37 67,52.5255,13.4997,Lichtenberg,Ost
+Möllendorffstraße/Storkower Straße,de:11000:900160014,M10 M13 16 21,52.5236,13.4796,Lichtenberg,Ost
+Freiaplatz,de:11000:900160016,21 37,52.5155,13.4987,Lichtenberg,Ost
+Loeperplatz,de:11000:900160017,M10 M13 16 21,52.5202,13.4794,Lichtenberg,Ost
+Landsberger Allee/Weißenseer Weg,de:11000:900160018,M4 M5 M13 12 16,52.5325,13.4766,Lichtenberg,Ost
+Lichtenberg Bhf/Siegfriedstraße,de:11000:900160020,21 37,52.5124,13.4978,Lichtenberg,Ost
+Lichtenberg Bhf/Gudrunstraße,de:11000:900160021,21 37,52.5126,13.5006,Lichtenberg,Ost
+Gustav-Holzmann-Straße,de:11000:900160502,21,52.4932,13.4905,Lichtenberg,Ost
+Judith-Auer-Straße,de:11000:900160508,M5 M6,52.5341,13.4678,Lichtenberg,Ost
+Bernhard-Bästlein-Straße,de:11000:900160509,M4 M5 M6 M8 M10 M13 12 16 18 21,52.5267,13.4823,Lichtenberg,Ost
+Anton-Saefkow-Platz,de:11000:900160510,M4 M5 M6 M8 M10 18,52.5281,13.469,Lichtenberg,Ost
+Zechliner Straße,de:11000:900160513,M6 16,52.5339,13.4871,Lichtenberg,Ost
+Genslerstraße,de:11000:900160514,M6 16,52.5344,13.4959,Lichtenberg,Ost
+Arendsweg,de:11000:900160515,M6 16,52.5349,13.5056,Lichtenberg,Ost
+Schalkauer Straße,de:11000:900160516,M6 16,52.5352,13.5097,Lichtenberg,Ost
+Herzbergstraße/Dong-Xuan,de:11000:900160518,M4 M5 M6 M8 M10 M13 12 16 18 21,52.5266,13.4902,Lichtenberg,Ost
+Ev. Krankenhaus KEH,de:11000:900160520,M4 M5 M6 M8 M17 16 18 21 27 37 67,52.5255,13.5086,Lichtenberg,Ost
+Siegfriedstraße/Josef-Orlopp-Straße,de:11000:900160521,M4 M5 M10 M13 M17 12 21 27 37 67,52.5234,13.4996,Lichtenberg,Ost
+Betriebshof Lichtenberg,de:11000:900160522,M4 M5 M10 M13 M17 12 21 27 37 67,52.5202,13.4994,Lichtenberg,Ost
+Gotlindestraße,de:11000:900160523,21 37,52.5179,13.4992,Lichtenberg,Ost
+Guntherstraße,de:11000:900160525,21 37,52.5135,13.502,Lichtenberg,Ost
+Fanningerstraße,de:11000:900160526,21 37,52.5142,13.4981,Lichtenberg,Ost
+Marktstraße,de:11000:900160535,21,52.5029,13.4743,Lichtenberg,Ost
+Kosanke-Siedlung,de:11000:900160536,21,52.4973,13.4846,Lichtenberg,Ost
+Scheffelstraße,de:11000:900160538,M10 21,52.5205,13.474,Lichtenberg,Ost
+Rathaus Lichtenberg,de:11000:900160544,M13 16,52.5159,13.4791,Lichtenberg,Ost
+Roederplatz,de:11000:900160710,M4 M5 M6 M8 M10 18,52.5266,13.4788,Lichtenberg,Ost
+Herzbergstraße/Siegfriedstraße,de:11000:900160712,M4 M5 M6 M8 M10 M13 12 16 18 21,52.5264,13.4984,Lichtenberg,Ost
+Tierpark,de:11000:900161002,M17 21 27 37 67,52.4965,13.5242,Lichtenberg,Ost
+Alt-Friedrichsfelde/Rhinstraße,de:11000:900161004,M17 21 27 37 67,52.5103,13.519,Lichtenberg,Ost
+Criegernweg,de:11000:900161508,M17 21 27 37 67,52.501,13.5216,Lichtenberg,Ost
+Alfred-Kowalke-Straße,de:11000:900161517,M17 21 27 37 67,52.505,13.5201,Lichtenberg,Ost
+Hegemeisterweg,de:11000:900162002,M17 21 27 37 67,52.4741,13.5203,Treptow-Köpenick,Ost
+Treskowallee/Ehrlichstraße,de:11000:900162003,21,52.479,13.5235,Lichtenberg,Ost
+Treskowallee/HTW,de:11000:900162004,M17 21 27 37 67,52.4928,13.5266,Lichtenberg,Ost
+Marksburgstraße,de:11000:900162007,M17 21 27 37 67,52.4866,13.5269,Lichtenberg,Ost
+Traberweg,de:11000:900162008,M17 21 27 37 67,52.4772,13.5236,Lichtenberg,Ost
+Karlshorst,de:11000:900162501,M17 21 27 37 67,52.4813,13.5253,Lichtenberg,Ost
+Stühlinger Straße,de:11000:900162502,21,52.4802,13.5206,Lichtenberg,Ost
+Stechlinstraße,de:11000:900162503,21,52.482,13.5165,Lichtenberg,Ost
+Blockdammweg,de:11000:900162504,21,52.4843,13.5101,Lichtenberg,Ost
+Ahrensfelde/Stadtgrenze,de:11000:900170006,M8 16,52.5727,13.5745,Marzahn-Hellersdorf,Ost
+Betriebshof Marzahn,de:11000:900170010,M5 M6 M8 M17 16 18 27,52.5488,13.5828,Marzahn-Hellersdorf,Ost
+Barnimplatz,de:11000:900170011,M8 16,52.5681,13.5746,Marzahn-Hellersdorf,Ost
+Landsberger Allee/Blumberger Damm,de:11000:900170013,M5 M6 M8 M17 16 18 27,52.5461,13.5715,Marzahn-Hellersdorf,Ost
+Allee der Kosmonauten/Poelchaustraße,de:11000:900170019,M5 M6 M8 M17 16 18 27,52.5337,13.553,Marzahn-Hellersdorf,Ost
+Marzahner Promenade,de:11000:900170020,M6 M8 M17 16 27,52.5428,13.549,Marzahn-Hellersdorf,Ost
+Niemegker Straße,de:11000:900170506,M8 16,52.5648,13.5717,Marzahn-Hellersdorf,Ost
+Schragenfeldstraße,de:11000:900170515,M5 M6 M8 M17 16 18 27,52.5379,13.5603,Marzahn-Hellersdorf,Ost
+Alt-Marzahn,de:11000:900170516,M5 M6 M8 M17 16 18 27,52.542,13.5637,Marzahn-Hellersdorf,Ost
+Jan-Petersen-Straße,de:11000:900170517,M6 M8 M17 16 27,52.5473,13.5614,Marzahn-Hellersdorf,Ost
+Freizeitforum Marzahn,de:11000:900170519,M6 M8 M17 16 27,52.5462,13.5571,Marzahn-Hellersdorf,Ost
+Dingelstädter Straße,de:11000:900170520,M6 M17 16 27,52.5367,13.5248,Marzahn-Hellersdorf,Ost
+Gewerbepark Georg Knorr,de:11000:900170521,M6 M17 16 27,52.539,13.5338,Marzahn-Hellersdorf,Ost
+Brodowiner Ring,de:11000:900170524,M5 M6 M8 M17 16 18 27,52.5479,13.5783,Marzahn-Hellersdorf,Ost
+Bürgerpark Marzahn,de:11000:900170529,M8 16,52.5504,13.5614,Marzahn-Hellersdorf,Ost
+Max-Herrmann-Straße,de:11000:900170530,M8 16,52.5539,13.5657,Marzahn-Hellersdorf,Ost
+Wuhletalstraße,de:11000:900170531,M8 16,52.5576,13.5682,Marzahn-Hellersdorf,Ost
+Marzahn,de:11000:900170701,M6 M8 M17 16 27,52.5424,13.5423,Marzahn-Hellersdorf,Ost
+Friedrichsfelde Ost,de:11000:900171002,M17 21 27 37 67,52.514,13.519,Lichtenberg,Ost
+Springpfuhl,de:11000:900171003,M5 M6 M8 M17 16 18 27,52.5257,13.5364,Marzahn-Hellersdorf,Ost
+Allee der Kosmonauten/Rhinstraße,de:11000:900171008,M5 M6 M8 M17 16 18 21 27 37 67,52.5255,13.5202,Marzahn-Hellersdorf,Ost
+Landsberger Allee/Rhinstraße,de:11000:900171011,M4 M5 M6 M17 16 27,52.5359,13.5177,Lichtenberg,Ost
+Meeraner Straße,de:11000:900171514,M4 M5 M6 M17 16 27,52.5292,13.5193,Marzahn-Hellersdorf,Ost
+Beilsteiner Straße,de:11000:900171515,M5 M6 M8 M17 16 18 27,52.5255,13.53,Marzahn-Hellersdorf,Ost
+Helene-Weigel-Platz,de:11000:900171516,M5 M6 M8 M17 16 18 27,52.5259,13.5432,Marzahn-Hellersdorf,Ost
+Boschpoler Straße,de:11000:900171517,M5 M6 M8 M17 16 18 27,52.5281,13.5489,Marzahn-Hellersdorf,Ost
+Kleingartenanlage Bielefeldt,de:11000:900171540,M17 21 27 37 67,52.519,13.5193,Marzahn-Hellersdorf,Ost
+All. d. Kosmonauten/Rhinstraße,de:11000:900171709,M4 M5 27,52.526,13.5185,Lichtenberg,Ost
+Hellersdorf,de:11000:900175007,M6 18,52.5362,13.6052,Marzahn-Hellersdorf,Ost
+Stendaler Straße/Quedlinburger Straße,de:11000:900175011,M6 18,52.5391,13.6043,Marzahn-Hellersdorf,Ost
+Riesaer Straße,de:11000:900175013,M6 18,52.5295,13.6239,Marzahn-Hellersdorf,Ost
+Riesaer Straße/Louis-Lewin-Straße,de:11000:900175014,M6 18,52.5306,13.6216,Marzahn-Hellersdorf,Ost
+Landsberger Chaussee/Zossener Straße,de:11000:900175510,M6 18,52.5488,13.587,Marzahn-Hellersdorf,Ost
+Michendorfer Straße,de:11000:900175511,M6 18,52.5455,13.5871,Marzahn-Hellersdorf,Ost
+Alte Hellersdorfer/Zossener Straße,de:11000:900175512,M6 18,52.5448,13.5924,Marzahn-Hellersdorf,Ost
+Zossener Straße/Kastanienallee,de:11000:900175513,M6 18,52.544,13.5986,Marzahn-Hellersdorf,Ost
+Stendaler Straße/Zossener Straße,de:11000:900175514,M6 18,52.5436,13.6034,Marzahn-Hellersdorf,Ost
+Nossener Straße,de:11000:900175519,M6 18,52.5331,13.6097,Marzahn-Hellersdorf,Ost
+Jenaer Straße,de:11000:900175520,M6 18,52.5321,13.6147,Marzahn-Hellersdorf,Ost
+Wilhelmsmühlenweg,de:11000:900176008,62 63,52.5082,13.613,Marzahn-Hellersdorf,Ost
+Hultschiner Damm/Seestraße,de:11000:900176512,62 63,52.4768,13.6004,Marzahn-Hellersdorf,Ost
+Alt-Mahlsdorf,de:11000:900176524,62 63,52.5052,13.6133,Marzahn-Hellersdorf,Ost
+Rahnsdorfer Straße,de:11000:900176525,62 63,52.4984,13.613,Marzahn-Hellersdorf,Ost
+Ledebourstraße,de:11000:900176526,62 63,52.4937,13.6096,Marzahn-Hellersdorf,Ost
+Roseggerstraße,de:11000:900176533,62 63,52.4803,13.6009,Marzahn-Hellersdorf,Ost
+Erich-Baron-Weg,de:11000:900176534,62 63,52.4834,13.6021,Marzahn-Hellersdorf,Ost
+Bütower Straße,de:11000:900176535,62 63,52.486,13.6039,Marzahn-Hellersdorf,Ost
+Bruchsaler Straße,de:11000:900176536,62 63,52.4891,13.6062,Marzahn-Hellersdorf,Ost
+Eichenhofweg,de:11000:900176537,62 63,52.4912,13.6077,Marzahn-Hellersdorf,Ost
+Mahlsdorf,de:11000:900176702,62 63,52.5112,13.6111,Marzahn-Hellersdorf,Ost
+Köpenick,de:11000:900180001,27 60 62 63 68,52.4588,13.5797,Treptow-Köpenick,Ost
+Spindlersfeld,de:11000:900180003,61 62 63,52.4455,13.5622,Treptow-Köpenick,Ost
+Pablo-Neruda-Straße,de:11000:900180004,27 63 67,52.4408,13.5866,Treptow-Köpenick,Ost
+Müggelheimer Straße/Wendenschloßstraße,de:11000:900180005,27 62 63 67 68,52.443,13.5812,Treptow-Köpenick,Ost
+Freiheit,de:11000:900180006,27 61 62 63 67 68,52.4466,13.5761,Treptow-Köpenick,Ost
+Schloßplatz Köpenick,de:11000:900180007,27 61 62 63 67 68,52.4444,13.5751,Treptow-Köpenick,Ost
+Bahnhofstraße/Lindenstraße,de:11000:900180008,27 60 61 62 63 67 68,52.4511,13.5722,Treptow-Köpenick,Ost
+Parrisiusstraße/S Köpenick,de:11000:900180009,27 60 61 62 63 68,52.4554,13.5769,Treptow-Köpenick,Ost
+Mittelheide,de:11000:900180010,27 62 63,52.4634,13.5837,Treptow-Köpenick,Ost
+Köllnischer Platz,de:11000:900180012,61 62 63 68,52.4443,13.5687,Treptow-Köpenick,Ost
+Bellevuestraße,de:11000:900180013,60 61,52.453,13.5941,Treptow-Köpenick,Ost
+Müggelbergallee,de:11000:900180014,62 68,52.4187,13.5889,Treptow-Köpenick,Ost
+Wendenschloß,de:11000:900180015,62 68,52.4171,13.5888,Treptow-Köpenick,Ost
+Hirtestraße,de:11000:900180016,60 62 68,52.4604,13.5844,Treptow-Köpenick,Ost
+Mahlsdorf-Süd,de:11000:900180017,27 62 63,52.4741,13.5987,Treptow-Köpenick,Ost
+Krankenhaus Köpenick/Südseite,de:11000:900180022,27 63 67,52.4389,13.5919,Treptow-Köpenick,Ost
+Rathaus Köpenick,de:11000:900180024,27 61 62 63 67 68,52.4453,13.5742,Treptow-Köpenick,Ost
+Ottomar-Geschke-Straße,de:11000:900180510,61 62 63,52.4418,13.5591,Treptow-Köpenick,Ost
+Gelnitzstraße,de:11000:900180511,60 61,52.4554,13.5849,Treptow-Köpenick,Ost
+Brandenburgplatz,de:11000:900180512,60 61,52.4553,13.5907,Treptow-Köpenick,Ost
+Janitzkystraße,de:11000:900180513,60 62 63 68,52.4616,13.5841,Treptow-Köpenick,Ost
+Betriebshof Köpenick,de:11000:900180514,27 62 63 67 68,52.4398,13.5818,Treptow-Köpenick,Ost
+Mayschweg,de:11000:900180515,62 68,52.4371,13.5823,Treptow-Köpenick,Ost
+Segewaldweg,de:11000:900180516,62 68,52.4345,13.5828,Treptow-Köpenick,Ost
+Pritstabelstraße,de:11000:900180517,62 68,52.4305,13.5839,Treptow-Köpenick,Ost
+Dregerhoffstraße,de:11000:900180518,62 68,52.4275,13.5852,Treptow-Köpenick,Ost
+Zur Nachtheide,de:11000:900180519,62 68,52.4249,13.5865,Treptow-Köpenick,Ost
+Lienhardweg,de:11000:900180520,62 68,52.4218,13.5879,Treptow-Köpenick,Ost
+Betonwerk,de:11000:900180521,68,52.4307,13.5717,Treptow-Köpenick,Ost
+Rosenweg,de:11000:900180522,68,52.4348,13.5715,Treptow-Köpenick,Ost
+Vollkropfgraben,de:11000:900180523,68,52.4388,13.5715,Treptow-Köpenick,Ost
+Glienicker Straße,de:11000:900180524,68,52.4413,13.5701,Treptow-Köpenick,Ost
+Unter den Birken,de:11000:900180525,27 62 63,52.4699,13.589,Treptow-Köpenick,Ost
+Wongrowitzer Steig,de:11000:900180526,27 62 63,52.4671,13.5854,Treptow-Köpenick,Ost
+Köpenick,de:11000:900180701,60 62 63 68,52.459,13.5812,Treptow-Köpenick,Ost
+Hirtestraße,de:11000:900180716,60 62 63 68,52.459,13.5839,Treptow-Köpenick,Ost
+Wilhelminenhofstraße/Edisonstraße,de:11000:900181001,M17 21 27 37 60 61 62 67,52.4626,13.5141,Treptow-Köpenick,Ost
+Rummelsburger Straße/Edisonstraße,de:11000:900181002,M17 21 27 37 67,52.4681,13.5136,Treptow-Köpenick,Ost
+Freizeit- und Erholungszentrum,de:11000:900181003,27 60 61 62 67,52.4575,13.544,Treptow-Köpenick,Ost
+Siemensstraße/Nalepastraße,de:11000:900181007,27 60 61 62 67,52.4636,13.5091,Treptow-Köpenick,Ost
+Volkspark Wuhlheide,de:11000:900181501,M17 21 27 37 67,52.4711,13.5172,Treptow-Köpenick,Ost
+Firlstraße,de:11000:900181502,27 60 61 62 67,52.4609,13.5208,Treptow-Köpenick,Ost
+Rathenaustraße/HTW,de:11000:900181503,27 60 61 62 67,52.4588,13.5257,Treptow-Köpenick,Ost
+Ostendstraße,de:11000:900181504,27 60 61 62 67,52.4572,13.5339,Treptow-Köpenick,Ost
+Weiskopffstraße,de:11000:900181505,27 60 61 62 67,52.4576,13.5398,Treptow-Köpenick,Ost
+Nixenstraße,de:11000:900181506,27 60 61 62 67,52.4565,13.5504,Treptow-Köpenick,Ost
+Spindlersfelder Straße,de:11000:900181507,27 60 61 62 67,52.456,13.5589,Treptow-Köpenick,Ost
+Alte Försterei,de:11000:900181513,27 60 61 62 67,52.4565,13.5635,Treptow-Köpenick,Ost
+Wilhelminenhofstraße/Edisonstraße,de:11000:900181701,M17 21 37 60 61 62 67,52.4618,13.5138,Treptow-Köpenick,Ost
+Friedrichshagen,de:11000:900182002,60 61 88,52.4568,13.6255,Treptow-Köpenick,Ost
+Hirschgartendreieck,de:11000:900182003,60 61,52.4519,13.6005,Treptow-Köpenick,Ost
+Müggelseedamm/Bölschestraße,de:11000:900182004,60 61,52.4476,13.6243,Treptow-Köpenick,Ost
+Altes Wasserwerk,de:11000:900182005,60,52.4481,13.6391,Treptow-Köpenick,Ost
+Westendsiedlung,de:11000:900182501,60,52.4531,13.6083,Treptow-Köpenick,Ost
+Mühlweg,de:11000:900182502,60,52.4542,13.6131,Treptow-Köpenick,Ost
+Ahornallee,de:11000:900182503,60,52.4556,13.6191,Treptow-Köpenick,Ost
+Drachholzstraße,de:11000:900182504,60 61,52.4539,13.6251,Treptow-Köpenick,Ost
+Marktplatz Friedrichshagen,de:11000:900182505,60 61,52.4506,13.6247,Treptow-Köpenick,Ost
+Josef-Nawrocki-Straße,de:11000:900182506,60,52.4467,13.6282,Treptow-Köpenick,Ost
+Bruno-Wille-Straße,de:11000:900182507,60,52.447,13.6323,Treptow-Köpenick,Ost
+Wassersportzentrum,de:11000:900182508,61,52.4492,13.6088,Treptow-Köpenick,Ost
+Spreestraße,de:11000:900182509,61,52.4471,13.6153,Treptow-Köpenick,Ost
+Hartlebenstraße,de:11000:900182510,61,52.4567,13.6327,Treptow-Köpenick,Ost
+Wasserwerk Friedrichshagen,de:11000:900182511,61,52.4561,13.6418,Treptow-Köpenick,Ost
+Fürstenwalder Damm,de:11000:900182512,61,52.4525,13.6522,Treptow-Köpenick,Ost
+Fürstenwalder Damm/Müggelseedamm,de:11000:900182513,61,52.4498,13.6623,Treptow-Köpenick,Ost
+Brösener Straße,de:11000:900182514,88,52.4592,13.6351,Treptow-Köpenick,Ost
+Altes Wasserwerk,de:11000:900182705,60,52.4483,13.6404,Treptow-Köpenick,Ost
+Rahnsdorf/Waldschänke,de:11000:900183003,61,52.4436,13.6847,Treptow-Köpenick,Ost
+Rahnsdorf,de:11000:900183007,87,52.4515,13.6929,Treptow-Köpenick,Ost
+Licht- und Luftbad Müggelsee,de:11000:900183513,61,52.4477,13.6712,Treptow-Köpenick,Ost
+Strandbad Müggelsee,de:11000:900183514,61,52.4458,13.6775,Treptow-Köpenick,Ost
+Alt-Schmöckwitz,de:11000:900185001,68,52.3752,13.6491,Treptow-Köpenick,Ost
+Zum Seeblick,de:11000:900185501,68,52.3797,13.6435,Treptow-Köpenick,Ost
+Adlergestell/Vetschauer Allee,de:11000:900185503,68,52.3865,13.6339,Treptow-Köpenick,Ost
+Lübbenauer Weg,de:11000:900185504,68,52.3913,13.6349,Treptow-Köpenick,Ost
+Schappachstraße,de:11000:900185505,68,52.3945,13.6319,Treptow-Köpenick,Ost
+Alt-Schmöckwitz,de:11000:900185701,68,52.3752,13.6496,Treptow-Köpenick,Ost
+Grünau,de:11000:900186001,68,52.4134,13.5748,Treptow-Köpenick,Ost
+Wassersportallee,de:11000:900186002,68,52.4164,13.58,Treptow-Köpenick,Ost
+Bammelecke,de:11000:900186500,68,52.4059,13.6207,Treptow-Köpenick,Ost
+Richtershorn,de:11000:900186501,68,52.4012,13.6247,Treptow-Köpenick,Ost
+Strandbad Grünau,de:11000:900186502,68,52.4087,13.6042,Treptow-Köpenick,Ost
+Regattastraße/Sportpromenade,de:11000:900186503,68,52.4105,13.598,Treptow-Köpenick,Ost
+Regattatribünen,de:11000:900186504,68,52.4113,13.5883,Treptow-Köpenick,Ost
+Königsseestraße,de:11000:900186505,68,52.4205,13.5779,Treptow-Köpenick,Ost
+Friedrich-Wolf-Straße,de:11000:900186506,68,52.4245,13.5752,Treptow-Köpenick,Ost
+Schöneweide,de:11000:900192001,M17 21 37 60 61 62 67,52.4561,13.5093,Treptow-Köpenick,Ost
+Brückenstraße,de:11000:900192506,M17 21 37 60 61 62 67,52.4581,13.5116,Treptow-Köpenick,Ost
+Adlershof,de:11000:900193002,61 62 63,52.4353,13.5408,Treptow-Köpenick,Ost
+Marktplatz Adlershof,de:11000:900193505,61 62 63,52.4377,13.5475,Treptow-Köpenick,Ost
+Wassermannstraße,de:11000:900193506,61 62 63,52.4394,13.5522,Treptow-Köpenick,Ost
+Adlershof,de:11000:900193701,M17 61 63,52.4342,13.5412,Treptow-Köpenick,Ost
+Schöneweide/Sterndamm,de:11000:900194006,M17 21 37 60 61 62 63 67,52.4544,13.5088,Treptow-Köpenick,Ost
+Sterndamm/Königsheideweg,de:11000:900194007,60,52.447,13.5068,Treptow-Köpenick,Ost
+Gerhard-Sedlmayr-Straße,de:11000:900194010,M17 61 62 63,52.4399,13.524,Treptow-Köpenick,Ost
+Nieberstraße,de:11000:900194011,M17 61 62 63,52.4492,13.5116,Treptow-Köpenick,Ost
+Haeckelstraße,de:11000:900194012,60,52.4408,13.5059,Treptow-Köpenick,Ost
+Karl-Ziegler-Straße,de:11000:900194016,M17 61 62 63,52.4326,13.5263,Treptow-Köpenick,Ost
+Magnusstraße,de:11000:900194501,M17 61 62 63,52.4298,13.5304,Treptow-Köpenick,Ost
+Walther-Nernst-Straße,de:11000:900194504,M17 61 62 63,52.432,13.5348,Treptow-Köpenick,Ost
+Johannisthal Kirche,de:11000:900194506,60,52.4444,13.5039,Treptow-Köpenick,Ost
+Benno-König-Straße,de:11000:900194514,M17 61 62 63,52.4429,13.5195,Treptow-Köpenick,Ost
+Landfliegerstraße,de:11000:900194517,M17 61 62 63,52.4461,13.5149,Treptow-Köpenick,Ost
+Herweghstraße,de:11000:900194520,60,52.444,13.5057,Treptow-Köpenick,Ost
+Mühlbergstraße,de:11000:900194521,60,52.4417,13.5034,Treptow-Köpenick,Ost
+Pietschkerstraße,de:11000:900194522,60,52.4504,13.5079,Treptow-Köpenick,Ost
+Landschaftspark Johannisthal,de:11000:900194537,M17 61 62 63,52.4372,13.5263,Treptow-Köpenick,Ost
+Haeckelstraße,de:11000:900194712,60,52.441,13.5057,Treptow-Köpenick,Ost

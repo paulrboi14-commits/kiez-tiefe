@@ -217,3 +217,16 @@ with (OUT / "ubahnhoefe.csv").open("w", encoding="utf-8", newline="") as datei:
             tabelle.writerow([ref, nr, n, vbb_id, lat, lon, BF[n]["bezirk"], BF[n]["seite"],
                               "ja" if n in linien[ref].get("gesperrt", []) else "nein"])
 print(f"data/ubahnhoefe.csv: {sum(map(len, ub.values()))} Halte")
+
+# Tram: alle Haltestellen in Berlin (VBB-Fahrplandaten) mit Linien, Bezirk und früher West oder Ost.
+# "strecken" sagt, welche Halte nacheinander kommen (Stellen in der Liste "halte").
+tram = json.loads((RAW / "vbb_tram.json").read_text(encoding="utf-8"))
+halte = [{"name": n, "linien": l, "lat": round(lat, 4), "lon": round(lon, 4), "bezirk": bezirk_of([lon, lat]), "seite": seite([lon, lat])}
+         for _, n, lat, lon, l, _ in tram]
+write("tram.json", {"halte": halte, "strecken": [[i, j] for i, h in enumerate(tram) for j in h[5]]})
+with (OUT / "tramhalte.csv").open("w", encoding="utf-8", newline="") as datei:
+    tabelle = csv.writer(datei, lineterminator="\n")
+    tabelle.writerow(["haltestelle", "vbb_id", "linien", "lat", "lon", "bezirk", "seite_1989"])
+    for (vbb_id, *_), h in zip(tram, halte):
+        tabelle.writerow([h["name"], vbb_id, " ".join(h["linien"]), h["lat"], h["lon"], h["bezirk"], h["seite"]])
+print(f"data/tramhalte.csv: {len(halte)} Haltestellen")

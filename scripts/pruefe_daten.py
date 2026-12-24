@@ -54,7 +54,7 @@ def drin(pt, g):
 
 bezirke = {f["properties"]["name"]: f["geometry"] for f in lade("bezirke.geojson")["features"]}
 ortsteile = [(f["properties"], f["geometry"]) for f in lade("ortsteile.geojson")["features"]]
-ubahn = lade("ubahn.json")
+ubahn, tram = lade("ubahn.json"), lade("tram.json")
 
 # 1. Flächen: Amt für Statistik Berlin-Brandenburg, 89.112 Hektar Ende 2025
 # https://www.statistik-berlin-brandenburg.de/presse/2026/132-flaechenerhebung-berlin-2025
@@ -75,6 +75,12 @@ for ref, linie in ubahn["linien"].items():
 weit = max(abstand)
 pruefe(gleich == 9 and weit[0] < 0.15, f"U-Bahn: {gleich} von 9 Linien haben beim VBB und in OpenStreetMap dieselben Halte in derselben Reihenfolge, höchstens {weit[0] * 1000:.0f} m auseinander ({weit[1]})")
 
+# Tram: BVG nennt 22 Linien und 828 Richtungshaltestellen (jede Haltestelle einmal pro Richtung), dieselbe Quelle.
+# Die Linien 87 und 88 fahren andere Betriebe, sie haben nur wenige Haltestellen in Berlin.
+trams = {l for h in tram["halte"] for l in h["linien"]}
+pruefe(len(trams - {"87", "88"}) == 22 and abs(len(tram["halte"]) / (828 / 2) - 1) < 0.03,
+       f"Tram: {len(tram['halte'])} Haltestellen und {len(trams - {'87', '88'})} Linien der BVG, laut BVG rund {828 // 2} und 22")
+
 # 3. Mauer: rund 155 km, davon 43 km mitten durch die Stadt (berlin.de)
 # https://www.berlin.de/sehenswuerdigkeiten/3561866-3558930-berliner-mauer.html
 mauer = lade("mauer.geojson")["geometry"]["coordinates"]
@@ -85,8 +91,8 @@ pruefe(abs(laenge / 155 - 1) < 0.06, f"Mauer: {zahl(laenge, 0)} km in den Daten,
 # und mit der Fläche von West-Berlin: 479,9 km² (https://en.wikipedia.org/wiki/West_Berlin)
 SEITE = {**dict.fromkeys(["Reinickendorf", "Spandau", "Charlottenburg-Wilmersdorf", "Steglitz-Zehlendorf", "Tempelhof-Schöneberg", "Neukölln"], "West"),
          **dict.fromkeys(["Pankow", "Lichtenberg", "Marzahn-Hellersdorf", "Treptow-Köpenick"], "Ost")}
-falsch = [x["name"] for x in ubahn["bahnhoefe"] + [p for p, _ in ortsteile] if SEITE.get(x["bezirk"], x["seite"]) != x["seite"]]
-pruefe(not falsch, f"West und Ost: in den 10 Bezirken, die ganz auf einer Seite lagen, stimmen alle Bahnhöfe und Ortsteile {falsch or ''}".strip())
+falsch = [x["name"] for x in ubahn["bahnhoefe"] + tram["halte"] + [p for p, _ in ortsteile] if SEITE.get(x["bezirk"], x["seite"]) != x["seite"]]
+pruefe(not falsch, f"West und Ost: in den 10 Bezirken, die ganz auf einer Seite lagen, stimmen alle Bahnhöfe, Haltestellen und Ortsteile {falsch or ''}".strip())
 west = sum(flaeche(g) for p, g in ortsteile if p["seite"] == "West")
 pruefe(abs(west / 479.9 - 1) < 0.02, f"West-Berlin: {zahl(west)} km² aus heutigen Ortsteilen, damals 479,9 km²")
 

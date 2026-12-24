@@ -6,13 +6,13 @@ Ein Berlin-Quiz aus zehn offenen Datensätzen. Beitrag von Paul zum Open-Data-Id
 
 | Raten | Verstehen |
 |---|---|
-| ![Frage: Nenne einen Berliner Ortsteil, möglichst weit draußen](docs/spiel.png) | ![Karte: 128 von 175 U-Bahnhöfen liegen im früheren West-Berlin](docs/mauer.png) |
+| ![Frage: Nenne einen Berliner Ortsteil, möglichst weit draußen](docs/spiel.png) | ![Karte: 128 von 175 U-Bahnhöfen liegen im früheren West-Berlin, 387 von 408 Tram-Haltestellen im früheren Osten](docs/mauer.png) |
 
 - **12 Runden mit je 7 Fragen.** Runde 1 („Der Einstieg“) kommt immer zuerst, die anderen stehen unter „Alle Runden“.
 - **Nenne-Fragen:** Nenne etwas, das in einem Datensatz steht, zum Beispiel einen Vornamen oder einen U-Bahnhof. Je seltener die richtige Antwort, desto mehr Punkte.
 - **Karten-Fragen:** Tippe auf die Karte oder male nach, etwa die Spree oder die Grenze eines Ortsteils. Je näher dran, desto mehr Punkte.
 - **Der Datensatz steht unter jeder Frage**, mit Link. Nach der Antwort zeigt das Spiel, was in den Daten steht: die besten drei, die eigene Antwort mit ihrem Platz und die letzte. Bei Bezirks-Fragen kommt jeder Eintrag als Punkt auf die Karte, zum Beispiel alle 138 Clubs.
-- **Was sagt das über Berlin?** Nach jeder Runde kommt eine Karte oder Grafik aus denselben Daten. Runde 1 legt das U-Bahn-Netz auf den Verlauf der Mauer: 128 von 175 U-Bahnhöfen liegen im früheren West-Berlin. Darunter steht, was die Daten nicht zeigen, und die Zahlen gibt es als CSV.
+- **Was sagt das über Berlin?** Nach jeder Runde kommt eine Karte oder Grafik aus denselben Daten. Runde 1 legt U-Bahn und Tram auf den Verlauf der Mauer: 128 von 175 U-Bahnhöfen liegen im früheren West-Berlin, 387 von 408 Tram-Haltestellen im früheren Osten. Darunter steht, was die Daten nicht zeigen, und die Zahlen gibt es als CSV.
 - **Der Schacht:** Die Punkte bohren immer tiefer unter Berlin, durch Kanalisation, U-Bahn und Bunker bis zum Rupelton und weiter.
 - **Teilen wie bei Wordle:** Der Link enthält die eigenen Punkte. Wer ihn öffnet, spielt dieselbe Runde und sieht am Ende den Vergleich.
 
@@ -38,9 +38,11 @@ npx playwright install chromium
 npm test                           # Spiel im Browser
 ```
 
-`alle-runden.mjs` spielt alle 12 Runden durch, nur mit der Tastatur, und meldet JavaScript-Fehler. `randfaelle.mjs` prüft 33 Dinge, die schiefgehen können: Die Zeit läuft ab, ein Doppelklick auf „Weiter“, HTML als Antwort, der Link eines Freundes, Tippfehler, die Bezirks-Punkte, die Grafik zu jeder Runde, „Ohne Zeitdruck“, ob die Karte auf drei Bildschirmgrößen über der Knopfleiste endet und ob sie nach der Antwort jeden Eintrag zeigt.
+`alle-runden.mjs` spielt alle 12 Runden durch, nur mit der Tastatur, und meldet JavaScript-Fehler. `randfaelle.mjs` prüft 35 Dinge, die schiefgehen können: Die Zeit läuft ab, ein Doppelklick auf „Weiter“, HTML als Antwort, der Link eines Freundes, Tippfehler, die Bezirks-Punkte, die Grafik zu jeder Runde, „Ohne Zeitdruck“, ob die Karte auf drei Bildschirmgrößen über der Knopfleiste endet und ob sie nach der Antwort jeden Eintrag zeigt.
 
 `npm run alle-runden` oder `npm run randfaelle` startet nur einen der beiden. `RUNDEN=1,5 npm run alle-runden` spielt nur diese Runden, `SICHTBAR=1` zeigt das Browser-Fenster.
+
+Bei jedem Pull Request und jedem neuen Stand läuft das alles auf GitHub von selbst ([pruefen.yml](.github/workflows/pruefen.yml)). Dazu werden alle Daten aus den Rohdaten neu gebaut, und dabei darf sich nichts ändern.
 
 ## Daten neu aufbereiten
 
@@ -48,10 +50,10 @@ Quellen, Lizenzen, Prüfung und gefundene Datenfehler stehen in [DATA.md](DATA.m
 
 ```
 python scripts/fetch_odis.py       # optional neu laden: Bezirke
-python scripts/fetch_vbb.py        # optional neu laden: U-Bahn
+python scripts/fetch_vbb.py        # optional neu laden: U-Bahn und Tram
 python scripts/fetch_osm.py        # optional neu laden: Clubs und Dönerläden
 python scripts/prepare_data.py     # Vornamen, Badestellen, Bezirke
-python scripts/prepare_extra.py    # Ortsteile, Mauer, Bäume, Märkte, Gewässer, U-Bahn
+python scripts/prepare_extra.py    # Ortsteile, Mauer, Bäume, Märkte, Gewässer, U-Bahn, Tram
 python scripts/pruefe_daten.py     # stimmt alles?
 ```
 
@@ -94,6 +96,7 @@ js/skizzen.js            Handgezeichnete Skizze zu jeder Frage
 data/ausgaben.json       Die 12 Runden mit je 7 Fragen
 data/regeln.json         Quellen, Punktestufen, Slang-Liste
 data/ubahnhoefe.csv      Alle U-Bahnhöfe als Tabelle zum Weiterverwenden
+data/tramhalte.csv       Alle Tram-Haltestellen als Tabelle zum Weiterverwenden
 scripts/                 Daten laden, aufbereiten und prüfen (Python)
 tests/                   Automatische Tests (Playwright)
 vendor/leaflet/          Leaflet 1.9.4
@@ -124,14 +127,14 @@ Pro Frage höchstens 100, pro Runde höchstens 700. 95 bis 100 Punkte sollen sel
 
 - Alles geht mit der Tastatur. Auf der Karte: Pfeiltasten verschieben, Plus und Minus zoomen, Enter setzt den Punkt im Fadenkreuz. Beim Malen setzt die Leertaste Punkte, Enter schließt die Linie ab. Für Bezirks-Fragen gibt es zusätzlich eine Auswahlliste.
 - „Ohne Zeitdruck spielen“ auf der Startseite schaltet alle Zeitbalken ab.
-- Karten und Grafiken haben eine Beschreibung für Screenreader und eine CSV mit allen Zahlen. Bedeutung hängt nie nur an der Farbe: West ist ein Kreis, Ost ein Quadrat.
+- Karten und Grafiken haben eine Beschreibung für Screenreader und eine CSV mit allen Zahlen. Bedeutung hängt nie nur an der Farbe: Ein U-Bahnhof ist ein Kreis, eine Tram-Haltestelle ein Quadrat.
 - Kontrast mindestens 4,5 : 1 für Text. axe-core findet 0 Verstöße auf Start, Frage, Ergebnis, „Alle Runden“ und „Berlin in 12 Grafiken“, hell am Laptop und dunkel am Handy (24.12.2026). Lighthouse: Barrierefreiheit 100.
 - „Bewegung reduzieren“ im System schaltet Animationen, Vollbild und Wackeln ab.
 - Hell- und Dunkel-Modus, Ton abschaltbar.
 
 ## Ladezeit
 
-Keine Frameworks, keine fremden Server, Schriften und Leaflet liegen im Projekt. Die Pixel-Bilder (Stadt, Intro, Schacht) werden beim Start im Browser gemalt, die Farbverläufe dabei direkt in den Bildspeicher statt mit einem Zeichenbefehl pro Pixel. Lighthouse (Handy, lokal ohne Komprimierung, 24.12.2026): Leistung 92, Total Blocking Time 130 ms.
+Keine Frameworks, keine fremden Server, Schriften und Leaflet liegen im Projekt. Die Pixel-Bilder (Stadt, Intro, Schacht) werden beim Start im Browser gemalt, die Farbverläufe dabei direkt in den Bildspeicher statt mit einem Zeichenbefehl pro Pixel. Lighthouse (Handy, lokal, komprimiert wie auf GitHub Pages, drei Messungen am 24.12.2026): Leistung 93 bis 96, Total Blocking Time 130 bis 160 ms.
 
 ## Methode und KI
 

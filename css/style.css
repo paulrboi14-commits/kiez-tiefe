@@ -34,6 +34,7 @@
   --k-riese: #1d6f9f;
   --k-wasser: #9fd0e3;
   --k-netz: #a89c86;
+  --k-tram: #b96f00;
   --k-s1: #f7f8f0; --k-s2: #a3d3cd; --k-s3: #4f9f9b; --k-s4: #115a5c;
   --r: 12px;
   --weich: cubic-bezier(.2, .8, .2, 1);
@@ -67,6 +68,7 @@
   --k-riese: #6cc4ee;
   --k-wasser: #3b678f;
   --k-netz: #6d75a3;
+  --k-tram: #f5b62d;
   --k-s1: #27424a; --k-s2: #2f6a6d; --k-s3: #47a19c; --k-s4: #a5ece4;
 }
 * { box-sizing: border-box; min-width: 0; }
@@ -423,23 +425,31 @@ button.link:hover:not(:disabled) { transform: none; box-shadow: none; }
 .einsicht .bars { margin: 6px 0 8px; gap: 5px; }
 .einsicht .bars li { font-size: 14px; grid-template-columns: minmax(110px, 44%) 1fr auto; }
 @media (min-width: 760px) {
-  .einsicht.mit-karte { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-rows: auto 1fr; column-gap: 26px; align-items: start; }
+  .einsicht.mit-karte { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); grid-template-rows: auto 1fr auto; column-gap: 26px; align-items: start; }
   .einsicht.mit-karte .mini-karte { grid-area: 1 / 2 / span 2 / 3; align-self: center; }
   .einsicht.mit-karten .legende { grid-template-columns: repeat(3, auto); justify-content: center; gap: 26px; }
+  .einsicht-fuss { grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: 26px; margin-top: 12px; border-top: 1px solid var(--k-rand); }
 }
 .legende { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 3px; font-size: 14px; line-height: 1.35; }
 .legende li { display: grid; grid-template-columns: 16px 1fr auto; gap: 8px; align-items: center; }
-.legende b { font-variant-numeric: tabular-nums; }
+.legende b, .legende td { font-variant-numeric: tabular-nums; }
+table.legende { display: table; border-collapse: collapse; width: 100%; }
+table.legende :is(th, td) { padding: 3px 0; font-weight: 400; text-align: left; }
+table.legende :is(thead th, td) { text-align: right; padding-left: 12px; white-space: nowrap; }
+table.legende tbody th { position: relative; padding-left: 24px; }
+table.legende thead th { font-size: 13px; font-weight: 600; color: var(--muted); }
+table.legende tbody tr:not(:last-child) { border-bottom: 1px solid var(--k-rand); }
+table.legende svg { position: absolute; left: 0; top: 4px; }
 .einsicht-tipp { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
 
-/* Die Karten selbst: Flächen und Linien ruhig, Zeichen deutlich. West ist ein Kreis, Ost ein Quadrat,
+/* Die Karten selbst: Flächen und Linien ruhig, Zeichen deutlich. U-Bahn ist ein Kreis, Tram ein Quadrat,
    damit die Bedeutung nie nur an der Farbe hängt. */
 .mini-bild { position: relative; }
 .mini-karte svg { display: block; width: 100%; height: auto; }
 /* zwei Karten im Vergleich: nebeneinander, auch auf dem Handy */
 .einsicht.mit-karten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(10px, 3vw, 30px); }
-.mit-karten :is(.einsicht-worte, .einsicht-mehr) { grid-column: 1 / -1; }
-.mit-karten .einsicht-titel { font-size: clamp(14px, 2.4vw, 17px); font-weight: 700; color: var(--ink); text-align: center; margin: 4px 0 8px; }
+.mit-karten :is(.einsicht-worte, .einsicht-mehr, .einsicht-fuss) { grid-column: 1 / -1; }
+.mit-karten .einsicht-titel { font-size: clamp(12.5px, 2.4vw, 17px); font-weight: 700; color: var(--ink); text-align: center; white-space: nowrap; margin: 4px 0 8px; }
 :is(.mini-karte, .legende) path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
 .mini-karte .k-flaechen path { stroke-linejoin: round; }
 .k-land, .mini-karte .k-land { fill: var(--k-land); stroke: var(--k-land); stroke-width: .7; }
@@ -459,11 +469,12 @@ button.link:hover:not(:disabled) { transform: none; box-shadow: none; }
 :is(.mini-karte, .legende) .k-mauer { stroke: var(--red); stroke-width: 3; }
 :is(.mini-karte, .legende) .k-mauer.k-zart { stroke-width: 1.8; opacity: .8; }
 :is(.mini-karte, .legende) .k-a { fill: var(--teal); stroke: var(--k-land); stroke-width: 1; }
-:is(.mini-karte, .legende) .k-b { fill: var(--gold); stroke: var(--ink); stroke-width: 1.2; }
+:is(.mini-karte, .legende) .k-tram { fill: var(--k-tram); }
+:is(.mini-karte, .legende) .k-tramnetz { stroke: var(--k-tram); stroke-width: 1; opacity: .55; }
 :is(.mini-karte, .legende) .k-klein { fill: var(--ink); opacity: .75; }
 :is(.mini-karte, .legende) .k-doener { fill: var(--gold); stroke: var(--ink); stroke-width: .5; }
 :is(.mini-karte, .legende) .k-alex { fill: var(--red); stroke: var(--k-land); stroke-width: 1.5; }
-.legende .k-klein, .legende .k-doener { transform: scale(1.5); transform-origin: 50% 50%; }
+.legende :is(.k-klein, .k-doener, .k-tram) { transform: scale(1.5); transform-origin: 50% 50%; }
 .k-um, .mini-karte .k-um { fill: none; stroke: var(--red); stroke-width: 2.6; pointer-events: none; }
 :is(.mini-karte, .legende) .k-lang { fill: var(--k-netz); }
 :is(.mini-karte, .legende) .k-kind1 { fill: var(--teal); }
@@ -477,12 +488,11 @@ button.link:hover:not(:disabled) { transform: none; box-shadow: none; }
 .k-name.k-im-osten { stroke: var(--k-ost); }
 .k-name.klein { font: 600 13px 'DM Sans', system-ui, sans-serif; }
 @media (max-width: 600px) { .k-name { font-size: 21px; } .k-name.klein { font-size: 18px; } .k-achse { font-size: 16px; } }
-/* Runde 1: erst das Netz, dann die Mauer, dann die Farben (enthuellen in js/einsicht.js) */
+/* Runde 1: erst die beiden Netze, dann die Mauer, dann West und Ost (enthuellen in js/einsicht.js) */
 .k-spur { stroke: #fff; stroke-width: 14; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 2.4s cubic-bezier(.45, .1, .4, 1); }
-.mini-bild :is(.k-a, .k-b, .k-ost) { transition: fill .7s 2s, stroke .7s 2s; }
+.mini-bild .k-ost { transition: fill .7s 2s, stroke .7s 2s; }
 .mini-bild .k-name { transition: opacity .6s 2.2s; }
 .verdeckt .k-spur { stroke-dashoffset: 1; }
-.verdeckt .k-a, .mini-karte .verdeckt .k-b { fill: var(--muted); stroke: var(--k-land); }
 .mini-karte .verdeckt .k-ost { fill: var(--k-land); stroke: var(--k-land); }
 .verdeckt .k-name { opacity: 0; }
 .verdeckt, .verdeckt * { transition: none !important; }

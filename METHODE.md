@@ -12,9 +12,9 @@ Die Idee, dass seltene Antworten mehr Punkte geben, kommt vom Wortspiel Krillion
 
 Alle Quellen mit Link und Lizenz stehen in `DATA.md`. Die Rohdaten liegen in `data/raw/`, die Skripte in `scripts/` machen daraus die kleinen JSON-Dateien in `data/`, die das Spiel lädt:
 
-- **Zählen:** Vornamen 2023 pro Name, Straßenbäume pro Gattung und Bezirk, U-Bahnhöfe pro Bezirk und Ortsteil (VBB), Clubs und Dönerläden pro Bezirk (OpenStreetMap), Weihnachtsmärkte pro Bezirk.
+- **Zählen:** Vornamen 2023 pro Name, Straßenbäume pro Gattung und Bezirk, U-Bahnhöfe pro Bezirk und Ortsteil und Tram-Haltestellen pro Bezirk (VBB), Clubs und Dönerläden pro Bezirk (OpenStreetMap), Weihnachtsmärkte pro Bezirk.
 - **Geometrie:** Ortsteile, Bezirke, Gewässer und Mauerverlauf werden vereinfacht, damit die Seite schnell lädt. Abstände rechnet das Spiel im Browser in Kilometern.
-- **Verbinden:** Die Mauer-Karte nach Runde 1 steckt in keinem einzelnen Datensatz. Sie legt drei übereinander: den Verlauf der Mauer 1989, die U-Bahnhöfe und die Ortsteile. Ein Bahnhof zählt als West, wenn er innerhalb des Rings liegt, den die Mauer um West-Berlin gezogen hat.
+- **Verbinden:** Die Mauer-Karte nach Runde 1 steckt in keinem einzelnen Datensatz. Sie legt drei übereinander: den Verlauf der Mauer 1989, U-Bahn und Tram aus den VBB-Fahrplandaten und die Ortsteile. Ein Halt zählt als West, wenn er innerhalb des Rings liegt, den die Mauer um West-Berlin gezogen hat.
 - **Punkte:** Seltenheit, Abstand oder Fläche, die Formeln stehen im `README.md`. Es gibt keine Punkte nach Gefühl und keine Daten von anderen Spielern.
 
 Die Fehler und Lücken, die beim Bauen in den Daten aufgefallen sind, stehen in `DATA.md` unter „Für das Datenfeedback“.
@@ -49,19 +49,21 @@ Von mir selbst:
 
 Automatisch, von Claude eingerichtet:
 
-- **Daten gegen andere Quellen (24.12.2026):** `scripts/pruefe_daten.py` vergleicht die Daten im Spiel mit Zahlen aus anderen Quellen. Die Fläche aller Ortsteile kommt auf 891,1 km², genau wie beim Amt für Statistik. Die Reihenfolge der Halte ist auf allen 9 U-Bahn-Linien beim VBB und in OpenStreetMap gleich. West und Ost stimmen für alle Bahnhöfe in den Bezirken, die ganz auf einer Seite der Mauer lagen. Die ganze Liste steht in `DATA.md`.
+- **Daten gegen andere Quellen (24.12.2026):** `scripts/pruefe_daten.py` vergleicht die Daten im Spiel mit Zahlen aus anderen Quellen. Die Fläche aller Ortsteile kommt auf 891,1 km², genau wie beim Amt für Statistik. Die Reihenfolge der Halte ist auf allen 9 U-Bahn-Linien beim VBB und in OpenStreetMap gleich. West und Ost stimmen für alle Bahnhöfe und Haltestellen in den Bezirken, die ganz auf einer Seite der Mauer lagen. Die ganze Liste steht in `DATA.md`.
 - **Faktencheck (22.12.2026):** Claude hat alle Zahlen in den Texten und Grafiken gegen die Rohdaten nachgerechnet und die Fakten zu den Schichten im Schacht mit Quellen abgeglichen. Dabei wurden unter anderem die U6 (Alt-Tegel) und einige zu starke Sätze korrigiert. Die Zahlen in den Grafiken rechnet das Spiel selbst aus den Daten.
-- **Test wie eine strenge Jury (24.12.2026):** In meinem Auftrag hat Claude alle Runden gespielt, das Spiel nach den fünf Kriterien bewertet und daraus verbessert: Karten statt Balken nach den Runden, jeder Club und jeder U-Bahnhof als Punkt nach den Bezirks-Fragen, eine neue Reihenfolge in Runde 1, amtliche Quellen für Bezirke und U-Bahn, fairere Punkte bei Bäumen und Badeseen, „Ohne Zeitdruck spielen“.
-- **Tests im Browser:** Einer spielt alle 12 Runden durch und meldet Fehler. Ein zweiter prüft 33 Randfälle: Zeit läuft ab, Doppelklick auf „Weiter“, HTML als Antwort, Link eines Freundes. Dabei sind mehrere Fehler aufgefallen und behoben worden, zum Beispiel hat ein Doppeltipp eine Frage übersprungen.
+- **Test wie eine strenge Jury (24.12.2026):** In meinem Auftrag hat Claude alle Runden gespielt, das Spiel nach den fünf Kriterien bewertet und daraus verbessert: Karten statt Balken nach den Runden, U-Bahn und Tram zusammen auf der Mauer-Karte, jeder Club und jeder U-Bahnhof als Punkt nach den Bezirks-Fragen, eine neue Reihenfolge in Runde 1, amtliche Quellen für Bezirke und U-Bahn, fairere Punkte bei Bäumen und Badeseen, „Ohne Zeitdruck spielen“.
+- **Tests im Browser:** Einer spielt alle 12 Runden durch und meldet Fehler. Ein zweiter prüft 35 Randfälle: Zeit läuft ab, Doppelklick auf „Weiter“, HTML als Antwort, Link eines Freundes. Dabei sind mehrere Fehler aufgefallen und behoben worden, zum Beispiel hat ein Doppeltipp eine Frage übersprungen. Daten-Prüfung und Tests laufen bei jedem neuen Stand auf GitHub von selbst.
 - **Barrieren:** axe-core auf sieben Bildschirmen, hell und dunkel: 0 Verstöße. Dabei fiel auf, dass die Zahl im Zeitbalken im dunklen Look kaum zu lesen war, das ist behoben. Lighthouse: Barrierefreiheit, Best Practices und SEO je 100.
 - **Nachbauen:** Die Skripte in `scripts/` machen aus `data/raw/` genau die Dateien, die das Spiel lädt (verglichen am 24.12.2026). Beim Übertragen der Geodaten wurde eine Prüfsumme verglichen, damit nichts verloren geht.
-- **Code und Ladezeit:** Prüfung mit ESLint und html-validate, Leistung in Lighthouse 92 (vor dem Aufräumen 89, die Bilder sind dabei Pixel für Pixel gleich geblieben).
+- **Code und Ladezeit:** Prüfung mit ESLint und html-validate, Leistung in Lighthouse 93 bis 96 (Handy, lokal, komprimiert wie auf GitHub Pages). Das Malen der Pixel-Bilder wurde dafür beschleunigt, die Bilder sind Pixel für Pixel gleich geblieben.
 
 ## Woher die Erklärungen kommen
 
 Die Zahlen in den Grafiken kommen aus den Datensätzen. Die Sätze unter „Warum?“ und die Vergleiche kommen von hier:
 
 - Tram fast nur im Osten, West-Berlin hat sein Netz in den 1960ern stillgelegt: [Fragen zur Teilung Berlins](https://www.berlin.de/politische-bildung/publikationen/broschueren/bab_lzpb_fragen_zur_teilung_berlins_iii_screen.pdf), Berliner Landeszentrale für politische Bildung. Die letzte West-Tram fuhr am 2. Oktober 1967: [entwicklungsstadt.de](https://www.entwicklungsstadt.de/die-letzte-fahrt-1967-wie-west-berlin-seine-strassenbahn-verlor/)
+- 1995 fuhr die Tram zum ersten Mal wieder in den Westteil, zum Louise-Schroeder-Platz: [150 Jahre Straßenbahn](https://www.berlin.de/aktuell/ausgaben/2015/dezember/berliner-ereignisse/150-jahre-strassenbahn-404916.php), berlin.de
+- Tempo: U-Bahn 30,1 km/h, Tram 17,1 km/h, jeweils mit Halten: [BVG in Zahlen 2025](https://www.bvg.de/dam/jcr:b7825abf-7399-4ead-bdd1-5d315d94808a/BVG-in-Zahlen-2025.pdf)
 - Wo die Leute wohnten: 1989 rund 2,13 Millionen in [West-Berlin](https://en.wikipedia.org/wiki/West_Berlin) und 1,28 Millionen in [Ost-Berlin](https://en.wikipedia.org/wiki/East_Berlin), also etwa 6 von 10 im Westen
 - U7 zwischen 1963 und 1984: [U7 (Berlin U-Bahn)](https://en.wikipedia.org/wiki/U7_(Berlin_U-Bahn))
 - Badeverbot in der Spree 2026: [Pressemitteilung der Senatsverwaltung](https://www.berlin.de/sen/uvk/presse/pressemitteilungen/2026/pressemitteilung.1672248.php)
@@ -70,5 +72,5 @@ Die Zahlen in den Grafiken kommen aus den Datensätzen. Die Sätze unter „Waru
 
 - OpenStreetMap ist unvollständig: Es sind nur rund 680 Dönerläden eingetragen. Die Erklärung im Spiel sagt das dazu.
 - Vornamen, die 2023 nur einmal vergeben wurden, stehen aus Datenschutzgründen nicht einzeln in den Daten. Darum gibt der seltenste Name höchstens 85 Punkte.
-- Die Mauer-Karte zeigt, wo U-Bahnhöfe liegen, nicht, wie gut man irgendwo mit Bus und Bahn wegkommt. S-Bahn, Tram und Bus zählt sie nicht.
+- Die Mauer-Karte zeigt, wo U-Bahn und Tram halten, nicht, wie gut man irgendwo mit Bus und Bahn wegkommt. S-Bahn und Bus zählt sie nicht.
 - Die U6 fährt gerade nur bis Kurt-Schumacher-Platz. Die 5 gesperrten Bahnhöfe bis Alt-Tegel zählen mit, weil es sie weiter gibt.

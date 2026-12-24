@@ -361,6 +361,7 @@ function proBezirk(daten) {
     case 'badestellen': return zaehle(D.BADE, 'bezirk');
     case 'weihnachtsmaerkte': return zaehle(D.WM, 'bezirk_laut_karte');
     case 'bahnhoefe': return zaehle(D.UB.bahnhoefe, 'bezirk');
+    case 'tram': return zaehle(D.TRAM.halte, 'bezirk');
   }
   return leer();
 }
@@ -827,7 +828,7 @@ function rangRunde(r) {
     antwort: gewaehlt,
     stufe: platz === 0 ? t('volltreffer') : platz > 0 ? t('platz', { platz: platz + 1 }) : t('daneben'),
     kopf: gewaehlt ? t('rang_gewaehlt', { platz: platz + 1, von: reihe.length }) : t('rang_keiner'),
-    text: t(`e_rang.${r.spec.daten}`, { erster: absteigend[0][0], letzter: undListe(absteigend.filter(([, m]) => m === absteigend.at(-1)[1]).map(([b]) => b)) }),
+    text: t(`e_rang.${r.spec.daten}`, { erster: absteigend[0][0], letzter: undListe(absteigend.filter(([, m]) => m === absteigend.at(-1)[1]).map(([b]) => b)), tram: fmt(proBezirk('tram')[absteigend.at(-1)[0]]) }),
     balken: absteigend.map(([b, m]) => ({ label: b, wert: m, text: fmt(m), p: punkteRang(m, beste, schlechteste), hl: b === gewaehlt })),
     quelle: RANG_QUELLE[r.spec.daten],
   };
@@ -1084,7 +1085,7 @@ async function zeigeErgebnis() {
   const v = vergleichFuer(ausgabe.nr);
   $('r-rows').innerHTML = runden.map((r, i) =>
     // Punkte groß direkt neben dem Balken, dann die Frage (Paul: „Punktzahl muss daneben stehen und größer“)
-    `<li style="--i:${i}"><span class="pegel ${ergebnisse[i].punkte >= HOCH ? 'hoch' : ''}" aria-hidden="true"><i style="--p:${ergebnisse[i].punkte}%"></i></span><b>${ergebnisse[i].punkte}</b><span>${esc(ohneHtml(r.text))}</span>${v ? `<small>${v.punkte[i]}</small>` : ''}</li>`).join('');
+    `<li style="--i:${i}"><span class="pegel ${ergebnisse[i].punkte >= HOCH ? 'hoch' : ''}" aria-hidden="true"><i style="--p:${ergebnisse[i].punkte}%"></i></span><b>${ergebnisse[i].punkte}</b><span>${ohneTrennung(esc(ohneHtml(r.text)))}</span>${v ? `<small>${v.punkte[i]}</small>` : ''}</li>`).join('');
   $('r-rows').classList.toggle('mit-vergleich', !!v);
   // Das wusstest du noch nicht: die Fakten zu den (höchstens zwei) Fragen mit den wenigsten Punkten
   const schwach = runden.map((r, i) => ({ r, p: ergebnisse[i].punkte })).filter((x) => x.r.fakt).sort((a, b) => a.p - b.p);
@@ -1093,7 +1094,7 @@ async function zeigeErgebnis() {
   Einsicht.zeigen(ausgabe.nr, $('r-einsicht'));
   $('r-gelernt').hidden = !fakten.length;
   $('r-gelernt-titel').textContent = t(gelernt.length ? 'gelernt_titel' : 'gelernt_titel_stark');
-  $('r-gelernt-liste').innerHTML = fakten.map((x) => `<li><b>${esc(ohneHtml(x.r.text))}</b>${x.r.fakt}</li>`).join('');
+  $('r-gelernt-liste').innerHTML = fakten.map((x) => `<li><b>${ohneTrennung(esc(ohneHtml(x.r.text)))}</b>${ohneTrennung(x.r.fakt)}</li>`).join('');
   if (v) {
     const ihr = v.punkte.reduce((a, b) => a + b, 0);
     const wer = andererName(v);
@@ -1303,11 +1304,11 @@ async function laden() {
     if (optional) return null;
     throw new Error(f);
   });
-  [D.R, D.AUSGABEN, D.NAMES, D.BADE, D.BEZIRKE, D.ORT, D.MAUER, D.BAEUME, D.WM, D.GEW, D.GEWN, D.UB, D.OSM] = await Promise.all([
+  [D.R, D.AUSGABEN, D.NAMES, D.BADE, D.BEZIRKE, D.ORT, D.MAUER, D.BAEUME, D.WM, D.GEW, D.GEWN, D.UB, D.TRAM, D.OSM] = await Promise.all([
     get('data/regeln.json'), get('data/ausgaben.json'), get('data/vornamen_2023.json'), get('data/badestellen.json'),
     get('data/bezirke.geojson'), get('data/ortsteile.geojson'), get('data/mauer.geojson'), get('data/baeume.json'),
     get('data/weihnachtsmaerkte.json'), get('data/gewaesser.geojson'), get('data/gewaesser_namen.json'), get('data/ubahn.json'),
-    get('data/osm_bezirke.json', true).catch(() => null),
+    get('data/tram.json'), get('data/osm_bezirke.json', true).catch(() => null),
   ]);
   D.BF = new Map(D.UB.bahnhoefe.map((b) => [b.name, b]));
   texteEinsetzen();

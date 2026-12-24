@@ -35,7 +35,7 @@ const Einsicht = (() => {
   }
 
   const summe = (o) => Object.values(o).reduce((a, b) => a + b, 0);
-  const pro = (n, gesamt) => `${fmt(Math.round((n / gesamt) * 100))} %`;
+  const pro = (n, gesamt) => `${fmt(Math.round((n / gesamt) * 100))}\u00a0%`;   // festes Leerzeichen, damit Zahl und % zusammenbleiben
   const absteigend = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]);
   const zeile = (label, wert, text = fmt(wert)) => ({ label, wert, text });
 
@@ -67,12 +67,12 @@ const Einsicht = (() => {
     }));
   }
 
-  // Bahnhöfe pro Ortsteil. Zwei Bahnhöfe liegen genau in der Lücke zwischen vereinfachten Grenzen, sie fehlen hier:
-  // Ihre Ortsteile haben noch andere Bahnhöfe, darum ändert das nicht, welche Ortsteile leer ausgehen.
-  function bahnhoefeProOrtsteil() {
+  // Bahnhöfe oder Haltestellen pro Ortsteil. Zwei Bahnhöfe und drei Tram-Haltestellen liegen genau in der Lücke zwischen
+  // vereinfachten Grenzen und fehlen hier: Ihre Ortsteile haben noch andere, darum ändert das nicht, wer leer ausgeht.
+  function proOrtsteil(halte) {
     const z = new Map(D.ORT.features.map((f) => [f, 0]));
-    for (const b of D.UB.bahnhoefe) {
-      const f = D.ORT.features.find((x) => teile(x.geometry).some((p) => insideRing({ lat: b.lat, lng: b.lon }, p[0])));
+    for (const h of halte) {
+      const f = D.ORT.features.find((x) => teile(x.geometry).some((p) => insideRing({ lat: h.lat, lng: h.lon }, p[0])));
       if (f) z.set(f, z.get(f) + 1);
     }
     return z;
@@ -85,33 +85,39 @@ const Einsicht = (() => {
   const wasser = () => D.GEW.features.map((f) => ({ form: f.geometry, art: 'k-wasser' }));
   const netz = (nur) => Object.entries(D.UB.linien).filter(([ref]) => !nur || ref === nur)
     .map(([, l]) => ({ wege: [l.halte.map(([, lat, lon]) => [lon, lat])], art: 'k-netz' }));
-  const bahnhof = (art, eckig) => (b) => ({ lng: b.lon, lat: b.lat, art, eckig, name: `${b.name} (${b.linien.join(', ')})` });
+  const bahnhof = (art) => (b) => ({ lng: b.lon, lat: b.lat, art, name: `${b.name} (${b.linien.join(', ')})` });
+  const tramHalt = (h) => ({ lng: h.lon, lat: h.lat, art: 'k-tram', eckig: true, name: `${h.name} (Tram ${h.linien.join(', ')})` });
+  const tramNetz = () => ({ wege: D.TRAM.strecken.map((s) => s.map((i) => [D.TRAM.halte[i].lon, D.TRAM.halte[i].lat])), art: 'k-tramnetz' });
 
   // Jede Art gibt { werte (für den Text), dazu gruppen (Balken) oder karte, karten, zeit, kinder + legende, tabelle (für die CSV), quellen }
   // oder null, wenn die Daten die Aussage nicht (mehr) tragen. Dann bleibt die Box einfach weg.
   const ARTEN = {
     mauer_ubahn() {
-      const B = D.UB.bahnhoefe, F = flaechenNach('seite');
-      const west = B.filter((b) => b.seite === 'West'), ost = B.filter((b) => b.seite === 'Ost');
-      if (west.length / B.length < F.West / summe(F) + 0.1) return null;
-      const ohneBahn = proBezirk('bahnhoefe')['Treptow-Köpenick'] === 0;   // Beschriftung im leeren Südosten
+      const B = D.UB.bahnhoefe, H = D.TRAM.halte, F = flaechenNach('seite'), west = F.West / summe(F);
+      const zahl = (liste, seite) => liste.filter((x) => x.seite === seite).length;
+      const u = { w: zahl(B, 'West'), o: zahl(B, 'Ost') }, h = { w: zahl(H, 'West'), o: zahl(H, 'Ost') };
+      // Nur wenn beide Netze viel ungleicher verteilt sind als die Fläche, trägt die Aussage
+      if (u.w / B.length < west + 0.1 || h.o / H.length < 1 - west + 0.1) return null;
       return {
-        werte: { n: B.length, w: west.length, o: ost.length, p_w: pro(west.length, B.length), p_f: pro(F.West, summe(F)) },
+        werte: { u_w: u.w, u_o: u.o, u_n: B.length, t_w: h.w, t_o: h.o, t_n: H.length, p_f: pro(F.West, summe(F)) },
         karte: {
           // Erst alles wie der Osten, darüber die Fläche innerhalb der Mauer. So stimmt es auch in Staaken, das geteilt war.
           flaechen: [...D.ORT.features.map((f) => ({ form: f.geometry, art: 'k-land k-ost' })), { form: { type: 'Polygon', coordinates: [mauerRing()] }, art: 'k-land' }],
-          linien: [...netz(), { wege: D.MAUER.geometry.coordinates, art: 'k-mauer' }],
-          punkte: [...west.map(bahnhof('k-a')), ...ost.map(bahnhof('k-b', true))],
-          namen: [{ text: t('einsicht.west'), lng: 13.205, lat: 52.42 }, { text: t('einsicht.ost'), lng: 13.487, lat: 52.577, art: 'k-im-osten' },
-            ...(ohneBahn ? [{ text: t('einsicht.keine_ubahn'), lng: 13.635, lat: 52.44, art: 'k-im-osten klein' }] : [])],
+          linien: [tramNetz(), ...netz(), { wege: D.MAUER.geometry.coordinates, art: 'k-mauer' }],
+          punkte: [...H.map(tramHalt), ...B.map(bahnhof('k-a'))],
+          namen: [{ text: t('einsicht.west'), lng: 13.205, lat: 52.424 }, { text: t('einsicht.ost'), lng: 13.672, lat: 52.42, art: 'k-im-osten' }],
         },
         spannend: true,
+        spalten: [t('einsicht.im_westen'), t('einsicht.im_osten')],
         legende: [
-          { art: 'k-a', text: t('einsicht.bhf_west'), wert: fmt(west.length) },
-          { art: 'k-b', eckig: true, text: t('einsicht.bhf_ost'), wert: fmt(ost.length) },
+          { art: 'k-a', text: t('einsicht.ubahnhoefe'), werte: [u.w, u.o] },
+          { art: 'k-tram', eckig: true, text: t('einsicht.tramhalte'), werte: [h.w, h.o] },
           { art: 'k-mauer', linie: true, text: t('einsicht.mauer_1989') },
         ],
-        tabelle: { kopf: ['bahnhof', 'linien', 'bezirk', 'seite', 'lat', 'lon'], zeilen: B.map((b) => [b.name, b.linien.join(' '), b.bezirk, b.seite, b.lat, b.lon]) },
+        tabelle: {
+          kopf: ['netz', 'halt', 'linien', 'bezirk', 'seite', 'lat', 'lon'],
+          zeilen: [['U-Bahn', B], ['Tram', H]].flatMap(([name, liste]) => liste.map((x) => [name, x.name, x.linien.join(' '), x.bezirk, x.seite, x.lat, x.lon])),
+        },
         quellen: ['mauer', 'ubahn', 'ortsteile'],
       };
     },
@@ -200,12 +206,12 @@ const Einsicht = (() => {
       };
     },
     ortsteile_ohne_ubahn() {
-      const z = bahnhoefeProOrtsteil(), ohne = [...z.values()].filter((n) => n === 0).length;
+      const z = proOrtsteil(D.UB.bahnhoefe), tram = proOrtsteil(D.TRAM.halte), leer = [...z].filter(([, n]) => n === 0), ohne = leer.length;
       const [voll, voll_n] = [...z].sort((a, b) => b[1] - a[1])[0];
       const gross = absteigend(flaechenNach('bezirk'))[0][0];
       if (proBezirk('bahnhoefe')[gross] !== 0) return null;
       return {
-        werte: { o: ohne, n: z.size, gross, a: voll.properties.name, a_n: voll_n },
+        werte: { o: ohne, n: z.size, gross, a: voll.properties.name, a_n: voll_n, tram: leer.filter(([f]) => tram.get(f)).length },
         karte: {
           flaechen: D.ORT.features.map(ort((f) => (z.get(f) ? 'k-mit k-rand' : 'k-land k-rand'))),
           punkte: D.UB.bahnhoefe.map(bahnhof('k-klein')),
@@ -215,7 +221,7 @@ const Einsicht = (() => {
           { art: 'k-mit k-rand', flaeche: true, text: t('einsicht.ortsteil_mit'), wert: fmt(z.size - ohne) },
           { art: 'k-klein', text: t('einsicht.ubahnhof'), wert: fmt(D.UB.bahnhoefe.length) },
         ],
-        tabelle: { kopf: ['ortsteil', 'bezirk', 'ubahnhoefe'], zeilen: [...z].map(([f, n]) => [f.properties.name, f.properties.bezirk, n]) },
+        tabelle: { kopf: ['ortsteil', 'bezirk', 'ubahnhoefe', 'tramhaltestellen'], zeilen: [...z].map(([f, n]) => [f.properties.name, f.properties.bezirk, n, tram.get(f)]) },
         quellen: ['ubahn', 'ortsteile'],
       };
     },
@@ -340,7 +346,7 @@ const Einsicht = (() => {
   const xy = (p) => inKarte(p).map((v) => v.toFixed(1)).join(' ');
 
   // Ein Zeichen als Pfad: Kreis oder Quadrat. So hängt die Bedeutung nie nur an der Farbe.
-  const GROESSE = { 'k-klein': 2, 'k-doener': 1.9, 'k-alex': 5 };
+  const GROESSE = { 'k-klein': 2, 'k-doener': 1.9, 'k-tram': 2.1, 'k-alex': 5 };
   function zeichen(x, y, art, eckig) {
     const r = GROESSE[art] || 3.6;
     return eckig ? `M${(x - r).toFixed(1)} ${(y - r).toFixed(1)}h${2 * r}v${2 * r}h${-2 * r}z`
@@ -391,9 +397,15 @@ const Einsicht = (() => {
     }).join('')}</svg>`;
   }
 
-  function legendeHtml(legende) {
-    const bild = (l) => (l.figur ? figur(3, 0.5, 1.45, l.art) : l.linie ? `<path class="${l.art}" d="M1 8h14"/>` : l.balken ? `<path class="${l.art}" d="M1 5h14v6h-14z"/>` : l.flaeche ? `<rect class="${l.art}" x="2" y="2" width="12" height="12" rx="2"/>` : `<path class="${l.art}" d="${zeichen(8, 8, l.art, l.eckig)}"/>`);
-    return `<ul class="legende">${legende.map((l) => `<li><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">${bild(l)}</svg><span>${esc(l.text)}</span>${l.wert ? `<b>${esc(l.wert)}</b>` : ''}</li>`).join('')}</ul>`;
+  // Mit spalten wird aus der Legende eine kleine Tabelle, der größere Wert jeder Zeile ist fett
+  function legendeHtml(legende, spalten) {
+    const form = (l) => (l.figur ? figur(3, 0.5, 1.45, l.art) : l.linie ? `<path class="${l.art}" d="M1 8h14"/>` : l.balken ? `<path class="${l.art}" d="M1 5h14v6h-14z"/>` : l.flaeche ? `<rect class="${l.art}" x="2" y="2" width="12" height="12" rx="2"/>` : `<path class="${l.art}" d="${zeichen(8, 8, l.art, l.eckig)}"/>`);
+    const bild = (l) => `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">${form(l)}</svg>`;
+    if (spalten) {
+      const wert = (l) => (n) => `<td>${n === Math.max(...l.werte) ? `<b>${fmt(n)}</b>` : fmt(n)}</td>`;
+      return `<table class="legende"><thead><tr><td></td>${spalten.map((x) => `<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${legende.map((l) => `<tr><th scope="row"${l.werte ? '' : ` colspan="${spalten.length + 1}"`}>${bild(l)}${esc(l.text)}</th>${(l.werte || []).map(wert(l)).join('')}</tr>`).join('')}</tbody></table>`;
+    }
+    return `<ul class="legende">${legende.map((l) => `<li>${bild(l)}<span>${esc(l.text)}</span>${l.wert ? `<b>${esc(l.wert)}</b>` : ''}</li>`).join('')}</ul>`;
   }
 
   // Maus drüber oder antippen: Name des nächsten Punkts, sonst der Fläche. Die Punkte sind zum genauen Treffen zu klein.
@@ -420,7 +432,7 @@ const Einsicht = (() => {
     svg.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') aus(); });
   }
 
-  // Runde 1: Erst liegt nur das U-Bahn-Netz da, dann zeichnet sich die Mauer, dann färben sich die Bahnhöfe.
+  // Runde 1: Erst liegen nur die beiden Netze da, dann zeichnet sich zwischen ihnen die Mauer, dann kommen West und Ost dazu.
   // Läuft einmal, sobald die Karte im Bild ist. Mit „weniger Bewegung“ steht alles gleich fertig da.
   let masken = 0;
   function enthuellen(bild) {
@@ -434,7 +446,7 @@ const Einsicht = (() => {
     const wache = new IntersectionObserver((e) => {
       if (!e.some((x) => x.isIntersecting)) return;
       wache.disconnect();
-      setTimeout(() => bild.classList.remove('verdeckt'), 500);
+      setTimeout(() => bild.classList.remove('verdeckt'), 1400);
     }, { threshold: 0.6 });
     wache.observe(bild);
   }
@@ -466,20 +478,21 @@ const Einsicht = (() => {
     try { e = art && ARTEN[art](); } catch { e = null; }   // eine Grafik darf nie das Ergebnis kaputt machen
     el.hidden = !e;
     if (!e) { el.innerHTML = ''; return false; }
-    const txt = (teil) => { const s = t(`einsicht.${art}.${teil}`, e.werte); return s.startsWith('einsicht.') ? '' : s; };
-    const warum = txt('warum');
-    const worte = `${titel ? `<p class="label">${t('einsicht.titel')}</p>` : ''}<h3 class="einsicht-kopf">${ohneTrennung(txt('kopf'))}</h3><p class="einsicht-text">${txt('text')}</p>`;
-    const mehr = `${warum ? `<p class="einsicht-warum"><b>${t('einsicht.warum')}</b> ${warum}</p>` : ''}`
-      + `<p class="einsicht-grenze">${txt('grenze')}</p>`
-      + `<p class="einsicht-quelle">${t('einsicht.offene_daten')} ${quellenText(e.quellen)} · ${csvLink(nr, e.tabelle)}</p>`;
+    const roh = (teil) => { const s = t(`einsicht.${art}.${teil}`, e.werte); return s.startsWith('einsicht.') ? '' : s; };
+    const txt = (teil) => ohneTrennung(roh(teil));
+    const satz = (teil) => (txt(teil) ? `<p class="einsicht-warum"><b>${t(`einsicht.${teil}`)}</b> ${txt(teil)}</p>` : '');
+    const worte = `${titel ? `<p class="label">${t('einsicht.titel')}</p>` : ''}<h3 class="einsicht-kopf">${txt('kopf')}</h3><p class="einsicht-text">${txt('text')}</p>`;
+    const grund = `${satz('warum')}${satz('heute')}`;
+    const fuss = `<div class="einsicht-fuss">${grund ? `<div>${grund}</div>` : ''}<div><p class="einsicht-grenze">${txt('grenze')}</p>`
+      + `<p class="einsicht-quelle">${t('einsicht.offene_daten')} ${quellenText(e.quellen)} · ${csvLink(nr, e.tabelle)}</p></div></div>`;
     const zeichnen = (k, alt) => (e.zeit ? zeitSvg(e.zeit, alt) : e.kinder ? kinderSvg(e.kinder, alt) : kartenSvg(k, `${k.titel ? `${k.titel}. ` : ''}${alt}`));
     const bilder = e.karten || (e.karte ? [e.karte] : e.zeit || e.kinder ? [{}] : []);
-    const bild = (k) => `<div class="mini-karte">${k.titel ? `<p class="einsicht-titel">${esc(k.titel)}</p>` : ''}<div class="mini-bild">${zeichnen(k, txt('alt'))}<span class="karten-tipp" aria-hidden="true" hidden></span></div></div>`;
+    const bild = (k) => `<div class="mini-karte">${k.titel ? `<p class="einsicht-titel">${esc(k.titel)}</p>` : ''}<div class="mini-bild">${zeichnen(k, roh('alt'))}<span class="karten-tipp" aria-hidden="true" hidden></span></div></div>`;
     el.classList.toggle('mit-karte', bilder.length === 1);
     el.classList.toggle('mit-karten', bilder.length > 1);
     el.innerHTML = bilder.length
-      ? `<div class="einsicht-worte">${worte}</div>${bilder.map(bild).join('')}<div class="einsicht-mehr">${legendeHtml(e.legende)}<p class="einsicht-tipp">${t('einsicht.antippen')}</p>${mehr}</div>`
-      : `${worte}<div class="einsicht-gruppen">${e.gruppen.map((g) => `<div><p class="einsicht-titel">${esc(g.titel)}</p>${balken(g.zeilen)}</div>`).join('')}</div>${mehr}`;
+      ? `<div class="einsicht-worte">${worte}</div>${bilder.map(bild).join('')}<div class="einsicht-mehr">${legendeHtml(e.legende, e.spalten)}<p class="einsicht-tipp">${t('einsicht.antippen')}</p></div>${fuss}`
+      : `${worte}<div class="einsicht-gruppen">${e.gruppen.map((g) => `<div><p class="einsicht-titel">${esc(g.titel)}</p>${balken(g.zeilen)}</div>`).join('')}</div>${fuss}`;
     el.querySelectorAll('.mini-bild').forEach((x, i) => tippAnschalten(x, bilder[i].punkte));
     if (e.spannend) enthuellen(el.querySelector('.mini-bild'));
     return true;
