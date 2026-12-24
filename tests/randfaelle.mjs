@@ -1,7 +1,8 @@
 // Prüft Randfälle im Browser: Zeit läuft ab, Doppelklick auf „Weiter“, HTML als Antwort, Link eines Freundes,
 // Korrektur vor dem Abgeben, eigene Antwort in der Liste, Punkte im Bezirks-Ranking, „So geht’s“ zum Durchklicken,
 // Antwort im Feld bei Zeitende, Klick in „Alle Runden“, Grafik „Was sagt das über Berlin?“ zu jeder Runde,
-// Seite mit allen Grafiken, „Ohne Zeitdruck“, Karte endet über der Knopfleiste, 100 Punkte bei Bäumen sind selten.
+// Seite mit allen Grafiken, „Ohne Zeitdruck“, Karte endet über der Knopfleiste, 100 Punkte bei Bäumen sind selten,
+// Auflösung der Bezirks-Fragen zeigt jeden Eintrag als Punkt und ganz Berlin.
 // Start:  cd tests && npm install && npx playwright install chromium && npm run randfaelle
 import { chromium } from 'playwright';
 import http from 'node:http';
@@ -272,6 +273,37 @@ for (const [w, h] of [[1180, 800], [1440, 900], [390, 664]]) {
   });
   pruefe(z.hundert > 0 && z.hundert < z.baeume / 3, `Bäume: 100 Punkte für ${z.hundert} von ${z.baeume} Gattungen`);
   pruefe(z.see === 60, `Badesee: beste Antwort bringt ${z.see}`);
+  await s.close();
+}
+
+// 15) Auflösung der Bezirks-Fragen: Ganz Berlin bleibt im Bild, jeder gezählte Eintrag ist ein Punkt.
+//     Zwei Karten nacheinander auf einem kleinen Handy, die zweite ist niedriger.
+{
+  const s = await neueSeite('#ausgabe-1');
+  await s.setViewportSize({ width: 360, height: 640 });
+  await frageDa(s);
+  for (const nr of [4, 6]) {
+    await s.evaluate((n) => { stoppeTimer(); aktuell = n; ergebnisse = Array(n).fill({ punkte: 0 }); spieleRunde(); }, nr);
+    await s.waitForFunction((n) => aktuell === n && sichtbar === 'screen-karte' && !wartend && !document.querySelector('.screen.raus') && !!document.querySelector('#map path'), nr, { timeout: 10000 });
+    await s.waitForTimeout(700);
+    await s.selectOption('#alt-bezirk', 'Lichtenberg');
+    await s.click('#confirm');
+    await beantwortet(s);
+    await s.waitForTimeout(900);
+    const z = await s.evaluate(() => {
+      const m = document.getElementById('map').getBoundingClientRect(), { daten } = runden[aktuell].spec;
+      return {
+        daten,
+        soll: Object.values(proBezirk(daten)).reduce((a, b) => a + b, 0),
+        punkte: document.querySelectorAll('#map .datenpunkt').length,
+        drin: [...document.querySelectorAll('#map .kiez')].map((e) => e.getBoundingClientRect())
+          .every((r) => r.top >= m.top && r.bottom <= m.bottom && r.left >= m.left && r.right <= m.right),
+        legende: document.getElementById('karten-legende').innerText.replace(/\s+/g, ' ').trim(),
+      };
+    });
+    pruefe(z.punkte === z.soll && z.drin, `Auflösung ${z.daten}: ${z.punkte} Punkte, ganz Berlin ${z.drin ? 'im Bild' : 'NICHT im Bild'} (${z.legende})`);
+  }
+  pruefe(!s.fehler.length, `Auflösung: keine JavaScript-Fehler ${s.fehler.join(' | ')}`);
   await s.close();
 }
 

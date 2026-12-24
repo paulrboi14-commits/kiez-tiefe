@@ -11,7 +11,7 @@ Ein Berlin-Quiz aus zehn offenen Datensätzen. Beitrag von Paul zum Open-Data-Id
 - **12 Runden mit je 7 Fragen.** Runde 1 („Der Einstieg“) kommt immer zuerst, die anderen stehen unter „Alle Runden“.
 - **Nenne-Fragen:** Nenne etwas, das in einem Datensatz steht, zum Beispiel einen Vornamen oder einen U-Bahnhof. Je seltener die richtige Antwort, desto mehr Punkte.
 - **Karten-Fragen:** Tippe auf die Karte oder male nach, etwa die Spree oder die Grenze eines Ortsteils. Je näher dran, desto mehr Punkte.
-- **Der Datensatz steht unter jeder Frage**, mit Link. Nach der Antwort zeigt das Spiel, was in den Daten steht: die besten drei, die eigene Antwort mit ihrem Platz und die letzte.
+- **Der Datensatz steht unter jeder Frage**, mit Link. Nach der Antwort zeigt das Spiel, was in den Daten steht: die besten drei, die eigene Antwort mit ihrem Platz und die letzte. Bei Bezirks-Fragen kommt jeder Eintrag als Punkt auf die Karte, zum Beispiel alle 138 Clubs.
 - **Was sagt das über Berlin?** Nach jeder Runde kommt eine Karte oder Grafik aus denselben Daten. Runde 1 legt das U-Bahn-Netz auf den Verlauf der Mauer: 128 von 175 U-Bahnhöfen liegen im früheren West-Berlin. Darunter steht, was die Daten nicht zeigen, und die Zahlen gibt es als CSV.
 - **Der Schacht:** Die Punkte bohren immer tiefer unter Berlin, durch Kanalisation, U-Bahn und Bunker bis zum Rupelton und weiter.
 - **Teilen wie bei Wordle:** Der Link enthält die eigenen Punkte. Wer ihn öffnet, spielt dieselbe Runde und sieht am Ende den Vergleich.
@@ -38,7 +38,7 @@ npx playwright install chromium
 npm test                           # Spiel im Browser
 ```
 
-`alle-runden.mjs` spielt alle 12 Runden durch, nur mit der Tastatur, und meldet JavaScript-Fehler. `randfaelle.mjs` prüft 30 Dinge, die schiefgehen können: Die Zeit läuft ab, ein Doppelklick auf „Weiter“, HTML als Antwort, der Link eines Freundes, Tippfehler, die Bezirks-Punkte, die Grafik zu jeder Runde, „Ohne Zeitdruck“ und ob die Karte auf drei Bildschirmgrößen über der Knopfleiste endet.
+`alle-runden.mjs` spielt alle 12 Runden durch, nur mit der Tastatur, und meldet JavaScript-Fehler. `randfaelle.mjs` prüft 33 Dinge, die schiefgehen können: Die Zeit läuft ab, ein Doppelklick auf „Weiter“, HTML als Antwort, der Link eines Freundes, Tippfehler, die Bezirks-Punkte, die Grafik zu jeder Runde, „Ohne Zeitdruck“, ob die Karte auf drei Bildschirmgrößen über der Knopfleiste endet und ob sie nach der Antwort jeden Eintrag zeigt.
 
 `npm run alle-runden` oder `npm run randfaelle` startet nur einen der beiden. `RUNDEN=1,5 npm run alle-runden` spielt nur diese Runden, `SICHTBAR=1` zeigt das Browser-Fenster.
 

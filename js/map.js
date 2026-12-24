@@ -4,6 +4,7 @@
 
 const GameMap = (() => {
   let map, kiezLayer, bezirkLayer, markLayer, guess, onPick, picked, showNames = true, ganzerBezirk = false;
+  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function init(elementId, ortsteile, gewaesser, bezirke) {
     map = L.map(elementId, { zoomSnap: 0.25, maxBounds: [[52.25, 12.95], [52.75, 13.95]], zoomControl: false });
@@ -76,21 +77,19 @@ const GameMap = (() => {
     showNames = namen;
     setPicked(null);
     markLayer.clearLayers();
-    map.invalidateSize();
-    map.setMinZoom(0);
-    map.fitBounds(kiezLayer.getBounds(), { padding: [4, 4] });
-    // Rauszoomen über die ganze Stadt hinaus bringt nichts (Mausrad machte Berlin briefmarkenklein)
-    map.setMinZoom(map.getZoom());
+    einpassen();
     // Die 97 Ortsteile sollen keine 97 Tab-Stopps sein: die Karte selbst ist per Tastatur bedienbar (taste)
     kiezLayer.eachLayer((l) => l.getElement()?.setAttribute('tabindex', '-1'));
   }
 
-  // Fenster verändert oder Handy gedreht: wieder die ganze Stadt zeigen, das Gewählte bleibt
+  // Ganze Stadt zeigen, das Gewählte bleibt. Auch wenn das Fenster sich ändert oder das Handy gedreht wird.
   function einpassen() {
     if (!map) return;
     map.invalidateSize();
     map.setMinZoom(0);
+    // Ohne Animation: Sonst nennt getZoom() danach noch den alten Zoom
     map.fitBounds(kiezLayer.getBounds(), { padding: [4, 4], animate: false });
+    // Rauszoomen über die ganze Stadt hinaus bringt nichts (Mausrad machte Berlin briefmarkenklein)
     map.setMinZoom(map.getZoom());
   }
 
@@ -327,8 +326,9 @@ const GameMap = (() => {
 
   // ----- Lösungen zeigen -----
 
-  function fly(bounds) {
-    map.flyToBounds(bounds.pad(0.4), { maxZoom: 13, duration: 0.7 });
+  function fly(bounds, optionen = { maxZoom: 13 }) {
+    if (ruhig) map.fitBounds(bounds, { ...optionen, animate: false });
+    else map.flyToBounds(bounds, { ...optionen, duration: 0.7 });
   }
 
   function showPoint(lat, lon, label) {
@@ -338,7 +338,7 @@ const GameMap = (() => {
     L.circleMarker(t, { radius: 9, className: 'target', weight: 3 })
       .bindTooltip(label, { permanent: true, direction: 'top', offset: [0, -8], className: 'sol-tip' })
       .addTo(markLayer);
-    fly(L.latLngBounds([t, guess || t]));
+    fly(L.latLngBounds([t, guess || t]).pad(0.4));
   }
 
   // labelPunkt (optional): wo der Name stehen soll, z. B. flaechenMitte (sonst Mitte des Rahmens)
@@ -349,7 +349,7 @@ const GameMap = (() => {
       .setLatLng(labelPunkt ? L.latLng(labelPunkt.lat, labelPunkt.lng) : layer.getBounds().getCenter())
       .setContent(esc(label)).addTo(markLayer);
     const b = layer.getBounds();
-    fly(guess ? b.extend(guess) : b);
+    fly((guess ? b.extend(guess) : b).pad(0.4));
   }
 
   function showLines(geojson) {
@@ -365,9 +365,23 @@ const GameMap = (() => {
     }
   }
 
-  function showBezirk(name) {
-    const l = bezirkLayer.getLayers().find((x) => x.feature.properties.name === name);
-    if (l) showArea(l.feature, name);
+  // Bezirks-Fragen: Die ganze Stadt bleibt im Bild und zeigt, was gezählt wurde: jeden Club, jeden Bahnhof als Punkt.
+  // Bäume gibt es nur als Summe pro Bezirk, die Karte hat dann vier Farbstufen (stufen: Bezirk -> 1 bis 4).
+  // Der Name steht in der Legende (game.js) und nicht auf der Karte, dort würde er in der Innenstadt alles verdecken.
+  function showBezirk(name, { punkte = [], linien, stufen, tipp }) {
+    onPick = null;
+    setPicked(null);
+    const flaeche = (l, className, weight) => L.geoJSON(l.feature, { style: { className, weight }, interactive: false }).addTo(markLayer);
+    if (stufen) bezirkLayer.eachLayer((l) => flaeche(l, `stufe k-s${stufen[l.feature.properties.name]}`, 1));
+    bezirkLayer.eachLayer((l) => { if (l.feature.properties.name === name) flaeche(l, stufen ? 'solution nur-rand' : 'solution', 3); });
+    if (linien) showUbahn(linien);
+    // Viele Punkte oder eine kleine Karte: kleinere Punkte
+    const radius = (punkte.length > 300 ? 2.2 : punkte.length > 150 ? 2.8 : 3.6) * (map.getSize().x < 500 ? 0.75 : 1);
+    for (const [lng, lat] of punkte) L.circleMarker([lat, lng], { radius, weight: 1, className: 'datenpunkt', interactive: false }).addTo(markLayer);
+    // Der eigene Tipp bleibt obenauf: ein gemalter Kreis und der Punkt, der zählt
+    markLayer.eachLayer((l) => { if (l.options.className === 'zeichnung') l.bringToFront(); });
+    if (tipp) L.circleMarker(tipp, { radius: 7, className: 'pin', weight: 3, interactive: false }).addTo(markLayer);
+    fly(kiezLayer.getBounds(), { padding: [4, 4] });
   }
 
   return { init, reset, einpassen, zeichnen, strichAbschliessen, zeigeZeichnungLoesung, linienAbstand, umrissAbstand, mitte, pickBezirk, distanceKm, distanceToLines, distanceToArea, flaechenMitte, bezirkAt, showPoint, showArea, showLines, showUbahn, showBezirk };

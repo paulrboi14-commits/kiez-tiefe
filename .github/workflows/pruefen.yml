@@ -1,7 +1,10 @@
 # Läuft bei jeder Änderung: Lassen sich die Daten nachbauen, stimmen sie, und lässt sich das Spiel fehlerfrei spielen?
 name: Prüfen
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 
 permissions:
   contents: read
@@ -11,7 +14,7 @@ jobs:
     name: Daten
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Aus den Rohdaten neu bauen, dabei darf sich nichts ändern
         run: |
           python3 scripts/prepare_data.py
@@ -21,22 +24,29 @@ jobs:
         run: python3 scripts/pruefe_daten.py
 
   spiel:
-    name: Spiel
+    name: Spiel, ${{ matrix.teil }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { teil: Randfälle, befehl: randfaelle }
+          - { teil: Runden 1 bis 4, befehl: alle-runden, runden: "1,2,3,4" }
+          - { teil: Runden 5 bis 8, befehl: alle-runden, runden: "5,6,7,8" }
+          - { teil: Runden 9 bis 12, befehl: alle-runden, runden: "9,10,11,12" }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
       - name: Browser einrichten
         working-directory: tests
         run: |
           npm install
           npx playwright install --with-deps chromium
-      - name: Randfälle
+      - name: ${{ matrix.teil }}
         working-directory: tests
-        run: npm run randfaelle
-      - name: Alle 12 Runden
-        working-directory: tests
-        run: npm run alle-runden
+        run: npm run ${{ matrix.befehl }}
+        env:
+          RUNDEN: ${{ matrix.runden }}

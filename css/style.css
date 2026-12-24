@@ -23,6 +23,8 @@
   --karte-punkt: #b7d7e3;
   --kiez-rand: #b9a888;
   --kiez-hover: #ffe7a3;
+  --punkt: #14232f;
+  --punkt-rand: #fff;
   /* kleine Karten am Ende der Runde (js/einsicht.js) */
   --k-land: #fdf7ea;
   --k-ost: #ece0c6;
@@ -55,6 +57,8 @@
   --karte-punkt: #252d57;
   --kiez-rand: #565d86;
   --kiez-hover: #6a5f3a;
+  --punkt: #ffd568;
+  --punkt-rand: #151a3a;
   --k-land: #333a63;
   --k-ost: #252a4c;
   --k-rand: #59608b;
@@ -194,10 +198,11 @@ button:disabled { opacity: .5; cursor: default; }
 .timer { position: relative; height: 30px; border: 2px solid var(--line); border-radius: 99px; overflow: hidden; background: var(--feld); margin-top: 18px; }
 .timer-bar { position: absolute; inset: 0; background: var(--gold); transform-origin: left; transition: background .3s; }
 .timer.knapp .timer-bar { background: var(--red); }
-.timer-zahl { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 17px; font-weight: 700; }
+/* Zahl auf eigenem Schild: Im dunklen Look war helle Schrift auf dem vollen gelben Balken kaum zu lesen */
+.timer-zahl { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); min-width: 34px; padding: 0 7px; border-radius: 99px; background: var(--feld); color: var(--ink); font-size: 16px; font-weight: 700; line-height: 20px; text-align: center; }
 /* Bezirk- und Mal-Runden laufen auch auf Zeit: etwas schmaler, direkt über der Karte */
 .timer-karte { height: 24px; margin-top: 10px; }
-.timer-karte .timer-zahl { font-size: 15px; }
+.timer-karte .timer-zahl { right: 3px; font-size: 14px; line-height: 16px; }
 
 /* Karte */
 #map { height: min(62vh, 560px); border: 2px solid var(--line); border-radius: 10px; margin-top: 14px;
@@ -220,7 +225,18 @@ button:disabled { opacity: .5; cursor: default; }
 @keyframes zeichnen { from { stroke-dashoffset: 2000; } to { stroke-dashoffset: 0; } }
 .ulinie { stroke-linecap: round; stroke-linejoin: round; }
 .solution { fill: var(--teal); fill-opacity: .4; stroke: var(--teal-d); animation: rein .5s var(--weich) both; }
-.pin { fill: var(--red); stroke: #fff; }
+.solution.nur-rand { fill: none; }
+/* Auflösung der Bezirks-Fragen: jeder Eintrag im Datensatz ein Punkt, dazu eine kleine Legende */
+.datenpunkt { fill: var(--punkt); fill-opacity: 1; stroke: var(--punkt-rand); animation: rein .6s .5s var(--weich) both; }
+.stufe { fill-opacity: 1; stroke: var(--kiez-rand); }
+.karte-rahmen { position: relative; }
+#karten-legende { list-style: none; position: absolute; left: 12px; bottom: 12px; z-index: 500; margin: 0; padding: 4px 10px 4px 8px; background: var(--feld); border: 2px solid var(--line); border-radius: 8px; font-size: 13px; line-height: 1.4; animation: rein .5s var(--weich) both; }
+#karten-legende i { display: inline-block; width: 9px; height: 9px; margin: 0 8px 0 2px; border-radius: 50%; background: var(--punkt); }
+#karten-legende i.flaeche { width: 13px; height: 13px; margin: 0 6px -2px 0; border-radius: 3px; background: color-mix(in srgb, var(--teal) 45%, var(--kiez)); border: 2px solid var(--teal-d); }
+#karten-legende i.nur-rand { background: none; }
+#karten-legende svg { vertical-align: -1px; margin: 0 3px; }
+#karten-legende rect { stroke: var(--kiez-rand); }
+.pin { fill: var(--red); fill-opacity: 1; stroke: #fff; }
 .target { fill: var(--teal); stroke: #fff; }
 .miss { stroke: var(--ink); }
 .kiez-tip, .sol-tip { font-weight: 600; border: 2px solid var(--line); border-radius: 8px; box-shadow: 2px 2px 0 var(--line); }
@@ -342,8 +358,10 @@ summary { cursor: pointer; font-weight: 600; }
   content: attr(data-tipp); position: absolute; left: 8px; top: 8px; z-index: 650; pointer-events: none;
   background: #14232f; color: #fff; font: 600 13px 'DM Sans', system-ui, sans-serif; padding: 4px 8px; border-radius: 6px;
 }
+.leaflet-control-attribution { font-size: 12px; }
 @media (max-width: 680px) {
   .leaflet-control-attribution { font-size: 9px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  #karten-legende { position: static; margin-top: 8px; }   /* auf der kleinen Karte würde sie Berlin verdecken */
 }
 
 /* Malen auf der Karte */
@@ -484,7 +502,7 @@ button.link:hover:not(:disabled) { transform: none; box-shadow: none; }
 .grafik-spielen { margin: 10px 0 16px; }
 #r-grafiken { margin-bottom: 10px; }
 /* Unter dem Logo: woraus das Spiel gebaut ist */
-.tagline { margin: -6px 0 12px; font-size: 15px; font-weight: 600; color: var(--teal-d); }
+.tagline { margin: -6px 0 12px; font-size: 15px; font-weight: 600; color: var(--teal-d); text-wrap: balance; }
 .einsicht-grenze, .einsicht-quelle { font-size: 13px; line-height: 1.4; color: var(--muted); margin: 8px 0 0; }
 .einsicht-quelle a { color: inherit; }
 @media (prefers-reduced-motion: reduce) { .einsicht { animation: none; } }

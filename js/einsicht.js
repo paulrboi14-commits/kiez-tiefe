@@ -102,8 +102,8 @@ const Einsicht = (() => {
           flaechen: [...D.ORT.features.map((f) => ({ form: f.geometry, art: 'k-land k-ost' })), { form: { type: 'Polygon', coordinates: [mauerRing()] }, art: 'k-land' }],
           linien: [...netz(), { wege: D.MAUER.geometry.coordinates, art: 'k-mauer' }],
           punkte: [...west.map(bahnhof('k-a')), ...ost.map(bahnhof('k-b', true))],
-          namen: [{ text: t('einsicht.west'), lng: 13.205, lat: 52.42 }, { text: t('einsicht.ost'), lng: 13.635, lat: 52.452, art: 'k-im-osten' },
-            ...(ohneBahn ? [{ text: t('einsicht.keine_ubahn'), lng: 13.635, lat: 52.432, art: 'k-im-osten klein' }] : [])],
+          namen: [{ text: t('einsicht.west'), lng: 13.205, lat: 52.42 }, { text: t('einsicht.ost'), lng: 13.487, lat: 52.577, art: 'k-im-osten' },
+            ...(ohneBahn ? [{ text: t('einsicht.keine_ubahn'), lng: 13.635, lat: 52.44, art: 'k-im-osten klein' }] : [])],
         },
         spannend: true,
         legende: [

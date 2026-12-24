@@ -365,6 +365,24 @@ function proBezirk(daten) {
   return leer();
 }
 
+// Dieselben Daten für die Auflösung auf der Karte: jeder Eintrag als Punkt, Bäume als vier Stufen pro Bezirk
+function aufDerKarte(daten, bezirk) {
+  const zahlen = proBezirk(daten);
+  const kopf = `<i class="flaeche${daten === 'baeume' ? ' nur-rand' : ''}"></i><b>${esc(bezirk)}</b>: ${fmt(zahlen[bezirk])}`;
+  const mitPunkten = (punkte) => ({ punkte, zeilen: [kopf, `<i></i>${t(`auf_karte.${daten}`)}`] });
+  const orte = (liste) => liste.map((x) => [x.lon, x.lat]);
+  switch (daten) {
+    case 'clubs': case 'doener': return mitPunkten(D.OSM.punkte[daten]);
+    case 'badestellen': return mitPunkten(orte(D.BADE));
+    case 'weihnachtsmaerkte': return mitPunkten(orte(D.WM));
+    case 'bahnhoefe': return { ...mitPunkten(orte(D.UB.bahnhoefe)), linien: D.UB.linien };
+  }
+  const alle = Object.values(zahlen), min = Math.min(...alle), max = Math.max(...alle);
+  const stufe = (n) => Math.min(4, 1 + Math.floor((4 * (n - min)) / (max - min)));
+  const farben = `<svg width="60" height="12" aria-hidden="true">${[1, 2, 3, 4].map((k) => `<rect class="k-s${k}" x="${k * 15 - 14.5}" y=".5" width="14" height="11"/>`).join('')}</svg>`;
+  return { stufen: Object.fromEntries(Object.entries(zahlen).map(([b, n]) => [b, stufe(n)])), zeilen: [kopf, t(`auf_karte.${daten}`).replace('{farben}', farben)] };
+}
+
 // ---------- Bildschirme und Übergänge ----------
 
 let sichtbar = null;
@@ -539,7 +557,7 @@ function bewertetNach(r) {
   if (!/OpenStreetMap/.test(s.titel)) {
     try { const host = new URL(s.url).hostname.replace(/^www\./, ''); wo = HERAUSGEBER[host] || host; } catch { /* ohne Herkunft */ }
   }
-  // gut sichtbar als kleines Daten-Schild: Die Jury soll sehen, dass jede Frage auf ihren Daten läuft
+  // gut sichtbar als kleines Daten-Schild, damit bei jeder Frage klar ist, woher die Punkte kommen
   return `${DATEN_SYMBOL}<span>${t('bewertet_nach')} <a href="${s.url}" target="_blank" rel="noopener">${esc(s.titel)}</a>${wo ? ` · <b>${esc(wo)}</b>` : ''}</span>`;
 }
 const DATEN_SYMBOL = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><ellipse cx="8" cy="3.5" rx="5.5" ry="2"/><path d="M2.5 3.5v9c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2v-9M2.5 8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2"/></svg>';
@@ -742,6 +760,7 @@ addEventListener('resize', () => {
 async function spieleKarte(r) {
   $('q-karte').innerHTML = ohneTrennung(r.text);
   $('karte-aufloesung').hidden = true;
+  $('karten-legende').hidden = true;
   $('karte-hinweis').innerHTML = r.hinweis || '';
   $('b-karte').innerHTML = bewertetNach(r);
   $('confirm').disabled = true;
@@ -799,8 +818,10 @@ function rangRunde(r) {
   // Platz wie bei Sportergebnissen: Bezirke mit gleicher Zahl teilen sich den Platz
   const platz = n === undefined ? -1 : reihe.findIndex(([, m]) => m === n);
   const punkte = platz === -1 ? 0 : punkteRang(n, beste, schlechteste);
-  GameMap.showBezirk(reihe[0][0]);
-  if (r.spec.daten === 'bahnhoefe') GameMap.showUbahn(D.UB.linien);
+  const bild = aufDerKarte(r.spec.daten, reihe[0][0]);
+  GameMap.showBezirk(reihe[0][0], { ...bild, tipp });
+  $('karten-legende').innerHTML = bild.zeilen.map((z) => `<li>${z}</li>`).join('');
+  $('karten-legende').hidden = false;
   return {
     punkte,
     antwort: gewaehlt,
