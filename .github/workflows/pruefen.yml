@@ -25,7 +25,7 @@ jobs:
 
   spiel:
     name: Spiel, ${{ matrix.teil }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.system || 'ubuntu-latest' }}
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -35,6 +35,12 @@ jobs:
           - { teil: Runden 1 bis 4, befehl: alle-runden, runden: "1,2,3,4" }
           - { teil: Runden 5 bis 8, befehl: alle-runden, runden: "5,6,7,8" }
           - { teil: Runden 9 bis 12, befehl: alle-runden, runden: "9,10,11,12" }
+          - { teil: "Safari, Randfälle", befehl: randfaelle, browser: webkit, system: macos-latest }
+          - { teil: "Safari, Runden 1 bis 6", befehl: alle-runden, runden: "1,2,3,4,5,6", browser: webkit, system: macos-latest }
+          - { teil: "Safari, Runden 7 bis 12", befehl: alle-runden, runden: "7,8,9,10,11,12", browser: webkit, system: macos-latest }
+          - { teil: "Firefox, Randfälle", befehl: randfaelle, browser: firefox }
+          - { teil: "Firefox, Runden 1 bis 6", befehl: alle-runden, runden: "1,2,3,4,5,6", browser: firefox }
+          - { teil: "Firefox, Runden 7 bis 12", befehl: alle-runden, runden: "7,8,9,10,11,12", browser: firefox }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -44,11 +50,12 @@ jobs:
         working-directory: tests
         run: |
           npm install
-          # ohne --with-deps: Alles, was Chromium braucht, ist auf dem Server schon da. Es fehlten nur Schriften
+          # ohne --with-deps: Alles, was die Browser brauchen, ist auf dem Server schon da. Es fehlten nur Schriften
           # für andere Sprachen, und deren Download hing einmal 15 Minuten.
-          npx playwright install chromium
+          npx playwright install ${{ matrix.browser || 'chromium' }}
       - name: ${{ matrix.teil }}
         working-directory: tests
         run: npm run ${{ matrix.befehl }}
         env:
           RUNDEN: ${{ matrix.runden }}
+          TEST_BROWSER: ${{ matrix.browser }}

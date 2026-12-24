@@ -1,7 +1,7 @@
 // Spielt alle 12 Runden im Browser durch, nur mit der Tastatur, und meldet JavaScript-Fehler.
 // Start:  cd tests && npm install && npx playwright install chromium && npm test
 // Optional: RUNDEN=1,5 npm test   (nur diese Runden)   ·   SICHTBAR=1 npm test   (Browser-Fenster zeigen)
-import { chromium } from 'playwright';
+import * as playwright from 'playwright';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,7 +22,8 @@ await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
 const basis = `http://127.0.0.1:${server.address().port}/`;
 
 const runden = (process.env.RUNDEN || '1,2,3,4,5,6,7,8,9,10,11,12').split(',').map(Number);
-const browser = await chromium.launch({ headless: !process.env.SICHTBAR });
+const motor = process.env.TEST_BROWSER || 'chromium';   // chromium, firefox oder webkit (Safari)
+const browser = await playwright[motor].launch({ headless: !process.env.SICHTBAR });
 const seite = await browser.newPage({ viewport: { width: 1100, height: 800 } });
 const fehler = [];
 let aktuelleRunde = 0;

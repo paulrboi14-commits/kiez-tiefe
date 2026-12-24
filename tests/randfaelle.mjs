@@ -4,7 +4,7 @@
 // Seite mit allen Grafiken, „Ohne Zeitdruck“, Karte endet über der Knopfleiste, 100 Punkte bei Bäumen sind selten,
 // Auflösung der Bezirks-Fragen zeigt jeden Eintrag als Punkt und ganz Berlin.
 // Start:  cd tests && npm install && npx playwright install chromium && npm run randfaelle
-import { chromium } from 'playwright';
+import * as playwright from 'playwright';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,7 +22,8 @@ const server = http.createServer((req, res) => {
 });
 await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
 const basis = `http://127.0.0.1:${server.address().port}/`;
-const browser = await chromium.launch({ headless: !process.env.SICHTBAR });
+const motor = process.env.TEST_BROWSER || 'chromium';   // chromium, firefox oder webkit (Safari)
+const browser = await playwright[motor].launch({ headless: !process.env.SICHTBAR });
 const probleme = [];
 
 // Neue Seite ohne Intro. window.__uhrVor(ms) stellt Date.now vor, damit der Zeitbalken sofort abläuft.
