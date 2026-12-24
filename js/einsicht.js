@@ -6,14 +6,14 @@
 const Einsicht = (() => {
   // Welche Grafik nach welcher Runde kommt: passend zu den Fragen der Runde
   const PRO_RUNDE = {
-    1: 'mauer_ubahn', 2: 'baum_gattungen', 3: 'baum_selten', 4: 'gewaesser_riesen', 5: 'u7_linie', 6: 'badestellen_bezirke',
+    1: 'mauer_ubahn', 2: 'baum_gattungen', 3: 'vornamen_breite', 4: 'gewaesser_riesen', 5: 'u7_linie', 6: 'badestellen_bezirke',
     7: 'ortsteile_ohne_ubahn', 8: 'maerkte_dauer', 9: 'mauer_ortsteile', 10: 'ortsteile_weite', 11: 'clubs_doener', 12: 'baeume_dichte',
   };
 
   // ----- Rechnen -----
 
-  // Fläche in km², flach gerechnet: Bei Berlins Größe weicht das um weniger als ein Prozent ab
-  const KX = 111.32 * Math.cos((52.5 * Math.PI) / 180), KY = 110.57;
+  // Kilometer pro Grad bei 52,5° Nord. Flach gerechnet kommt ganz Berlin so auf 891,1 km², genau wie in der Statistik.
+  const KX = 67.91, KY = 111.28;
   const teile = (g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates);
   function ringFlaeche(r) {
     let s = 0;
@@ -84,7 +84,7 @@ const Einsicht = (() => {
     .map(([, l]) => ({ wege: [l.halte.map(([, lat, lon]) => [lon, lat])], art: 'k-netz' }));
   const bahnhof = (art, eckig) => (b) => ({ lng: b.lon, lat: b.lat, art, eckig, name: `${b.name} (${b.linien.join(', ')})` });
 
-  // Jede Art gibt { werte (für den Text), dazu gruppen (Balken) oder karte + legende, tabelle (für die CSV), quellen }
+  // Jede Art gibt { werte (für den Text), dazu gruppen (Balken) oder karte, karten, zeit, kinder + legende, tabelle (für die CSV), quellen }
   // oder null, wenn die Daten die Aussage nicht (mehr) tragen. Dann bleibt die Box einfach weg.
   const ARTEN = {
     mauer_ubahn() {
@@ -120,13 +120,25 @@ const Einsicht = (() => {
         quellen: ['baeume'],
       };
     },
-    baum_selten() {
-      const G = absteigend(D.BAEUME.gattung), zahl = (von, bis) => G.filter(([, n]) => n >= von && n < bis).length;
+    vornamen_breite() {
+      // Nur der erste Vorname jedes Kindes, der häufigste zuerst
+      const N = absteigend(Object.fromEntries(Object.entries(D.NAMES.names).map(([name, g]) => [name, Object.values(g).reduce((s, v) => s + v[1], 0)]))).filter(([, n]) => n > 0);
+      const alle = N.reduce((s, [, n]) => s + n, 0);
+      // Name des Kindes, das an dieser Stelle steht, wenn sich alle Kinder nach ihrem Namen aufreihen
+      const platzBei = (stelle) => { let i = 0, bis = N[0][1]; while (bis < stelle) bis += N[++i][1]; return i; };
+      // 100 Kinder stehen für alle: aus jedem Hundertstel der Reihe eins aus der Mitte
+      const STUFEN = [[10, 'top_10'], [100, 'top_100'], [1000, 'top_1000'], [Infinity, 'seltener']];
+      const kinder = [...Array(100)].map((_, k) => {
+        const i = platzBei(((k + 0.5) / 100) * alle);
+        return { art: `k-kind${STUFEN.findIndex(([p]) => i < p) + 1}`, name: t('einsicht.kind_tipp', { name: N[i][0], platz: fmt(i + 1), n: fmt(N[i][1]) }) };
+      });
+      const zahl = STUFEN.map((_, i) => kinder.filter((x) => x.art === `k-kind${i + 1}`).length);
       return {
-        werte: { n: G.length, k: zahl(0, 100) },
-        gruppen: [{ titel: t('einsicht.gattungen'), zeilen: [zeile(t('einsicht.unter_100'), zahl(0, 100)), zeile(t('einsicht.bis_10000'), zahl(100, 10000)), zeile(t('einsicht.ab_10000'), zahl(10000, Infinity))] }],
-        tabelle: { kopf: ['gattung', 'strassenbaeume'], zeilen: G },
-        quellen: ['baeume'],
+        werte: { k: zahl[0], k2: zahl[1], k3: zahl[2], k4: zahl[3], a: N[0][0], a_n: fmt(N[0][1]), h: fmt(platzBei(alle / 2) + 1), n: fmt(N.length) },
+        kinder,
+        legende: STUFEN.map(([, key], i) => ({ art: `k-kind${i + 1}`, figur: true, text: t(`einsicht.${key}`), wert: fmt(zahl[i]) })),
+        tabelle: { kopf: ['platz', 'vorname', 'kinder_2023'], zeilen: N.map(([name, n], i) => [i + 1, name, n]) },
+        quellen: ['vornamen'],
       };
     },
     gewaesser_riesen() {
@@ -362,8 +374,21 @@ const Einsicht = (() => {
       }).join('') + '</svg>';
   }
 
+  // Pixelfigur, 7 breit und 10 hoch, als Umriss: s ist die Kantenlänge eines Pixels
+  const FIGUR = 'M2 0H5V1H6V3H5V4H6V5H7V7H6V6H5V10H4V8H3V10H2V6H1V7H0V5H1V4H2V3H1V1H2Z';
+  const figur = (x, y, s, art) => `<path class="${art}" transform="translate(${x} ${y}) scale(${s})" d="${FIGUR}"/>`;
+
+  // 100 Kinder in Zehnerreihen, vom häufigsten zum seltensten Namen
+  function kinderSvg(kinder, alt) {
+    const B = 45, H = 40, S = 3.2;
+    return `<svg viewBox="0 0 ${10 * B} ${10 * H}" role="img" aria-label="${esc(alt)}">${kinder.map((k, i) => {
+      const x = (i % 10) * B, y = Math.floor(i / 10) * H;
+      return `<g data-n="${esc(k.name)}"><rect class="k-treffer" x="${x}" y="${y}" width="${B}" height="${H}"/>${figur(x + (B - 7 * S) / 2, y + (H - 10 * S) / 2, S, k.art)}</g>`;
+    }).join('')}</svg>`;
+  }
+
   function legendeHtml(legende) {
-    const bild = (l) => (l.linie ? `<path class="${l.art}" d="M1 8h14"/>` : l.balken ? `<path class="${l.art}" d="M1 5h14v6h-14z"/>` : l.flaeche ? `<rect class="${l.art}" x="2" y="2" width="12" height="12" rx="2"/>` : `<path class="${l.art}" d="${zeichen(8, 8, l.art, l.eckig)}"/>`);
+    const bild = (l) => (l.figur ? figur(3, 0.5, 1.45, l.art) : l.linie ? `<path class="${l.art}" d="M1 8h14"/>` : l.balken ? `<path class="${l.art}" d="M1 5h14v6h-14z"/>` : l.flaeche ? `<rect class="${l.art}" x="2" y="2" width="12" height="12" rx="2"/>` : `<path class="${l.art}" d="${zeichen(8, 8, l.art, l.eckig)}"/>`);
     return `<ul class="legende">${legende.map((l) => `<li><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">${bild(l)}</svg><span>${esc(l.text)}</span>${l.wert ? `<b>${esc(l.wert)}</b>` : ''}</li>`).join('')}</ul>`;
   }
 
@@ -439,16 +464,17 @@ const Einsicht = (() => {
     if (!e) { el.innerHTML = ''; return false; }
     const txt = (teil) => { const s = t(`einsicht.${art}.${teil}`, e.werte); return s.startsWith('einsicht.') ? '' : s; };
     const warum = txt('warum');
-    const worte = `${titel ? `<p class="label">${t('einsicht.titel')}</p>` : ''}<h3 class="einsicht-kopf">${txt('kopf')}</h3><p class="einsicht-text">${txt('text')}</p>`;
+    const worte = `${titel ? `<p class="label">${t('einsicht.titel')}</p>` : ''}<h3 class="einsicht-kopf">${ohneTrennung(txt('kopf'))}</h3><p class="einsicht-text">${txt('text')}</p>`;
     const mehr = `${warum ? `<p class="einsicht-warum"><b>${t('einsicht.warum')}</b> ${warum}</p>` : ''}`
       + `<p class="einsicht-grenze">${txt('grenze')}</p>`
       + `<p class="einsicht-quelle">${t('einsicht.offene_daten')} ${quellenText(e.quellen)} · ${csvLink(nr, e.tabelle)}</p>`;
-    const bilder = e.karten || (e.karte ? [e.karte] : e.zeit ? [{}] : []);
-    const bild = (k) => `<div class="mini-karte">${k.titel ? `<p class="einsicht-titel">${esc(k.titel)}</p>` : ''}<div class="mini-bild">${e.zeit ? zeitSvg(e.zeit, txt('alt')) : kartenSvg(k, `${k.titel ? `${k.titel}. ` : ''}${txt('alt')}`)}<span class="karten-tipp" aria-hidden="true" hidden></span></div></div>`;
+    const zeichnen = (k, alt) => (e.zeit ? zeitSvg(e.zeit, alt) : e.kinder ? kinderSvg(e.kinder, alt) : kartenSvg(k, `${k.titel ? `${k.titel}. ` : ''}${alt}`));
+    const bilder = e.karten || (e.karte ? [e.karte] : e.zeit || e.kinder ? [{}] : []);
+    const bild = (k) => `<div class="mini-karte">${k.titel ? `<p class="einsicht-titel">${esc(k.titel)}</p>` : ''}<div class="mini-bild">${zeichnen(k, txt('alt'))}<span class="karten-tipp" aria-hidden="true" hidden></span></div></div>`;
     el.classList.toggle('mit-karte', bilder.length === 1);
     el.classList.toggle('mit-karten', bilder.length > 1);
     el.innerHTML = bilder.length
-      ? `<div class="einsicht-worte">${worte}</div>${bilder.map(bild).join('')}<div class="einsicht-mehr">${legendeHtml(e.legende)}${mehr}</div>`
+      ? `<div class="einsicht-worte">${worte}</div>${bilder.map(bild).join('')}<div class="einsicht-mehr">${legendeHtml(e.legende)}<p class="einsicht-tipp">${t('einsicht.antippen')}</p>${mehr}</div>`
       : `${worte}<div class="einsicht-gruppen">${e.gruppen.map((g) => `<div><p class="einsicht-titel">${esc(g.titel)}</p>${balken(g.zeilen)}</div>`).join('')}</div>${mehr}`;
     el.querySelectorAll('.mini-bild').forEach((x, i) => tippAnschalten(x, bilder[i].punkte));
     if (e.spannend) enthuellen(el.querySelector('.mini-bild'));

@@ -182,17 +182,14 @@ write("gewaesser_namen.json", [
     for n, ha, a in json.loads((RAW / "gewaesser_namen.json").read_text(encoding="utf-8")) if ha > 0
 ])
 
-# U-Bahn: Halte je Linie in Fahrtreihenfolge (OpenStreetMap) + Linienfarben der BVG
+# U-Bahn: Halte je Linie in Fahrtreihenfolge (VBB-Fahrplandaten, siehe scripts/fetch_vbb.py) + Linienfarben der BVG
 FARBEN = {"U1": "#7dad4c", "U2": "#da421e", "U3": "#16683d", "U4": "#f0d722", "U5": "#7e5330",
           "U6": "#8c6dab", "U7": "#528dba", "U8": "#224f86", "U9": "#f3791d"}
-ub = json.loads((RAW / "ubahn_osm.json").read_text(encoding="utf-8"))
-linien = {ref: {"farbe": FARBEN[ref], "halte": [[n, lat, lon] for n, lat, lon in halte]}
+ub = json.loads((RAW / "vbb_ubahn.json").read_text(encoding="utf-8"))
+linien = {ref: {"farbe": FARBEN[ref], "halte": [[n, lat, lon] for _, n, lat, lon in halte]}
           for ref, halte in sorted(ub.items())}
-# U6 Nord (Kurt-Schumacher-Platz bis Alt-Tegel): wegen Bauarbeiten gesperrt, darum nicht in OSM.
-# Die 5 Bahnhöfe kommen aus den VBB-Fahrplandaten (daten.berlin.de) und werden als gesperrt markiert.
-nord = json.loads((RAW / "vbb_u6_nord.json").read_text(encoding="utf-8"))
-linien["U6"]["halte"] += [[n, lat, lon] for n, lat, lon in nord["halte"]]
-linien["U6"]["gesperrt"] = [n for n, _, _ in nord["halte"]]
+# U6 Nord: seit November 2022 wegen Bauarbeiten gesperrt (BVG, voraussichtlich bis 2027). Die Bahnhöfe gibt es weiter.
+linien["U6"]["gesperrt"] = ["Scharnweberstraße", "Otisstraße", "Holzhauser Straße", "Borsigwerke", "Alt-Tegel"]
 # Bahnhöfe: Name -> Linien, Koordinate (Mittel aller Linien), Bezirk, früher West oder Ost
 bf = {}
 for ref, l in linien.items():

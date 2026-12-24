@@ -25,21 +25,21 @@
 <body>
 <canvas id="szene" aria-hidden="true"></canvas>
 
-<div id="oben">
+<header id="oben">
   <button type="button" id="ton-knopf"></button>
   <div id="thema" role="group" aria-label="Farbschema">
     <button type="button" data-m="hell">Hell</button>
     <button type="button" data-m="auto">Auto</button>
     <button type="button" data-m="dunkel">Dunkel</button>
   </div>
-</div>
+</header>
 
 
 <main>
   <section id="screen-start" class="screen" hidden>
     <div class="intro">
       <h1 class="logo">Wissen<span>schacht</span></h1>
-      <p class="tagline" data-t="tagline"></p>
+      <p class="tagline" id="tagline"></p>
       <p class="date" id="today"></p>
       <h2 data-t="start_titel"></h2>
       <ul id="start-punkte" class="start-punkte"></ul>
@@ -195,8 +195,8 @@
     <summary>Über das Spiel, Daten und Methode</summary>
     <p>Beitrag zum Open-Data-Ideenwettbewerb Berlin 2026/27. Antworten werden nur mit den Datensätzen geprüft, ohne KI und ohne Server. Die Grafik „Was sagt das über Berlin?“ nach jeder Runde rechnet das Spiel aus denselben Daten, alle zusammen stehen auf <a href="#grafiken">Berlin in 12 Grafiken</a>. Jede Runde hat 7 feste Fragen. Runde 1 ist der Einstieg, die anderen Runden zeigen, wie es weitergeht (zum Beispiel jeden Tag eine neue).</p>
     <ul>
-      <li>daten.berlin.de und Geoportal Berlin: Vornamen 2023 (BerlinOnline GmbH auf Basis von Daten des LABO), Badestellen (LAGeSo), Straßenbäume, Ortsteile und Bezirke (ALKIS), Gewässerkarte, Berliner Mauer 1989, Weihnachtsmärkte 2026 (Senatsverwaltung für Wirtschaft, Energie und Betriebe), VBB-Fahrplandaten (VBB, für die gesperrte U6 nach Alt-Tegel)</li>
-      <li>U-Bahn-Linien, Clubs und Dönerläden: © OpenStreetMap-Mitwirkende (ODbL)</li>
+      <li>daten.berlin.de und Geoportal Berlin: Vornamen 2023 (BerlinOnline GmbH auf Basis von Daten des LABO), Badestellen (LAGeSo), Straßenbäume, Ortsteile und Bezirke (ALKIS), Gewässerkarte, Berliner Mauer 1989, Weihnachtsmärkte 2026 (Senatsverwaltung für Wirtschaft, Energie und Betriebe), U-Bahnhöfe aus den VBB-Fahrplandaten (VBB Verkehrsverbund Berlin-Brandenburg GmbH)</li>
+      <li>Clubs und Dönerläden: © OpenStreetMap-Mitwirkende (ODbL)</li>
     </ul>
     <p>Der Schacht: Die Punkte einer Runde bohren immer weiter unter Berlin. Rohrpost, Kanalisation, U-Bahn, Geisterbahnhöfe, Bunker, Eiszeit-Sand, Braunkohle, Rupelton mit Haizähnen und das Salzwasser darunter gibt es wirklich. Höhle, Schatz, Mücke im Bernstein, Riesenkiefer, Leuchtquallen und Magma in dieser Tiefe sind ausgedacht.</p>
     <p>Punkte: Nenne-Fragen nach Seltenheit, Größe (Gewässer) oder Entfernung zum Alexanderplatz. Karte: 100 · e<sup>−d/2</sup>, d in km, mindestens 5 Punkte. Die Idee, dass seltene Antworten mehr Punkte geben, kommt vom Wortspiel Krillion.</p>

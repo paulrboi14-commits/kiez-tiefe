@@ -320,7 +320,7 @@ summary { cursor: pointer; font-weight: 600; }
   #bezirk-wahl select { width: 100%; min-width: 0; }
   .map-buttons #confirm { flex: 0 0 auto; }
   .bars li { grid-template-columns: minmax(70px, 34%) 1fr auto; font-size: 14px; }
-  .bars.punkte li:not(.luecke) { grid-template-columns: minmax(70px, 32%) 1fr auto 2.4em; gap: 8px; }
+  .bars.punkte li:not(.luecke) { grid-template-columns: minmax(70px, 44%) 1fr auto 2.2em; gap: 7px; }
   .buttons button { flex: 1 1 auto; white-space: nowrap; }
   #screen-result .buttons #share { flex-basis: 100%; }   /* Teilen groß oben, darunter Weiter und Alle Runden */
 }
@@ -412,6 +412,7 @@ button.link:hover:not(:disabled) { transform: none; box-shadow: none; }
 .legende { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 3px; font-size: 14px; line-height: 1.35; }
 .legende li { display: grid; grid-template-columns: 16px 1fr auto; gap: 8px; align-items: center; }
 .legende b { font-variant-numeric: tabular-nums; }
+.einsicht-tipp { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
 
 /* Die Karten selbst: Flächen und Linien ruhig, Zeichen deutlich. West ist ein Kreis, Ost ein Quadrat,
    damit die Bedeutung nie nur an der Farbe hängt. */
@@ -447,6 +448,10 @@ button.link:hover:not(:disabled) { transform: none; box-shadow: none; }
 .legende .k-klein, .legende .k-doener { transform: scale(1.5); transform-origin: 50% 50%; }
 .k-um, .mini-karte .k-um { fill: none; stroke: var(--red); stroke-width: 2.6; pointer-events: none; }
 :is(.mini-karte, .legende) .k-lang { fill: var(--k-netz); }
+:is(.mini-karte, .legende) .k-kind1 { fill: var(--teal); }
+:is(.mini-karte, .legende) .k-kind2 { fill: var(--ink); }
+:is(.mini-karte, .legende) .k-kind3 { fill: var(--k-netz); }
+:is(.mini-karte, .legende) .k-kind4 { fill: var(--k-land); stroke: var(--muted); stroke-width: .45; stroke-linejoin: miter; }
 .k-wochenende { fill: var(--k-land); }
 .k-treffer { fill: transparent; }
 .k-achse { font: 500 11.5px 'DM Sans', system-ui, sans-serif; fill: var(--muted); }

@@ -423,7 +423,7 @@ async function spieleRunde() {
 // ----- Nenne-Runde -----
 
 async function spieleNenne(r) {
-  $('q-nenne').innerHTML = r.text;
+  $('q-nenne').innerHTML = ohneTrennung(r.text);
   $('hint').innerHTML = r.hint;
   $('b-nenne').innerHTML = bewertetNach(r);
   $('answer').value = '';
@@ -735,7 +735,7 @@ addEventListener('resize', () => {
 });
 
 async function spieleKarte(r) {
-  $('q-karte').innerHTML = r.text;
+  $('q-karte').innerHTML = ohneTrennung(r.text);
   $('karte-aufloesung').hidden = true;
   $('karte-hinweis').innerHTML = r.hinweis || '';
   $('b-karte').innerHTML = bewertetNach(r);
@@ -1249,7 +1249,7 @@ function grafiken(nr) {
   stoppeTimer();
   runden = []; ergebnisse = [];
   $('grafiken-liste').innerHTML = D.AUSGABEN.ausgaben.filter((a) => Einsicht.PRO_RUNDE[a.nr]).map((a) => `<details class="grafik" data-nr="${a.nr}">
-    <summary>${t(`einsicht.${Einsicht.PRO_RUNDE[a.nr]}.frage`)}<small>${t('grafiken_runde', { nr: a.nr })}</small></summary>
+    <summary>${ohneTrennung(t(`einsicht.${Einsicht.PRO_RUNDE[a.nr]}.frage`))}<small>${t('grafiken_runde', { nr: a.nr })}</small></summary>
     <div class="einsicht"></div>
     <button type="button" class="grafik-spielen">${t('grafiken_spielen', { nr: a.nr })}</button></details>`).join('');
   for (const d of $('grafiken-liste').children) {
@@ -1265,6 +1265,7 @@ const grafikAusLink = () => { const m = location.hash.match(/^#grafik(?:en|-(\d+
 
 function texteEinsetzen() {
   for (const el of document.querySelectorAll('[data-t]')) el.innerHTML = t(el.dataset.t);
+  $('tagline').textContent = t('tagline', { n: Object.keys(D.R?.quellen || {}).length || '' });
   $('start-punkte').innerHTML = t('start_punkte').map((p, i) => `<li style="--i:${i}">${esc(p)}</li>`).join('');
   for (const el of document.querySelectorAll('[data-t-placeholder]')) el.placeholder = t(el.dataset.tPlaceholder);
   for (const el of document.querySelectorAll('[data-t-label]')) el.setAttribute('aria-label', t(el.dataset.tLabel));

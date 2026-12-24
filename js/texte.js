@@ -7,7 +7,7 @@ const SPRACHE = 'de';
 const TEXTE = {
   de: {
     // ----- Oberfläche -----
-    tagline: 'Ein Spiel aus offenen Daten über Berlin',
+    tagline: 'Ein Spiel aus {n} offenen Datensätzen über Berlin',
     laden: 'Daten werden geladen …',
     ladefehler: 'Daten konnten nicht geladen werden ({fehler})',
     los: 'Los geht’s',
@@ -125,7 +125,7 @@ const TEXTE = {
     karte_hilfe: 'Karte der Berliner Ortsteile. Tippe, um einen Punkt zu setzen. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus zoomen, Enter setzt den Punkt in der Mitte. Beim Malen setzt die Leertaste einen Punkt, Enter schließt die Linie ab.',
     karte_tasten: 'Pfeiltasten: schieben · +/−: zoomen · Enter: Punkt setzen',
     karte_tasten_malen: 'Pfeiltasten: schieben · Leertaste: Punkt · Enter: fertig',
-    bezirk_waehlen: 'Oder Bezirk wählen …',
+    bezirk_waehlen: 'Bezirk wählen …',
     bestaetigen: 'Bestätigen',
     weiter: 'Weiter',
     ergebnis: 'Ergebnis',
@@ -255,6 +255,7 @@ const TEXTE = {
       warum: 'Warum?',
       offene_daten: 'Offene Daten:',
       csv: 'Zahlen als CSV',
+      antippen: 'Antippen zeigt Namen und Zahlen.',
       west: 'West-Berlin',
       ost: 'Ost-Berlin',
       keine_ubahn: 'keine U-Bahn',
@@ -268,10 +269,11 @@ const TEXTE = {
       alle_anderen: 'alle anderen',
       alle_anderen_n: 'die anderen {n}',
       die_riesen: 'die {k} größten',
-      gattungen: 'Baumgattungen mit …',
-      unter_100: 'unter 100 Bäumen',
-      bis_10000: '100 bis 9.999',
-      ab_10000: '10.000 und mehr',
+      top_10: 'Top-10-Vorname',
+      top_100: 'Platz 11 bis 100',
+      top_1000: 'Platz 101 bis 1.000',
+      seltener: 'noch seltener',
+      kind_tipp: '{name}: Platz {platz}, {n} Kinder',
       an_u7: 'Bahnhöfe der U7',
       andere_linien: 'Bahnhöfe der anderen Linien',
       badestelle: 'offizielle Badestellen',
@@ -306,11 +308,12 @@ const TEXTE = {
         text: 'Das sind <b>{a}, {b} und {c}</b>, dabei stehen {n} Gattungen in der Liste. Trifft eine Krankheit nur die Gattung {a}, geht es um {p_a} aller Straßenbäume.',
         grenze: 'Nur Straßenbäume, ohne Parks und Wald. {ohne} Bäume haben in den Daten keine Gattung.',
       },
-      baum_selten: {
-        frage: 'Wie viele Baumgattungen sind echte Raritäten?',
-        kopf: '{k} von {n} Baumgattungen sind Raritäten',
-        text: 'Von ihnen stehen <b>weniger als 100 Bäume</b> an allen Straßen Berlins zusammen. Genau mit denen holst du die meisten Punkte.',
-        grenze: 'Gattungen, nicht Arten: Winter- und Sommerlinde zählen beide als Linde.',
+      vornamen_breite: {
+        frage: 'Heißen die Kinder in Berlin alle gleich?',
+        kopf: 'Einen Modenamen hat Berlin nicht',
+        text: 'Von 100 Kindern haben nur <b>{k} einen Top-10-Vornamen</b>. Selbst der häufigste, {a}, kommt nur auf {a_n} Kinder. Für die Hälfte aller Kinder braucht es schon {h} verschiedene Namen.',
+        grenze: 'Geburten 2023, nur der erste Vorname. Namen, die es nur einmal gab, fehlen in den Daten. Mit ihnen wären es noch weniger Top-10-Kinder. Schreibweisen wie Sofia und Sophia zählen getrennt.',
+        alt: '100 Figuren stehen für 100 Kinder, die 2023 in Berlin ihren Namen bekommen haben. {k} haben einen Top-10-Vornamen, {k2} einen von Platz 11 bis 100, {k3} einen von Platz 101 bis 1.000 und {k4} einen noch selteneren.',
       },
       gewaesser_riesen: {
         frage: 'Wie viele Gewässer ergeben die halbe Wasserfläche?',
@@ -400,6 +403,9 @@ function t(key, werte = {}) {
   for (const [k, v] of Object.entries(werte)) s = s.split(`{${k}}`).join(esc(v));
   return s;
 }
+
+// Für Überschriften: „U-Bahn“ nicht nach dem U trennen (unsichtbares Zeichen, das den Umbruch verbietet)
+const ohneTrennung = (s) => s.replace(/U-Bahn/g, 'U-\u2060Bahn');
 
 // Text sicher ins HTML einsetzen (Daten sind nie HTML)
 function esc(s) {

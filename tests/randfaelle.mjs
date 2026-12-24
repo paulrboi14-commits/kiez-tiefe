@@ -206,6 +206,15 @@ function pruefe(ok, text) { console.log(`${ok ? 'ok  ' : 'FEHLER'} ${text}`); if
     return [z('West'), z('Ost'), el.textContent];
   });
   pruefe(west + ost === 175 && text.includes(`${west} von 175`), `Runde 1: ${west} U-Bahnhöfe im früheren Westen, ${ost} im Osten`);
+  // Die 100 Kinder zu Runde 3 müssen zum echten Anteil der Top-10-Vornamen passen
+  const [kinder, top, anteil] = await s.evaluate(() => {
+    const el = document.createElement('section');
+    Einsicht.zeigen(3, el);
+    const n = Object.values(D.NAMES.names).map((g) => Object.values(g).reduce((x, v) => x + v[1], 0)).sort((a, b) => b - a);
+    const summe = (a) => a.reduce((x, y) => x + y, 0);
+    return [el.querySelectorAll('svg[role=img] path').length, el.querySelectorAll('svg[role=img] .k-kind1').length, (100 * summe(n.slice(0, 10))) / summe(n)];
+  });
+  pruefe(kinder === 100 && Math.abs(top - anteil) < 1, `Runde 3: ${top} von ${kinder} Kindern mit Top-10-Vornamen, genau ${anteil.toFixed(1)} %`);
   pruefe(!s.fehler.length, `Grafiken: keine JavaScript-Fehler ${s.fehler.join(' | ')}`);
   await s.close();
 }

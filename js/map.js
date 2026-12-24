@@ -10,7 +10,7 @@ const GameMap = (() => {
     // Zoom oben rechts: unten liegt auf dem Handy die feste Leiste mit „Bestätigen“ darüber
     L.control.zoom({ position: 'topright' }).addTo(map);
     map.attributionControl.setPrefix(false);
-    map.attributionControl.addAttribution('Geoportal Berlin · © OpenStreetMap-Mitwirkende');
+    map.attributionControl.addAttribution('Geoportal Berlin · VBB');
 
     kiezLayer = L.geoJSON(ortsteile, {
       style: { className: 'kiez', weight: 1 },
