@@ -425,7 +425,6 @@ function starteAusgabe(a) {
     rekord: gespeichert()[a.nr]?.gesamt || 0,
     freund: v ? { name: andererName(v), punkte: v.punkte.reduce((x, y) => x + y, 0) } : null,
   });
-  $('erklaerung').prepend(Schacht.box);
   spieleRunde();
 }
 
@@ -994,14 +993,24 @@ async function zeigeErklaerung(e) {
   $('next').focus();
 }
 
+// Auf dem Handy steht der Schacht unter der Erklärung. Darüber schiebt er sie unter den Bildrand, und nach
+// Karten- und Schätzfragen sieht man nur die Punkte. Auf langen Handys passt nach Nenne-Fragen beides ins Bild.
+const SCHMAL = matchMedia('(max-width: 759px)'), KURZ = matchMedia('(max-height: 760px)');
+function schachtPlatz(unterDerFrage) {
+  const unten = SCHMAL.matches && (unterDerFrage || KURZ.matches);
+  if (unten) $('i-text').after(Schacht.box); else $('erklaerung').prepend(Schacht.box);
+  return unten;
+}
+
 // Nach jeder Antwort bohrt erst der Schacht (Trommelwirbel), dann kommen Punkte und Erklärung.
 // Tippen auf den Schacht oder Weiter springt sofort zum Ergebnis.
 let aufdeckLauf = 0;
 function aufdecken(punkte, scrollen) {
   const lauf = ++aufdeckLauf, inhalt = $('erklaerung').querySelector('.erkl-inhalt');
+  const unten = schachtPlatz(scrollen);
   inhalt.classList.remove('auf');
   if (!ruhig) inhalt.classList.add('wartet');
-  if (scrollen) setTimeout(() => Schacht.box.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'nearest' }), 350);
+  if (scrollen) setTimeout(() => (unten ? $('i-text') : Schacht.box).scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'nearest' }), 350);
   Schacht.bohren(punkte, aktuell).then(() => {
     if (lauf !== aufdeckLauf) return;
     inhalt.classList.remove('wartet');

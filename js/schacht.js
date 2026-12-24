@@ -396,7 +396,8 @@ const Schacht = (() => {
   function groesse() {
     const r = lw.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
     if (!r.width) return;
-    lw.width = Math.max(1, Math.round(r.width * d)); lw.height = Math.max(1, Math.round(r.height * d));
+    const breit = Math.max(1, Math.round(r.width * d)), hoch = Math.max(1, Math.round(r.height * d));
+    if (lw.width !== breit || lw.height !== hoch) { lw.width = breit; lw.height = hoch; }   // jede Zuweisung leert das Bild, das blitzte braun auf
     s = lw.width / WW;
     // Im Vollbild weiter weg (Paul: "bisschen mehr zoomed out"): gut 240 Pixel Tiefe im Bild, daneben geht die Erde weiter
     if (box.classList.contains('voll')) s = Math.min(lw.width / (WW * 1.15), lw.height / 240);

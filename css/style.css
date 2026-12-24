@@ -258,8 +258,9 @@ button:disabled { opacity: .5; cursor: default; }
 .map-buttons.knopf-leiste:not(:has(#bezirk-wahl[hidden])) { justify-content: space-between; }
 #map { isolation: isolate; }
 #karte-aufloesung { margin-top: 18px; }
-/* Nach dem Bohren wird zu den Punkten gescrollt: Platz lassen für die klebende Knopfleiste */
+/* Nach dem Bohren wird zu Punkten und Erklärung gescrollt: Platz lassen für die klebende Knopfleiste */
 .score { scroll-margin-top: 12px; scroll-margin-bottom: 130px; }
+#i-text { scroll-margin-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
 #karte-aufloesung .score b { font-size: clamp(40px, 8vw, 56px); }
 
 /* Erklärung */

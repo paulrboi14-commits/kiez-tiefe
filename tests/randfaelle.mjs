@@ -2,7 +2,7 @@
 // Korrektur vor dem Abgeben, eigene Antwort in der Liste, Punkte im Bezirks-Ranking, „So geht’s“ zum Durchklicken,
 // Antwort im Feld bei Zeitende, Klick in „Alle Runden“, Grafik „Was sagt das über Berlin?“ zu jeder Runde,
 // Seite mit allen Grafiken, „Ohne Zeitdruck“, Karte endet über der Knopfleiste, 100 Punkte bei Bäumen sind selten,
-// Auflösung der Bezirks-Fragen zeigt jeden Eintrag als Punkt und ganz Berlin.
+// Auflösung der Bezirks-Fragen zeigt jeden Eintrag als Punkt und ganz Berlin, Erklärung auf dem Handy ohne Scrollen.
 // Start:  cd tests && npm install && npx playwright install chromium && npm run randfaelle
 import * as playwright from 'playwright';
 import http from 'node:http';
@@ -312,6 +312,30 @@ for (const [w, h] of [[1180, 800], [1440, 900], [390, 664], [360, 640], [375, 55
     pruefe(z.punkte === z.soll && z.drin, `Auflösung ${z.daten}: ${z.punkte} Punkte, ganz Berlin ${z.drin ? 'im Bild' : 'NICHT im Bild'} (${z.legende})`);
   }
   pruefe(!s.fehler.length, `Auflösung: keine JavaScript-Fehler ${s.fehler.join(' | ')}`);
+  await s.close();
+}
+
+// 16) Handy: Nach jeder Fragenart stehen Punkte und Erklärung gleich im Bild, über der Knopfleiste
+for (const [w, h] of [[390, 664], [360, 640]]) {
+  const s = await neueSeite('#ausgabe-1');
+  await s.setViewportSize({ width: w, height: h });
+  await frageDa(s);
+  const sichtbar = [];
+  for (const [nr, bild, knopf] of [[0, 'screen-nenne'], [3, 'screen-schaetzen', '#s-ok'], [4, 'screen-karte', '#confirm']]) {
+    if (nr) await s.evaluate((n) => { stoppeTimer(); aktuell = n; ergebnisse = Array(n).fill({ punkte: 0 }); spieleRunde(); }, nr);
+    await s.waitForFunction((id) => !document.getElementById(id).hidden && !document.querySelector('.screen.raus'), bild, { timeout: 10000 });
+    await s.waitForTimeout(700);
+    if (bild === 'screen-karte') await s.selectOption('#alt-bezirk', 'Lichtenberg');
+    if (knopf) await s.click(knopf); else { await s.fill('#answer', 'Lichtenrade'); await s.press('#answer', 'Enter'); }
+    await beantwortet(s);
+    await s.waitForTimeout(1200);
+    sichtbar.push(await s.evaluate(() => {
+      const kasten = (e) => e.getBoundingClientRect();
+      const leiste = [...document.querySelectorAll('.knopf-leiste')].find((e) => e.offsetParent);
+      return kasten(document.querySelector('.score')).top >= 0 && kasten(document.getElementById('i-text')).bottom <= kasten(leiste).top + 14;
+    }));
+  }
+  pruefe(sichtbar.every(Boolean), `Handy ${w} × ${h}: Erklärung ohne Scrollen im Bild (Nenne, Schätzen, Karte: ${sichtbar.map((x) => (x ? 'ja' : 'NEIN')).join(', ')})`);
   await s.close();
 }
 
