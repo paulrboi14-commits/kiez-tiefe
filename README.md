@@ -41,7 +41,7 @@ npx playwright install firefox webkit
 TEST_BROWSER=firefox npm test      # dasselbe in Firefox, mit webkit im Motor von Safari
 ```
 
-`alle-runden.mjs` spielt alle 12 Runden durch, nur mit der Tastatur, und meldet JavaScript-Fehler und Lücken in den Erklärungen. `randfaelle.mjs` prüft 39 Dinge, die schiefgehen können: Die Zeit läuft ab, ein Doppelklick auf „Weiter“, HTML als Antwort, der Link eines Freundes, Tippfehler, die Bezirks-Punkte, die Grafik zu jeder Runde, „Ohne Zeitdruck“, ob die Karte auf fünf Bildschirmgrößen über der Knopfleiste endet, ob sie nach der Antwort jeden Eintrag zeigt und ob man die Erklärung auf dem Handy ohne Scrollen liest.
+`alle-runden.mjs` spielt alle 12 Runden durch, nur mit der Tastatur, und meldet JavaScript-Fehler und Lücken in den Erklärungen. `randfaelle.mjs` prüft 43 Dinge, die schiefgehen können: Die Zeit läuft ab, ein Doppelklick auf „Weiter“, HTML als Antwort, der Link eines Freundes, Tippfehler, die Bezirks-Punkte, ein See auf die Frage nach einem Fluss, die Grafik zu jeder Runde, „Ohne Zeitdruck“, ob die Karte auf fünf Bildschirmgrößen über der Knopfleiste endet, ob sie nach der Antwort jeden Eintrag zeigt und ob man die Erklärung auf dem Handy ohne Scrollen liest.
 
 `npm run alle-runden` oder `npm run randfaelle` startet nur einen der beiden. `RUNDEN=1,5 npm run alle-runden` spielt nur diese Runden, `SICHTBAR=1` zeigt das Browser-Fenster.
 
@@ -52,6 +52,8 @@ Bei jedem Pull Request und jedem neuen Stand läuft das alles auf GitHub von sel
 Quellen, Lizenzen, Prüfung und gefundene Datenfehler stehen in [DATA.md](DATA.md). Rohdaten liegen in `data/raw/`.
 
 ```
+python scripts/fetch_geoportal.py  # optional neu laden: Ortsteile, Mauer, Gewässer, Straßenbäume
+python scripts/fetch_lageso.py     # optional neu laden: Badestellen
 python scripts/fetch_odis.py       # optional neu laden: Bezirke
 python scripts/fetch_vbb.py        # optional neu laden: U-Bahn und Tram
 python scripts/fetch_osm.py        # optional neu laden: Clubs und Dönerläden
@@ -70,7 +72,7 @@ Am Spiel hängt wenig, das nur zu Berlin passt. Für eine andere Stadt:
 2. **Runden:** `data/ausgaben.json` neu schreiben. Eine Frage ist eine Zeile, zum Beispiel `{"art": "name", "b": "T"}` oder `{"art": "bahnhof_finden", "name": "Hermannplatz"}`.
 3. **Quellen und Spitznamen:** `data/regeln.json`. Von dort kommt der Datensatz unter jeder Frage.
 4. **Texte:** alle in `js/texte.js`. Eine zweite Sprache wäre dort ein zweiter Block.
-5. **Mitte der Stadt:** `ALEX` in `js/einsicht.js` und `scripts/prepare_extra.py`.
+5. **Mitte der Stadt:** `ALEX` in `js/einsicht.js` und `scripts/prepare_extra.py`, dazu die Kilometer pro Grad `KX` und `KY` in `js/map.js`, `js/einsicht.js` und `scripts/prepare_data.py`.
 
 ## Neue Runde oder Frage
 
@@ -116,7 +118,7 @@ Pro Frage höchstens 100, pro Runde höchstens 700. 95 bis 100 Punkte sollen sel
 - **Nenne-Fragen:** Anteil der Antwort an der häufigsten Antwort, Stufen in `data/regeln.json` (10 bis 100). Namen erreichen höchstens 85, weil Namen, die nur einmal vergeben wurden, nicht einzeln in den Daten stehen. Die seltensten Namen der Liste (zweimal vergeben) geben immer 85, auch bei Buchstaben mit kurzer Liste.
 - **Bäume:** wie oben, aber 100 nur für Gattungen, von denen weniger als 10 an Berlins Straßen stehen. Das sind 24 von 89.
 - **Badeseen:** Je weniger Badestellen, desto mehr. Seen mit nur einer Badestelle geben 60, mehr geht nicht, weil das gut die Hälfte ist.
-- **Ortsteil:** Abstand zum Alexanderplatz, weiter draußen gibt mehr. **Gewässer:** kleiner gibt mehr.
+- **Ortsteil:** Abstand zum Alexanderplatz, weiter draußen gibt mehr. **Gewässer:** kleiner gibt mehr. Was See, Teich, Pfuhl oder Becken heißt, zählt als See, alles andere so, wie es im Datensatz steht.
 - **U-Bahnhof einer Linie:** Umsteigebahnhof 10, Endstation 15, sonst Abstand zum Alexanderplatz im Verhältnis zum weitesten Bahnhof der Linie (ab 97 % = 100, ab 85 % = 85, ab 65 % = 60, sonst 30). So kann jede Linie 100 geben.
 - **Endstation:** Abstand zum Alexanderplatz im Verhältnis zur weitesten Endstation (Hönow): ab 97 % = 100, ab 85 % = 85, ab 65 % = 60, ab 40 % = 30, sonst 15. Kurt-Schumacher-Platz zählt mit, solange die U6 dort wegen Bauarbeiten endet.
 - **Punkt finden** (Bahnhof, Badestelle, Markt): `100 · e^(−d/2)`, d in km. **Mauer:** `100 · e^(−d/1,2)`.
