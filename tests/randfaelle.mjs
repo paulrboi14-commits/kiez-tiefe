@@ -258,7 +258,7 @@ function pruefe(ok, text) { console.log(`${ok ? 'ok  ' : 'FEHLER'} ${text}`); if
 }
 
 // 13) Die Karte endet über der Knopfleiste, damit der Süden Berlins nicht verdeckt ist
-for (const [w, h] of [[1180, 800], [1440, 900], [390, 664]]) {
+for (const [w, h] of [[1180, 800], [1440, 900], [390, 664], [360, 640], [375, 553]]) {
   const s = await neueSeite('#ausgabe-1');
   await s.setViewportSize({ width: w, height: h });
   await frageDa(s);

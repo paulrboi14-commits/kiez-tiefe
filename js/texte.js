@@ -179,13 +179,14 @@ const TEXTE = {
     f_see_finden: 'Tippe auf „{name}“.',
     f_bahnhof_finden: 'Wo ist der U-Bahnhof {name}?',
     f_fluss_malen: 'Male nach, wo die {name} durch Berlin fließt.',
-    h_linie: 'Halt gedrückt und zieh eine Linie. Nochmal malen ersetzt die alte.',
+    h_linie: 'Halt gedrückt und zieh eine Linie. Je <b>näher am Fluss</b>, desto mehr Punkte.',
     f_kreis: {
       baeume: 'Kreise den Bezirk mit den meisten Straßenbäumen ein.',
       clubs: 'Kreise den Bezirk mit den meisten Clubs ein.',
       doener: 'Kreise den Bezirk mit den meisten Dönerläden ein.',
     },
     h_kreis: 'Halt gedrückt und mal einen Kreis. Es zählt, wo seine <b>Mitte</b> liegt.',
+    h_rang: 'Es zählt die <b>Zahl pro Bezirk</b>. Auch knapp daneben gibt Punkte.',
     f_rang: {
       baeume: 'Klicke auf den Bezirk mit den meisten Straßenbäumen.',
       baeume_min: 'Klicke auf den Bezirk mit den wenigsten Straßenbäumen.',

@@ -344,6 +344,7 @@ function baueKarte(r) {
       break;
     case 'rang':
       r.text = t(`f_rang.${s.daten}${s.richtung === 'min' ? '_min' : ''}`);
+      r.hinweis = t('h_rang');
       r.mitListe = true;
       break;
   }
@@ -744,13 +745,16 @@ function schaetzenFertig() {
 // ----- Karten-Runde -----
 
 let tipp = null, wartend = null;
+const KARTE_MIN = 220;   // Pixel, darunter lässt sich Berlin mit dem Finger kaum noch treffen
 
 // Die Karte endet genau über der Knopfleiste. Sonst liegt der Süden Berlins (Treptow-Köpenick!)
-// unter „Bestätigen“, und Wischen auf der Karte scrollt die Seite nicht.
+// unter „Bestätigen“, und Wischen auf der Karte scrollt die Seite nicht. Gibt zurück, wie viele Pixel fehlen.
 function karteHoehe() {
   const m = $('map'), leiste = document.querySelector('#screen-karte .knopf-leiste');
   const oben = m.getBoundingClientRect().top + scrollY;
-  m.style.height = `${Math.min(600, Math.max(220, Math.round(innerHeight - oben - leiste.offsetHeight - 4)))}px`;
+  const platz = Math.round(innerHeight - oben - leiste.offsetHeight - 4);
+  m.style.height = `${Math.min(600, Math.max(KARTE_MIN, platz))}px`;
+  return KARTE_MIN - platz;
 }
 addEventListener('resize', () => {
   if (sichtbar !== 'screen-karte' || wartend || !karteBereit) return;
@@ -774,7 +778,9 @@ async function spieleKarte(r) {
   const sekunden = ohneZeit() ? 0 : KARTE_SEKUNDEN[r.art];
   $('karte-timer').hidden = !sekunden;
   await zeige('screen-karte');
-  karteHoehe();
+  // Auf sehr kleinen Handys rutscht die Kopfzeile aus dem Bild, bis ganz Berlin über dem Knopf liegt
+  const fehlt = karteHoehe();
+  if (fehlt > 0) window.scrollTo({ top: fehlt, behavior: ruhig ? 'auto' : 'smooth' });
   if (!karteBereit) { GameMap.init('map', D.ORT, D.GEW, D.BEZIRKE); karteBereit = true; }
   // Beim Fluss-Malen darf man die Lösung nicht sehen; die leere Karte zeigt keine Grenzen
   $('map').classList.toggle('ohne-wasser', r.art === 'fluss_malen');
