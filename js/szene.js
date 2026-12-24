@@ -674,11 +674,11 @@ const Szene = (() => {
     basis = document.createElement('canvas');
     basis.width = W * D; basis.height = H * D;
     bctx = basis.getContext('2d');
-    aufbauen();
     thema();
     ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (ruhig) malen(0);
-    else requestAnimationFrame(schleife);
+    // Die Stadt kommt in einer eigenen Portion nach dem ersten Bild des Intros. Das verdeckt sie sowieso erst mal.
+    if (ruhig) { aufbauen(); malen(0); }
+    else setTimeout(() => { aufbauen(); requestAnimationFrame(schleife); });
     // Der Zug kommt, sobald Piece und Tag geladen sind (spätestens nach 1,5 s, notfalls ohne Bild)
     const zugLos = () => { zugBereit = true; zugBauen(); if (ruhig) malen(0); };
     if (typeof UBahn !== 'undefined') UBahn.laden().then(zugLos);

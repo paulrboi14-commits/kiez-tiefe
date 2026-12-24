@@ -1,41 +1,39 @@
-"""Zweiter Teil der Datenaufbereitung: Karte (Ortsteile, Mauer), Bäume, Weihnachtsmärkte.
+"""Zweiter Teil der Datenaufbereitung: Mauer, Ortsteile, Bäume, Märkte, Clubs und Döner, Gewässer, U-Bahn, Tram.
 
-Die Rohdaten in data/raw/ wurden im Browser von den offiziellen Diensten geladen
-(siehe DATA.md). Linien und Flächen liegen dort vereinfacht und als
-"Encoded Polyline" (Google-Format, 4 Nachkommastellen) vor, damit sie klein sind.
+Gerechnet wird mit den genauen Formen aus data/raw/. Nur was das Spiel zeichnet, ist vereinfacht.
+Woher die Rohdaten kommen, steht in DATA.md und in den Skripten fetch_*.py.
 
 Aufruf (im Projektordner):  python scripts/prepare_extra.py
 """
 
+import csv
 import json
 import math
-from pathlib import Path
+import re
 
-ROOT = Path(__file__).resolve().parent.parent
-RAW = ROOT / "data" / "raw"
-OUT = ROOT / "data"
+from prepare_data import KX, KY, OUT, RAW, vereinfache, vereinfache_nachbarn, write
+
 ALEX = (13.4132, 52.5219)  # Alexanderplatz, Mittelpunkt für "wie weit draußen"
 
 
-def decode(s, precision=1e4):
-    """Encoded Polyline -> Liste von [lon, lat]."""
-    pts, i, lat, lon = [], 0, 0, 0
-    while i < len(s):
-        vals = []
-        for _ in range(2):
-            shift = result = 0
-            while True:
-                b = ord(s[i]) - 63
-                i += 1
-                result |= (b & 0x1F) << shift
-                shift += 5
-                if b < 0x20:
-                    break
-            vals.append(~(result >> 1) if result & 1 else result >> 1)
-        lat += vals[0]
-        lon += vals[1]
-        pts.append([round(lon / precision, 4), round(lat / precision, 4)])
-    return pts
+def lade(name):
+    return json.loads((RAW / name).read_text(encoding="utf-8"))
+
+
+def km(a, b):
+    return math.hypot((a[0] - b[0]) * KX, (a[1] - b[1]) * KY)
+
+
+def teile(g):
+    """Die Flächen einer Form, jede als Liste von Ringen: erst der Rand, dann die Löcher."""
+    if g["type"] == "GeometryCollection":
+        return [p for x in g["geometries"] for p in teile(x)]
+    return {"Polygon": [g["coordinates"]], "MultiPolygon": g["coordinates"]}.get(g["type"], [])
+
+
+def rahmen(polygone):
+    xs, ys = zip(*(p for ringe in polygone for p in ringe[0]))
+    return min(xs), min(ys), max(xs), max(ys)
 
 
 def inside(pt, ring):
@@ -51,62 +49,131 @@ def inside(pt, ring):
     return hit
 
 
-def centroid(ring):
-    xs = [p[0] for p in ring]
-    ys = [p[1] for p in ring]
-    return [sum(xs) / len(xs), sum(ys) / len(ys)]
+def ring_flaeche(ring):
+    """Fläche in km² und Schwerpunkt. Ein Längengrad ist im Süden Berlins etwas breiter als im Norden."""
+    x0, y0 = ring[0]
+    a = sx = sy = 0
+    for (x1, y1), (x2, y2) in zip(ring, ring[1:]):
+        x1, y1, x2, y2 = x1 - x0, y1 - y0, x2 - x0, y2 - y0
+        c = x1 * y2 - x2 * y1
+        a, sx, sy = a + c, sx + (x1 + x2) * c, sy + (y1 + y2) * c
+    if not a:
+        return 0, ring[0]
+    mitte = (x0 + sx / (3 * a), y0 + sy / (3 * a))
+    return abs(a) / 2 * KY * KX * math.cos(math.radians(mitte[1])) / math.cos(math.radians(52.5)), mitte
 
 
-def km(a, b):
-    return math.hypot((a[0] - b[0]) * 67.8, (a[1] - b[1]) * 111.2)
+def flaeche(polygone):
+    return sum(ring_flaeche(p[0])[0] - sum(ring_flaeche(loch)[0] for loch in p[1:]) for p in polygone)
 
 
-def write(name, data):
-    path = OUT / name
-    path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"{path.relative_to(ROOT)}: {path.stat().st_size // 1024} KB")
+def schwerpunkt(polygone):
+    stuecke = [ring_flaeche(p[0]) for p in polygone]
+    return [sum(a * m[i] for a, m in stuecke) / sum(a for a, _ in stuecke) for i in (0, 1)]
 
 
-bezirke = json.loads((OUT / "bezirke.geojson").read_text(encoding="utf-8"))
+# Bezirke in der amtlichen Reihenfolge, von 1 (Mitte) bis 12 (Reinickendorf)
+BEZIRKE = [f["properties"]["Gemeinde_name"] for f in sorted(lade("bezirksgrenzen_odis.geojson")["features"], key=lambda f: f["properties"]["Gemeinde_schluessel"])]
+# Ortsteile mit ihren genauen Grenzen. Die Nummer des Bezirks steckt im amtlichen Schlüssel: 11000010 1005 liegt in Bezirk 10
+ORTSTEILE = {f["properties"]["nam"]: teile(f["geometry"]) for f in lade("ortsteile.geojson")["features"]}
+BEZIRK = {f["properties"]["nam"]: BEZIRKE[int(f["properties"]["sch"][-4:-2]) - 1] for f in lade("ortsteile.geojson")["features"]}
+RAHMEN = {name: rahmen(polygone) for name, polygone in ORTSTEILE.items()}
 
 
-def bezirk_of(pt):
-    for f in bezirke["features"]:
-        if inside(pt, f["geometry"]["coordinates"][0]):
-            return f["properties"]["name"]
+def ortsteil_von(pt):
+    """In welchem Ortsteil liegt ein Punkt? Dafür zählen die genauen Grenzen, nicht die vereinfachten
+    für die Karte: Der U-Bahnhof Yorckstraße liegt nur 3 m neben der Bezirksgrenze."""
+    for name, (x0, y0, x1, y1) in RAHMEN.items():
+        if x0 <= pt[0] <= x1 and y0 <= pt[1] <= y1 and any(inside(pt, rand) and not any(inside(pt, l) for l in loecher) for rand, *loecher in ORTSTEILE[name]):
+            return name
     return None
 
 
-# Ortsteile: Flächen für die Karte + Bezirk + Entfernung zum Alexanderplatz
+def bezirk_von(pt):
+    return BEZIRK.get(ortsteil_von(pt))
+
+
+# Mauer: alle Stücke der Grenzmauer 1989, nicht vereinfacht
+def rund_um_west_berlin(stuecke):
+    """Bringt die Mauerstücke in die Reihenfolge, in der sie um West-Berlin herum standen.
+
+    Die Mauer lief einmal ganz um West-Berlin herum. Der Datensatz hat sie in vielen einzelnen
+    Stücken. Hier wird vom längsten aus immer das nächste freie Stück angehängt, bis der Kreis zu ist.
+    Lücken (höchstens rund 700 m, dort lag die Grenze im Wasser) werden gerade überbrückt.
+    Gibt die geordneten Stücke und den Rest zurück (Stücke, die nicht zum Kreis gehören).
+    """
+    laenge = lambda l: sum(km(a, b) for a, b in zip(l, l[1:]))
+    rest = sorted(stuecke, key=laenge, reverse=True)
+    kette = [rest.pop(0)]
+    while rest:
+        ende = kette[-1][-1]
+        naechstes = min(rest, key=lambda l: min(km(ende, l[0]), km(ende, l[-1])))
+        sprung = min(km(ende, naechstes[0]), km(ende, naechstes[-1]))
+        if sum(map(laenge, kette)) > 100 and km(ende, kette[0][0]) < sprung:
+            break                       # Kreis geschlossen
+        rest.remove(naechstes)
+        kette.append(naechstes if km(ende, naechstes[0]) <= km(ende, naechstes[-1]) else naechstes[::-1])
+    return kette, rest
+
+
+kette, uebrig = rund_um_west_berlin([f["geometry"]["coordinates"] for f in lade("mauer.geojson")["features"]])
+# Fläche West-Berlins, nur aus dem Mauerverlauf
+WEST = [p for l in kette for p in l]
+write("mauer.geojson", {"type": "Feature", "properties": {"name": "Grenzmauer 1989", "ring": len(kette)},
+                        "geometry": {"type": "MultiLineString", "coordinates": [[[round(x, 5), round(y, 5)] for x, y in l] for l in kette + uebrig]}})
+
+
+def seite(pt):
+    """Früheres West- oder Ost-Berlin? Zählt, ob der Punkt innerhalb des Mauer-Rings liegt."""
+    return "West" if inside(pt, WEST) else "Ost"
+
+
+def alle_50_meter(linie):
+    for a, b in zip(linie, linie[1:]):
+        n = max(1, math.ceil(km(a, b) / 0.05))
+        yield from ([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n] for k in range(n))
+
+
+MAUERPUNKTE = [p for l in kette + uebrig for p in alle_50_meter(l)]
+
+
+def an_der_mauer(ringe, nah=0.2):
+    """Lief die Mauer durch den Ortsteil oder höchstens 200 m am Rand vorbei?"""
+    x0, y0, x1, y1 = rahmen([[r] for r in ringe])
+    dx, dy = nah / KX, nah / KY
+    punkte = [p for p in MAUERPUNKTE if x0 - dx <= p[0] <= x1 + dx and y0 - dy <= p[1] <= y1 + dy]
+    rand = [q for r in ringe for q in alle_50_meter(r)]
+    return any(any(inside(p, r) for r in ringe) or any(km(p, q) <= nah for q in rand) for p in punkte)
+
+
+# Ortsteile: Umriss für die Karte, Bezirk (steht im amtlichen Schlüssel), Entfernung von der Mitte des Ortsteils
+# zum Alexanderplatz, früher West oder Ost. Fünf Splitter unter einem Hektar in Buch, Karow und Blankenfelde fallen weg.
+umrisse = [(name, rand) for name, polygone in ORTSTEILE.items() for rand, *_ in polygone if ring_flaeche(rand)[0] > 0.01]
+karte = {}
+for (name, _), ring in zip(umrisse, vereinfache_nachbarn([ring for _, ring in umrisse])):
+    karte.setdefault(name, []).append(ring)
 features = []
-for name, rings in json.loads((RAW / "ortsteile_polyline.json").read_text(encoding="utf-8")):
-    polys = [[decode(r)] for r in rings]
-    polys = [p for p in polys if len(p[0]) >= 4]
-    for p in polys:
-        if p[0][0] != p[0][-1]:
-            p[0].append(p[0][0])
-    biggest = max(polys, key=lambda p: len(p[0]))[0]
-    c = centroid(biggest)
+for name, polygone in ORTSTEILE.items():
+    mitte = schwerpunkt(polygone)
     features.append({
         "type": "Feature",
-        "properties": {"name": name, "bezirk": bezirk_of(c), "km": round(km(c, ALEX), 1)},
-        "geometry": {"type": "MultiPolygon", "coordinates": polys},
+        "properties": {"name": name, "bezirk": BEZIRK[name], "km": round(km(mitte, ALEX), 1),
+                       "seite": seite(mitte), "mauer": an_der_mauer(karte[name])},
+        "geometry": {"type": "MultiPolygon", "coordinates": [[ring] for ring in karte[name]]},
     })
 write("ortsteile.geojson", {"type": "FeatureCollection", "features": features})
 
-# Mauer: Linien der Grenzmauer 1989
-lines = [decode(s) for s in json.loads((RAW / "mauer_polyline.json").read_text(encoding="utf-8"))]
-lines = [l for l in lines if len(l) >= 2]
-write("mauer.geojson", {"type": "Feature", "properties": {"name": "Grenzmauer 1989"},
-                        "geometry": {"type": "MultiLineString", "coordinates": lines}})
-
 # Bäume: Zusammenfassung (keine Einzelbäume)
-write("baeume.json", json.loads((RAW / "strassenbaeume_agg.json").read_text(encoding="utf-8")))
+# Zwei Gattungen sind im Datensatz falsch geschrieben. Im Spiel stehen sie richtig, die Rohdaten bleiben, wie sie sind.
+SCHREIBFEHLER = {"Hollunder": "Holunder", "Gelnholz": "Gelbholz"}
+baeume = lade("strassenbaeume.json")
+baeume["gattung"] = {SCHREIBFEHLER.get(g, g): n for g, n in baeume["gattung"].items()}
+write("baeume.json", {k: baeume[k] for k in ("quelle", "abgerufen", "total", "ohne_gattung", "ohne_bezirk", "gattung", "bezirk")})
 
 # Weihnachtsmärkte: nur Berlin
-wm = json.loads((RAW / "weihnachtsmaerkte_2026.json").read_text(encoding="utf-8"))
+wm = lade("weihnachtsmaerkte_2026.json")
 write("weihnachtsmaerkte.json", [
-    {"name": n, "bezirk_laut_daten": b, "bezirk_laut_karte": bezirk_of(c), "von": v, "bis": e, "lon": c[0], "lat": c[1]}
+    {"name": n, "bezirk_laut_daten": b, "bezirk_laut_karte": bezirk_von(c), "von": v, "bis": e, "lon": c[0], "lat": c[1]}
     for n, b, v, e, c in wm if b != "Brandenburg"
 ])
 
@@ -116,48 +183,55 @@ write("weihnachtsmaerkte.json", [
 osm = RAW / "osm_punkte.txt"
 if osm.exists():
     punkte, clubnamen = osm.read_text(encoding="utf-8").strip().split("|")
-    zahl = {"clubs": {}, "doener": {}}
-    for f in bezirke["features"]:
-        zahl["clubs"][f["properties"]["name"]] = zahl["doener"][f["properties"]["name"]] = 0
+    zahl = {"clubs": {}, "doener": {}, "punkte": {"clubs": [], "doener": []}}
+    for name in BEZIRKE:
+        zahl["clubs"][name] = zahl["doener"][name] = 0
     for p in punkte.split(";"):
         lat, lon = (int(v) for v in p[1:].split(","))
-        b = bezirk_of([13 + lon / 1e4, 52 + lat / 1e4])
+        art, pt = "clubs" if p[0] == "c" else "doener", [round(13 + lon / 1e4, 4), round(52 + lat / 1e4, 4)]
+        b = bezirk_von(pt)
         if b:
-            zahl["clubs" if p[0] == "c" else "doener"][b] += 1
+            zahl[art][b] += 1
+            zahl["punkte"][art].append(pt)
     zahl["clubnamen"] = sorted(set(clubnamen.split(";")))
     write("osm_bezirke.json", zahl)
 
-# Gewässer: Flächen für die Karte (nur größere, > 2 ha) und alle Namen mit Fläche
-shapes = []
-for name, polys in json.loads((RAW / "gewaesser_shapes_polyline.json").read_text(encoding="utf-8")):
-    coords = []
-    for rings in polys:
-        rr = [decode(r) for r in rings]
-        rr = [r + [r[0]] if r[0] != r[-1] else r for r in rr if len(r) >= 4]
-        if rr:
-            coords.append(rr)
-    shapes.append({"type": "Feature", "properties": {"name": name},
-                   "geometry": {"type": "MultiPolygon", "coordinates": coords}})
-write("gewaesser.geojson", {"type": "FeatureCollection", "features": shapes})
 
-ART = {"S": "See/Teich", "F": "Fluss/Kanal/Graben", "H": "Hafen"}
+def gewaesser_art(name, gewart):
+    """See, Fluss oder Hafen? Über 100 Seen, Teiche und Becken gelten im Datensatz als Fließgewässer, weil ein Fluss
+    oder Bach hindurchfließt (Müggelsee, Karpfenteich). Im Spiel zählen sie als See, denn so heißen sie."""
+    if gewart.startswith("Hafen"):
+        return "Hafen"
+    heisst_see = re.search(r"(see|teiche?|pfuhl|becken)\b", name, re.I) and not re.search(r"graben\b", name, re.I)
+    return "See/Teich" if heisst_see or gewart.startswith("Stehendes Gewässer") else "Fluss/Kanal/Graben"
+
+
+# Gewässer: alle Namen mit Art und Fläche, dazu die Umrisse für die Karte (nur größere, ab 2 Hektar)
+gewaesser, shapes = {}, []
+for f in lade("gewaesser.geojson")["features"]:
+    name, polygone = " ".join(f["properties"]["gewname"].split()), teile(f["geometry"])
+    ha = flaeche(polygone) * 100
+    gewaesser.setdefault(name, []).append((ha, gewaesser_art(name, f["properties"]["gewart"])))
+    if ha >= 2:
+        duenn = [[[[round(x, 5), round(y, 5)] for x, y in vereinfache(r, 0.012)] for r in ringe] for ringe in polygone]
+        shapes.append({"type": "Feature", "properties": {"name": name},
+                       "geometry": {"type": "MultiPolygon", "coordinates": [[r for r in ringe if len(r) > 3] for ringe in duenn if len(ringe[0]) > 3]}})
+write("gewaesser.geojson", {"type": "FeatureCollection", "features": shapes})
+# Manche Namen gibt es mehrmals (Karpfenteich, Fauler See): Ihre Flächen zählen zusammen
 write("gewaesser_namen.json", [
-    {"name": n, "ha": ha, "art": ART[a]}
-    for n, ha, a in json.loads((RAW / "gewaesser_namen.json").read_text(encoding="utf-8")) if ha > 0
+    {"name": name, "ha": max(0.01, round(sum(ha for ha, _ in stuecke), 2)), "art": max(stuecke)[1]}
+    for name, stuecke in gewaesser.items()
 ])
 
-# U-Bahn: Halte je Linie in Fahrtreihenfolge (OpenStreetMap) + Linienfarben der BVG
+# U-Bahn: Halte je Linie in Fahrtreihenfolge (VBB-Fahrplandaten, siehe scripts/fetch_vbb.py) + Linienfarben der BVG
 FARBEN = {"U1": "#7dad4c", "U2": "#da421e", "U3": "#16683d", "U4": "#f0d722", "U5": "#7e5330",
           "U6": "#8c6dab", "U7": "#528dba", "U8": "#224f86", "U9": "#f3791d"}
-ub = json.loads((RAW / "ubahn_osm.json").read_text(encoding="utf-8"))
-linien = {ref: {"farbe": FARBEN[ref], "halte": [[n, lat, lon] for n, lat, lon in halte]}
+ub = lade("vbb_ubahn.json")
+linien = {ref: {"farbe": FARBEN[ref], "halte": [[n, lat, lon] for _, n, lat, lon in halte]}
           for ref, halte in sorted(ub.items())}
-# U6 Nord (Kurt-Schumacher-Platz bis Alt-Tegel): wegen Bauarbeiten gesperrt, darum nicht in OSM.
-# Die 5 Bahnhöfe kommen aus den VBB-Fahrplandaten (daten.berlin.de) und werden als gesperrt markiert.
-nord = json.loads((RAW / "vbb_u6_nord.json").read_text(encoding="utf-8"))
-linien["U6"]["halte"] += [[n, lat, lon] for n, lat, lon in nord["halte"]]
-linien["U6"]["gesperrt"] = [n for n, _, _ in nord["halte"]]
-# Bahnhöfe: Name -> Linien, Koordinate (Mittel aller Linien), Bezirk
+# U6 Nord: seit November 2022 wegen Bauarbeiten gesperrt (BVG, voraussichtlich bis 2027). Die Bahnhöfe gibt es weiter.
+linien["U6"]["gesperrt"] = ["Scharnweberstraße", "Otisstraße", "Holzhauser Straße", "Borsigwerke", "Alt-Tegel"]
+# Bahnhöfe: Name -> Linien, Koordinate (Mittel aller Linien), Ortsteil, Bezirk, früher West oder Ost
 bf = {}
 for ref, l in linien.items():
     for n, lat, lon in l["halte"]:
@@ -169,5 +243,30 @@ for n, b in sorted(bf.items()):
     lon = round(sum(p[0] for p in b["pts"]) / len(b["pts"]), 4)
     lat = round(sum(p[1] for p in b["pts"]) / len(b["pts"]), 4)
     bahnhoefe.append({"name": n, "linien": b["linien"], "lat": lat, "lon": lon,
-                      "bezirk": bezirk_of([lon, lat]), "km": round(km([lon, lat], ALEX), 1)})
+                      "ortsteil": ortsteil_von([lon, lat]), "bezirk": bezirk_von([lon, lat]),
+                      "km": round(km([lon, lat], ALEX), 2), "seite": seite([lon, lat])})
 write("ubahn.json", {"linien": linien, "bahnhoefe": bahnhoefe})
+
+# Dasselbe als Tabelle zum Weiterverwenden: eine Zeile pro Linie und Halt
+BF = {b["name"]: b for b in bahnhoefe}
+with (OUT / "ubahnhoefe.csv").open("w", encoding="utf-8", newline="") as datei:
+    tabelle = csv.writer(datei, lineterminator="\n")
+    tabelle.writerow(["linie", "halt_nr", "bahnhof", "vbb_id", "lat", "lon", "ortsteil", "bezirk", "seite_1989", "gesperrt"])
+    for ref, halte in sorted(ub.items()):
+        for nr, (vbb_id, n, lat, lon) in enumerate(halte, 1):
+            tabelle.writerow([ref, nr, n, vbb_id, lat, lon, BF[n]["ortsteil"], BF[n]["bezirk"], BF[n]["seite"],
+                              "ja" if n in linien[ref].get("gesperrt", []) else "nein"])
+print(f"data/ubahnhoefe.csv: {sum(map(len, ub.values()))} Halte")
+
+# Tram: alle Haltestellen in Berlin (VBB-Fahrplandaten) mit Linien, Ortsteil, Bezirk und früher West oder Ost.
+# "strecken" sagt, welche Halte nacheinander kommen (Stellen in der Liste "halte").
+tram = lade("vbb_tram.json")
+halte = [{"name": n, "linien": l, "lat": round(lat, 4), "lon": round(lon, 4), "ortsteil": ortsteil_von([lon, lat]), "bezirk": bezirk_von([lon, lat]), "seite": seite([lon, lat])}
+         for _, n, lat, lon, l, _ in tram]
+write("tram.json", {"halte": halte, "strecken": [[i, j] for i, h in enumerate(tram) for j in h[5]]})
+with (OUT / "tramhalte.csv").open("w", encoding="utf-8", newline="") as datei:
+    tabelle = csv.writer(datei, lineterminator="\n")
+    tabelle.writerow(["haltestelle", "vbb_id", "linien", "lat", "lon", "ortsteil", "bezirk", "seite_1989"])
+    for (vbb_id, *_), h in zip(tram, halte):
+        tabelle.writerow([h["name"], vbb_id, " ".join(h["linien"]), h["lat"], h["lon"], h["ortsteil"], h["bezirk"], h["seite"]])
+print(f"data/tramhalte.csv: {len(halte)} Haltestellen")

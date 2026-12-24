@@ -31,14 +31,19 @@ function starteTimer(wrap, sekunden, fertig) {
   bar.style.transition = 'none';
   bar.style.transform = 'scaleX(1)';
   bar.getBoundingClientRect();
-  bar.style.transition = `transform ${sekunden}s linear, background .3s`;
-  bar.style.transform = 'scaleX(0)';
+  // Mit „weniger Bewegung“ läuft keine Animation: Dann springt der Balken jede Sekunde ein Stück weiter (siehe tick)
+  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!ruhig) {
+    bar.style.transition = `transform ${sekunden}s linear, background .3s`;
+    bar.style.transform = 'scaleX(0)';
+  }
   const ende = Date.now() + sekunden * 1000;
   clearInterval(timer);
   let zuletzt = null;
   const tick = () => {
     const rest = Math.max(0, Math.ceil((ende - Date.now()) / 1000));
     zahl.textContent = rest;
+    if (ruhig) bar.style.transform = `scaleX(${rest / sekunden})`;
     wrap.classList.toggle('knapp', rest <= 5);
     if (rest !== zuletzt && zuletzt !== null) {
       if (rest === 5) Ton.klingel(.7);
@@ -51,6 +56,10 @@ function starteTimer(wrap, sekunden, fertig) {
   tick();
   timer = setInterval(tick, 200);
 }
+
+// „Ohne Zeitdruck spielen“ auf der Startseite: für alle, die länger lesen, tippen oder zielen
+const OHNE_ZEIT = 'kiez-tiefe-ohne-zeit';
+const ohneZeit = () => $('ohne-zeit').checked;
 
 // Hält alle Zeitbalken an der aktuellen Stelle an
 function stoppeTimer() {
@@ -120,9 +129,9 @@ const RANG_MAX = 85;
 const punkteRang = (n, beste, schlechteste) => Math.max(MIN_KARTE,
   Math.round(RANG_MAX * (1 - Math.abs(n - beste) / (Math.abs(schlechteste - beste) || 1))));
 
-function quelle(key) {
-  const s = D.R.quellen[key];
-  return `${t('quelle')}: <a href="${s.url}" target="_blank" rel="noopener">${esc(s.titel)}</a> (${esc(s.lizenz)})`;
+function quelle(keys) {
+  const link = (s) => `<a href="${s.url}" target="_blank" rel="noopener">${esc(s.titel)}</a> (${esc(s.lizenz)})`;
+  return `${t('quelle')}: ${[keys].flat().map((k) => link(D.R.quellen[k])).join(' · ')}`;
 }
 
 // ---------- Antwortlisten ----------
@@ -243,8 +252,8 @@ function baueRunde(spec) {
     case 'gewaesser': {
       const typ = { S: 'See', F: 'Fluss' }[spec.typ];
       r.text = t(spec.typ ? `f_gewaesser_${spec.typ}` : 'f_gewaesser'); r.hint = t('h_gewaesser');
-      // Der Müggelsee gilt in den Daten als Fließgewässer (die Spree fließt durch). Alles mit "see" im Namen zählt als See.
-      const passt = (g) => !typ || g.art.startsWith(typ) || (spec.typ === 'S' && /see\b/i.test(g.name));
+      // Was als See zählt und was als Fluss, entscheidet scripts/prepare_extra.py. Nur „Gosener Kanal mit Seddinsee“ ist beides.
+      const passt = (g) => !typ || g.art.startsWith(typ) || /kanal mit .*see$/i.test(g.name);
       eintraege = D.GEWN.filter(passt).map((g) => ({ label: g.name, count: g.ha }));
       r.messung = 'ha';
       break;
@@ -335,6 +344,7 @@ function baueKarte(r) {
       break;
     case 'rang':
       r.text = t(`f_rang.${s.daten}${s.richtung === 'min' ? '_min' : ''}`);
+      r.hinweis = t('h_rang');
       r.mitListe = true;
       break;
   }
@@ -352,8 +362,27 @@ function proBezirk(daten) {
     case 'badestellen': return zaehle(D.BADE, 'bezirk');
     case 'weihnachtsmaerkte': return zaehle(D.WM, 'bezirk_laut_karte');
     case 'bahnhoefe': return zaehle(D.UB.bahnhoefe, 'bezirk');
+    case 'tram': return zaehle(D.TRAM.halte, 'bezirk');
   }
   return leer();
+}
+
+// Dieselben Daten für die Auflösung auf der Karte: jeder Eintrag als Punkt, Bäume als vier Stufen pro Bezirk
+function aufDerKarte(daten, bezirk) {
+  const zahlen = proBezirk(daten);
+  const kopf = `<i class="flaeche${daten === 'baeume' ? ' nur-rand' : ''}"></i><b>${esc(bezirk)}</b>: ${fmt(zahlen[bezirk])}`;
+  const mitPunkten = (punkte) => ({ punkte, zeilen: [kopf, `<i></i>${t(`auf_karte.${daten}`)}`] });
+  const orte = (liste) => liste.map((x) => [x.lon, x.lat]);
+  switch (daten) {
+    case 'clubs': case 'doener': return mitPunkten(D.OSM.punkte[daten]);
+    case 'badestellen': return mitPunkten(orte(D.BADE));
+    case 'weihnachtsmaerkte': return mitPunkten(orte(D.WM));
+    case 'bahnhoefe': return { ...mitPunkten(orte(D.UB.bahnhoefe)), linien: D.UB.linien };
+  }
+  const alle = Object.values(zahlen), min = Math.min(...alle), max = Math.max(...alle);
+  const stufe = (n) => Math.min(4, 1 + Math.floor((4 * (n - min)) / (max - min)));
+  const farben = `<svg width="60" height="12" aria-hidden="true">${[1, 2, 3, 4].map((k) => `<rect class="k-s${k}" x="${k * 15 - 14.5}" y=".5" width="14" height="11"/>`).join('')}</svg>`;
+  return { stufen: Object.fromEntries(Object.entries(zahlen).map(([b, n]) => [b, stufe(n)])), zeilen: [kopf, t(`auf_karte.${daten}`).replace('{farben}', farben)] };
 }
 
 // ---------- Bildschirme und Übergänge ----------
@@ -371,6 +400,7 @@ async function zeige(id) {
   const neu = $(id);
   if (alt && sichtbar !== id) Ton.swoosh(id === 'screen-zwischen' ? .3 : .45);
   neu.hidden = false;
+  document.body.classList.remove('laedt');   // beim ersten Mal verschwindet das Ladebild
   neu.classList.remove('rein'); void neu.offsetWidth; neu.classList.add('rein');
   sichtbar = id;
   window.scrollTo({ top: 0, behavior: ruhig ? 'auto' : 'smooth' });
@@ -396,7 +426,6 @@ function starteAusgabe(a) {
     rekord: gespeichert()[a.nr]?.gesamt || 0,
     freund: v ? { name: andererName(v), punkte: v.punkte.reduce((x, y) => x + y, 0) } : null,
   });
-  $('erklaerung').prepend(Schacht.box);
   spieleRunde();
 }
 
@@ -419,7 +448,7 @@ async function spieleRunde() {
 // ----- Nenne-Runde -----
 
 async function spieleNenne(r) {
-  $('q-nenne').innerHTML = r.text;
+  $('q-nenne').innerHTML = ohneTrennung(r.text);
   $('hint').innerHTML = r.hint;
   $('b-nenne').innerHTML = bewertetNach(r);
   $('answer').value = '';
@@ -429,7 +458,8 @@ async function spieleNenne(r) {
 
   // Läuft die Zeit ab, zählt, was schon eindeutig im Feld steht: die Korrektur nach dem ersten Enter
   // oder ein Name, der genau so in der Liste steht (nur Enter vergessen). Tippfehler zählen nicht.
-  starteTimer($('timer-wrap'), NENNE_SEKUNDEN, () => {
+  $('timer-wrap').hidden = ohneZeit();
+  if (!ohneZeit()) starteTimer($('timer-wrap'), NENNE_SEKUNDEN, () => {
     const v = r.vorschlag, eingabe = $('answer').value.trim();
     if (v && eingabe === v.h.label) return beendeNenne(r, v.h, v.eingabe);
     const h = eingabe && (!r.spec.b || eingabe[0].toUpperCase() === r.spec.b)
@@ -453,6 +483,14 @@ function antwortGeben(e) {
   if (v && eingabe === v.h.label) return beendeNenne(r, v.h, v.eingabe);
   if (r.spec.b && eingabe[0].toUpperCase() !== r.spec.b) return falsch(t('falscher_buchstabe', { b: r.spec.b }));
   const treffer = Match.find(eingabe, r.antworten, r.slang, r.teile, { streng: r.spec.art === 'name' });
+  // Ein echtes Gewässer, nur hier nicht gesucht: An der Spree gibt es keine offizielle Badestelle, der Müggelsee ist kein Fluss.
+  // Das kommt vor jeder Korrektur, sonst macht das Spiel aus dem Müggelsee die Müggelspree.
+  const statt = { badesee: 'keine_badestelle', gewaesser: `kein_${r.spec.typ}` }[r.spec.art];
+  if (statt && (!treffer || treffer.via === 'tippfehler')) {
+    D.GEW_LISTE = D.GEW_LISTE || antwortListe(D.GEWN.map((g) => ({ label: g.name, count: g.ha })), 'gewaesser');
+    const gew = Match.find(eingabe, D.GEW_LISTE.antworten, D.GEW_LISTE.slang);
+    if (gew && gew.via !== 'tippfehler') return falsch(t(statt, { name: gew.label }));
+  }
   if (treffer && treffer.mehrdeutig) return falsch(t('mehrdeutig'));
   if (treffer && treffer.via !== 'exakt' && treffer.label !== eingabe) {
     r.vorschlag = { h: treffer, eingabe };
@@ -462,15 +500,7 @@ function antwortGeben(e) {
     $('feedback').innerHTML = `<span class="vorschlag">${t('vorschlag', { name: treffer.label })}</span>`;
     return;
   }
-  if (!treffer) {
-    // z. B. „Spree“: echtes Gewässer, aber ohne offizielle Badestelle
-    let gew = null;
-    if (r.spec.art === 'badesee') {
-      D.GEW_LISTE = D.GEW_LISTE || antwortListe(D.GEWN.map((g) => ({ label: g.name, count: g.ha })), 'gewaesser');
-      gew = Match.find(eingabe, D.GEW_LISTE.antworten, D.GEW_LISTE.slang);
-    }
-    return falsch(gew && gew.label && gew.via !== 'tippfehler' ? t('keine_badestelle', { name: gew.label }) : t('nicht_gefunden', { eingabe }));
-  }
+  if (!treffer) return falsch(t('nicht_gefunden', { eingabe }));
   beendeNenne(r, treffer, eingabe);
 }
 
@@ -499,8 +529,14 @@ function nenneStufe(r, h) {
   if (r.messung === 'weite') return h.count / r.weitester < 0.4 ? D.R.stufen[1] : nachWeite();
   // Seltenste Namen (nur zweimal vergeben, weniger zeigen die Daten nicht) geben immer 85:
   // Bei kleinen Buchstaben-Listen wie T reichte der Anteil sonst nur für 60.
-  if (r.art === 'name' && h.count === r.liste.at(-1).count) return D.R.stufen.find((s) => s.punkte === 85) || stufeNachAnteil(h.count, r.max);
-  return stufeNachAnteil(h.count, r.max);
+  const stufe = stufeNachAnteil(h.count, r.max), mitPunkten = (p) => D.R.stufen.find((s) => s.punkte === p) || stufe;
+  if (r.art === 'name' && h.count === r.liste.at(-1).count) return mitPunkten(85);
+  // Bäume: 100 nur für Gattungen mit unter 10 Bäumen in der ganzen Stadt. Nach Anteil gab es sie schon für
+  // jede unter 300, also für 59 von 89 (sogar für die Tanne).
+  if (r.art === 'baum' && stufe.punkte === 100 && h.count >= 10) return mitPunkten(85);
+  // Badeseen: Gut die Hälfte hat genau eine Badestelle, das ist die beste Antwort. Nach Anteil brachte sie nur 30.
+  if (r.art === 'badesee' && h.count === r.liste.at(-1).count) return mitPunkten(60);
+  return stufe;
 }
 
 // Zeigt erst nach dem Abschicken, was aus der Eingabe geworden ist: "pberg → Prenzlauer Berg".
@@ -523,7 +559,7 @@ function bewertetNach(r) {
   if (!/OpenStreetMap/.test(s.titel)) {
     try { const host = new URL(s.url).hostname.replace(/^www\./, ''); wo = HERAUSGEBER[host] || host; } catch { /* ohne Herkunft */ }
   }
-  // gut sichtbar als kleines Daten-Schild: Die Jury soll sehen, dass jede Frage auf ihren Daten läuft
+  // gut sichtbar als kleines Daten-Schild, damit bei jeder Frage klar ist, woher die Punkte kommen
   return `${DATEN_SYMBOL}<span>${t('bewertet_nach')} <a href="${s.url}" target="_blank" rel="noopener">${esc(s.titel)}</a>${wo ? ` · <b>${esc(wo)}</b>` : ''}</span>`;
 }
 const DATEN_SYMBOL = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><ellipse cx="8" cy="3.5" rx="5.5" ry="2"/><path d="M2.5 3.5v9c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2v-9M2.5 8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2"/></svg>';
@@ -694,7 +730,7 @@ function schaetzenFertig() {
     kopf: t(punkte === 100 ? 's_genau' : 's_kopf', werte),
     text: t(`e_schaetzen.${r.spec.was}`, r.werte || {}),
     fakt: t('fakt_schaetzen', werte),
-    balken: [{ label: t('dein_tipp'), wert: tipp, text: fmt(tipp) }, { label: t('richtig'), wert: r.wert, text: fmt(r.wert), hl: true }],
+    balken: [{ label: t('dein_tipp'), wert: tipp, text: fmt(tipp), hl: true }, { label: t('richtig'), wert: r.wert, text: fmt(r.wert) }],
   });
   const ziel = $('schaetzen-aufloesung');
   ziel.appendChild($('erklaerung'));
@@ -709,20 +745,27 @@ function schaetzenFertig() {
 // ----- Karten-Runde -----
 
 let tipp = null, wartend = null;
+const KARTE_MIN = 220;   // Pixel, darunter lässt sich Berlin mit dem Finger kaum noch treffen
 
-// Handy: Die Karte endet genau über der Knopfleiste. Sonst liegt der Süden Berlins (Treptow-Köpenick!)
-// unter „Bestätigen“, und Wischen auf der Karte scrollt die Seite nicht.
+// Die Karte endet genau über der Knopfleiste. Sonst liegt der Süden Berlins (Treptow-Köpenick!)
+// unter „Bestätigen“, und Wischen auf der Karte scrollt die Seite nicht. Gibt zurück, wie viele Pixel fehlen.
 function karteHoehe() {
-  const m = $('map');
-  if (!matchMedia('(max-width: 680px)').matches) { m.style.height = ''; return; }
-  const leiste = document.querySelector('#screen-karte .knopf-leiste');
+  const m = $('map'), leiste = document.querySelector('#screen-karte .knopf-leiste');
   const oben = m.getBoundingClientRect().top + scrollY;
-  m.style.height = `${Math.max(260, Math.round(innerHeight - oben - leiste.offsetHeight - 4))}px`;
+  const platz = Math.round(innerHeight - oben - leiste.offsetHeight - 4);
+  m.style.height = `${Math.min(600, Math.max(KARTE_MIN, platz))}px`;
+  return KARTE_MIN - platz;
 }
+addEventListener('resize', () => {
+  if (sichtbar !== 'screen-karte' || wartend || !karteBereit) return;
+  karteHoehe();
+  GameMap.einpassen();
+});
 
 async function spieleKarte(r) {
-  $('q-karte').innerHTML = r.text;
+  $('q-karte').innerHTML = ohneTrennung(r.text);
   $('karte-aufloesung').hidden = true;
+  $('karten-legende').hidden = true;
   $('karte-hinweis').innerHTML = r.hinweis || '';
   $('b-karte').innerHTML = bewertetNach(r);
   $('confirm').disabled = true;
@@ -732,8 +775,12 @@ async function spieleKarte(r) {
   $('alt-bezirk').disabled = false;
   tipp = null;
   wartend = null;
+  const sekunden = ohneZeit() ? 0 : KARTE_SEKUNDEN[r.art];
+  $('karte-timer').hidden = !sekunden;
   await zeige('screen-karte');
-  karteHoehe();
+  // Auf sehr kleinen Handys rutscht die Kopfzeile aus dem Bild, bis ganz Berlin über dem Knopf liegt
+  const fehlt = karteHoehe();
+  if (fehlt > 0) window.scrollTo({ top: fehlt, behavior: ruhig ? 'auto' : 'smooth' });
   if (!karteBereit) { GameMap.init('map', D.ORT, D.GEW, D.BEZIRKE); karteBereit = true; }
   // Beim Fluss-Malen darf man die Lösung nicht sehen; die leere Karte zeigt keine Grenzen
   $('map').classList.toggle('ohne-wasser', r.art === 'fluss_malen');
@@ -744,8 +791,6 @@ async function spieleKarte(r) {
   } else {
     GameMap.reset((latlng) => { tipp = latlng; $('confirm').disabled = false; Ton.plopp(); }, !r.ohneNamen, r.art === 'rang');
   }
-  const sekunden = KARTE_SEKUNDEN[r.art];
-  $('karte-timer').hidden = !sekunden;
   if (sekunden) starteTimer($('karte-timer'), sekunden, zeitUmKarte);
 }
 
@@ -761,7 +806,7 @@ function ohneTipp(r) {
   if (r.malen) GameMap.zeigeZeichnungLoesung();
   if (r.art === 'ortsteil_malen') {
     GameMap.showArea(r.flaeche, r.flaeche.properties.name, GameMap.flaechenMitte(r.flaeche.geometry));
-    return { punkte: 0, stufe: t('daneben'), kopf: t('zeit_um'), text: ortsteilText(r.flaeche) };
+    return { punkte: 0, stufe: t('daneben'), kopf: t('zeit_um'), ...ortsteilLoesung(r.flaeche) };
   }
   if (r.art === 'fluss_malen') {
     GameMap.showArea({ type: 'FeatureCollection', features: r.flaechen }, r.spec.name);
@@ -780,14 +825,16 @@ function rangRunde(r) {
   // Platz wie bei Sportergebnissen: Bezirke mit gleicher Zahl teilen sich den Platz
   const platz = n === undefined ? -1 : reihe.findIndex(([, m]) => m === n);
   const punkte = platz === -1 ? 0 : punkteRang(n, beste, schlechteste);
-  GameMap.showBezirk(reihe[0][0]);
-  if (r.spec.daten === 'bahnhoefe') GameMap.showUbahn(D.UB.linien);
+  const bild = aufDerKarte(r.spec.daten, reihe[0][0]);
+  GameMap.showBezirk(reihe[0][0], { ...bild, tipp });
+  $('karten-legende').innerHTML = bild.zeilen.map((z) => `<li>${z}</li>`).join('');
+  $('karten-legende').hidden = false;
   return {
     punkte,
     antwort: gewaehlt,
     stufe: platz === 0 ? t('volltreffer') : platz > 0 ? t('platz', { platz: platz + 1 }) : t('daneben'),
     kopf: gewaehlt ? t('rang_gewaehlt', { platz: platz + 1, von: reihe.length }) : t('rang_keiner'),
-    text: t(`e_rang.${r.spec.daten}`, { erster: absteigend[0][0], letzter: undListe(absteigend.filter(([, m]) => m === absteigend.at(-1)[1]).map(([b]) => b)) }),
+    text: t(`e_rang.${r.spec.daten}`, { erster: absteigend[0][0], letzter: undListe(absteigend.filter(([, m]) => m === absteigend.at(-1)[1]).map(([b]) => b)), tram: fmt(proBezirk('tram')[absteigend.at(-1)[0]]) }),
     balken: absteigend.map(([b, m]) => ({ label: b, wert: m, text: fmt(m), p: punkteRang(m, beste, schlechteste), hl: b === gewaehlt })),
     quelle: RANG_QUELLE[r.spec.daten],
   };
@@ -814,8 +861,40 @@ function flaechenForm(features) {
   return { type: 'MultiPolygon', coordinates: features.flatMap((f) => (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates)) };
 }
 
-function ortsteilText(f) {
-  return t('e_ortsteil_finden', { name: f.properties.name, bezirk: f.properties.bezirk, km: km1(f.properties.km) });
+// Auflösung zu einem Ortsteil: alle Haltestellen auf der Karte, dazu ein Satz, was davon hier liegt
+function ortsteilLoesung(f) {
+  GameMap.showHalte(D.UB.bahnhoefe, D.TRAM.halte);
+  $('karten-legende').innerHTML = `<li><i class="halt-u"></i>${t('auf_karte.bahnhoefe')} <i class="halt-tram"></i>${t('auf_karte.tram')}</li>`;
+  $('karten-legende').hidden = false;
+  return {
+    text: `${t('e_ortsteil_finden', { name: f.properties.name, bezirk: f.properties.bezirk, km: km1(f.properties.km) })} ${halteImOrtsteil(f)}`,
+    quelle: ['ortsteile', 'ubahn'],
+  };
+}
+
+// Wie viele U-Bahnhöfe und Tram-Haltestellen im Ortsteil liegen und ob das für seine Seite der Mauer typisch ist
+function halteImOrtsteil(f) {
+  const darin = (liste) => liste.filter((h) => h.ortsteil === f.properties.name);
+  const u = darin(D.UB.bahnhoefe), tram = darin(D.TRAM.halte), alle = [...u, ...tram];
+  if (!alle.length) return t('halte.nichts');
+  const wort = (art, n) => TEXTE[SPRACHE].halte[art][Math.min(n, 2)].replace('{n}', fmt(n));
+  const satz = t(u.length && tram.length ? 'halte.beides' : 'halte.nur_eins', { u: wort('u', u.length), tram: wort('tram', tram.length) });
+  const west = alle.filter((h) => h.seite === 'West').length > alle.length / 2;
+  const typisch = west ? (tram.length ? 'west_tram' : 'west') : (tram.length ? 'ost' : '');
+  return typisch ? `${satz} ${t(`halte.${typisch}`)}` : satz;
+}
+
+// Ein Satz mehr zum gesuchten U-Bahnhof: Rand des Netzes, viele Linien, nah an der Mauer (dann kommt sie
+// mit auf die Karte) oder auf welcher Seite er liegt
+function bahnhofDazu(b) {
+  const alle = D.UB.bahnhoefe, lon = alle.map((x) => x.lon), wie = (test) => ({ n: alle.filter(test).length, von: alle.length });
+  if (b.lon === Math.min(...lon)) return { satz: t('bahnhof.west'), quelle: 'ubahn' };
+  if (b.lon === Math.max(...lon)) return { satz: t('bahnhof.ost'), quelle: 'ubahn' };
+  if (b.linien.length > 2) return { satz: t('bahnhof.linien', wie((x) => x.linien.length > 2)), quelle: 'ubahn' };
+  const quelle = ['ubahn', 'mauer'], km = GameMap.distanceToLines({ lat: b.lat, lng: b.lon }, D.MAUER.geometry.coordinates);
+  if (km < 1) return { satz: t('bahnhof.mauer_m', { n: Math.round(km * 100) * 10 }), quelle, mauer: true };
+  if (km < 2) return { satz: t('bahnhof.mauer_km', { n: km1(km) }), quelle, mauer: true };
+  return { satz: t(b.seite === 'West' ? 'bahnhof.seite_west' : 'bahnhof.seite_ost', wie((x) => x.seite === b.seite)), quelle };
 }
 
 // 1. Klick: Lösung und Erklärung auf der Karten-Seite. 2. Klick: weiter.
@@ -849,14 +928,16 @@ function bestaetigen() {
       break;
     }
     case 'bahnhof_finden': {
-      const b = r.ziel;
+      const b = r.ziel, dazu = bahnhofDazu(b);
       GameMap.showUbahn(D.UB.linien, b.linien);
-      e = punktRunde(b, b.name, t(b.linien.length > 1 ? 'e_bahnhof_finden' : 'e_bahnhof_finden_1', { linien: b.linien.join(', '), bezirk: b.bezirk }));
+      if (dazu.mauer) GameMap.showLines(D.MAUER);
+      e = punktRunde(b, b.name, `${t(b.linien.length > 1 ? 'e_bahnhof_finden' : 'e_bahnhof_finden_1', { linien: undListe(b.linien), bezirk: b.bezirk })} ${dazu.satz}`);
+      e.quelle = dazu.quelle;
       break;
     }
     case 'ortsteil_finden': {
       const f = r.flaeche;
-      e = { ...flaechenRunde([f], f.properties.name), text: ortsteilText(f) };
+      e = { ...flaechenRunde([f], f.properties.name), ...ortsteilLoesung(f) };
       break;
     }
     case 'ortsteil_malen': {
@@ -865,13 +946,13 @@ function bestaetigen() {
       const { km } = GameMap.umrissAbstand(r.zeichnung, f.geometry);
       GameMap.showArea(f, f.properties.name, GameMap.flaechenMitte(f.geometry));
       const punkte = punkteUmriss(km, GameMap.flaechenMitte(f.geometry).km2);
-      e = { punkte, stufe: stufenName(punkte), kopf: t('umriss_daneben', { km: km1(km) }), text: ortsteilText(f) };
+      e = { punkte, stufe: stufenName(punkte), kopf: t('umriss_daneben', { km: km1(km) }), ...ortsteilLoesung(f) };
       break;
     }
     case 'see_finden': {
       const ha = D.GEWN.find((g) => g.name === r.spec.name)?.ha || 0;
       e = { ...flaechenRunde(r.flaechen, r.spec.name),
-        text: t('e_see_finden', { name: r.spec.name, ha: fmt(ha), felder: fmt(Math.round(ha / 0.714)) }) };
+        text: t('e_see_finden', { name: r.spec.name, ha: fmt(Math.round(ha)), felder: fmt(Math.round(ha / 0.714)), anzahl: D.GEWN.length, platz: 1 + D.GEWN.filter((g) => g.ha > ha).length }) };
       break;
     }
     case 'rang': e = rangRunde(r); break;
@@ -947,14 +1028,24 @@ async function zeigeErklaerung(e) {
   $('next').focus();
 }
 
+// Auf dem Handy steht der Schacht unter der Erklärung. Darüber schiebt er sie unter den Bildrand, und nach
+// Karten- und Schätzfragen sieht man nur die Punkte. Auf langen Handys passt nach Nenne-Fragen beides ins Bild.
+const SCHMAL = matchMedia('(max-width: 759px)'), KURZ = matchMedia('(max-height: 760px)');
+function schachtPlatz(unterDerFrage) {
+  const unten = SCHMAL.matches && (unterDerFrage || KURZ.matches);
+  if (unten) $('i-text').after(Schacht.box); else $('erklaerung').prepend(Schacht.box);
+  return unten;
+}
+
 // Nach jeder Antwort bohrt erst der Schacht (Trommelwirbel), dann kommen Punkte und Erklärung.
 // Tippen auf den Schacht oder Weiter springt sofort zum Ergebnis.
 let aufdeckLauf = 0;
 function aufdecken(punkte, scrollen) {
   const lauf = ++aufdeckLauf, inhalt = $('erklaerung').querySelector('.erkl-inhalt');
+  const unten = schachtPlatz(scrollen);
   inhalt.classList.remove('auf');
   if (!ruhig) inhalt.classList.add('wartet');
-  if (scrollen) setTimeout(() => Schacht.box.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'nearest' }), 350);
+  if (scrollen) setTimeout(() => (unten ? $('i-text') : Schacht.box).scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'nearest' }), 350);
   Schacht.bohren(punkte, aktuell).then(() => {
     if (lauf !== aufdeckLauf) return;
     inhalt.classList.remove('wartet');
@@ -1044,7 +1135,7 @@ async function zeigeErgebnis() {
   const v = vergleichFuer(ausgabe.nr);
   $('r-rows').innerHTML = runden.map((r, i) =>
     // Punkte groß direkt neben dem Balken, dann die Frage (Paul: „Punktzahl muss daneben stehen und größer“)
-    `<li style="--i:${i}"><span class="pegel ${ergebnisse[i].punkte >= HOCH ? 'hoch' : ''}" aria-hidden="true"><i style="--p:${ergebnisse[i].punkte}%"></i></span><b>${ergebnisse[i].punkte}</b><span>${esc(ohneHtml(r.text))}</span>${v ? `<small>${v.punkte[i]}</small>` : ''}</li>`).join('');
+    `<li style="--i:${i}"><span class="pegel ${ergebnisse[i].punkte >= HOCH ? 'hoch' : ''}" aria-hidden="true"><i style="--p:${ergebnisse[i].punkte}%"></i></span><b>${ergebnisse[i].punkte}</b><span>${ohneTrennung(esc(ohneHtml(r.text)))}</span>${v ? `<small>${v.punkte[i]}</small>` : ''}</li>`).join('');
   $('r-rows').classList.toggle('mit-vergleich', !!v);
   // Das wusstest du noch nicht: die Fakten zu den (höchstens zwei) Fragen mit den wenigsten Punkten
   const schwach = runden.map((r, i) => ({ r, p: ergebnisse[i].punkte })).filter((x) => x.r.fakt).sort((a, b) => a.p - b.p);
@@ -1053,7 +1144,7 @@ async function zeigeErgebnis() {
   Einsicht.zeigen(ausgabe.nr, $('r-einsicht'));
   $('r-gelernt').hidden = !fakten.length;
   $('r-gelernt-titel').textContent = t(gelernt.length ? 'gelernt_titel' : 'gelernt_titel_stark');
-  $('r-gelernt-liste').innerHTML = fakten.map((x) => `<li><b>${esc(ohneHtml(x.r.text))}</b>${x.r.fakt}</li>`).join('');
+  $('r-gelernt-liste').innerHTML = fakten.map((x) => `<li><b>${ohneTrennung(esc(ohneHtml(x.r.text)))}</b>${ohneTrennung(x.r.fakt)}</li>`).join('');
   if (v) {
     const ihr = v.punkte.reduce((a, b) => a + b, 0);
     const wer = andererName(v);
@@ -1210,6 +1301,12 @@ function introWeiter() {
 }
 const introGesehen = () => { try { return localStorage.getItem(INTRO) === '1'; } catch { return true; } };
 
+// Klick auf eine Runde startet sie gleich, ohne Umweg über die Startseite (Paul, 22.12.)
+function rundeStarten(nr) {
+  gewaehlt = D.AUSGABEN.ausgaben.find((a) => a.nr === nr);
+  if (introGesehen()) starteAusgabe(gewaehlt); else introZeigen(() => starteAusgabe(gewaehlt));
+}
+
 function archiv() {
   const alle = gespeichert(), erste = ersteRunde();
   $('archiv-liste').innerHTML = D.AUSGABEN.ausgaben.map((a, i) => {
@@ -1221,10 +1318,31 @@ function archiv() {
   zeige('screen-archiv').then(tiefe);
 }
 
+// ----- Berlin in 12 Grafiken -----
+
+// Alle Grafiken der Rundenenden auf einer Seite: als Fragen zum Aufklappen. Gezeichnet wird erst beim Öffnen.
+// #grafiken öffnet die Seite mit der ersten Grafik, #grafik-5 gleich die fünfte.
+function grafiken(nr) {
+  stoppeTimer();
+  runden = []; ergebnisse = [];
+  $('grafiken-liste').innerHTML = D.AUSGABEN.ausgaben.filter((a) => Einsicht.PRO_RUNDE[a.nr]).map((a) => `<details class="grafik" data-nr="${a.nr}">
+    <summary>${ohneTrennung(t(`einsicht.${Einsicht.PRO_RUNDE[a.nr]}.frage`))}<small>${t('grafiken_runde', { nr: a.nr })}</small></summary>
+    <div class="einsicht"></div>
+    <button type="button" class="grafik-spielen">${t('grafiken_spielen', { nr: a.nr })}</button></details>`).join('');
+  for (const d of $('grafiken-liste').children) {
+    d.addEventListener('toggle', () => { const e = d.querySelector('.einsicht'); if (d.open && !e.innerHTML) Einsicht.zeigen(Number(d.dataset.nr), e, false); });
+  }
+  const offen = $('grafiken-liste').querySelector(`[data-nr="${nr || 1}"]`);
+  if (offen) offen.open = true;
+  zeige('screen-grafiken').then(() => { tiefe(); if (nr) offen?.scrollIntoView({ block: 'start' }); });
+}
+const grafikAusLink = () => { const m = location.hash.match(/^#grafik(?:en|-(\d+))$/); return m && { nr: Number(m[1]) || 0 }; };
+
 // ---------- Laden ----------
 
 function texteEinsetzen() {
   for (const el of document.querySelectorAll('[data-t]')) el.innerHTML = t(el.dataset.t);
+  $('tagline').textContent = t('tagline', { n: Object.keys(D.R?.quellen || {}).length || '' });
   $('start-punkte').innerHTML = t('start_punkte').map((p, i) => `<li style="--i:${i}">${esc(p)}</li>`).join('');
   for (const el of document.querySelectorAll('[data-t-placeholder]')) el.placeholder = t(el.dataset.tPlaceholder);
   for (const el of document.querySelectorAll('[data-t-label]')) el.setAttribute('aria-label', t(el.dataset.tLabel));
@@ -1236,11 +1354,11 @@ async function laden() {
     if (optional) return null;
     throw new Error(f);
   });
-  [D.R, D.AUSGABEN, D.NAMES, D.BADE, D.BEZIRKE, D.ORT, D.MAUER, D.BAEUME, D.WM, D.GEW, D.GEWN, D.UB, D.OSM] = await Promise.all([
+  [D.R, D.AUSGABEN, D.NAMES, D.BADE, D.BEZIRKE, D.ORT, D.MAUER, D.BAEUME, D.WM, D.GEW, D.GEWN, D.UB, D.TRAM, D.OSM] = await Promise.all([
     get('data/regeln.json'), get('data/ausgaben.json'), get('data/vornamen_2023.json'), get('data/badestellen.json'),
     get('data/bezirke.geojson'), get('data/ortsteile.geojson'), get('data/mauer.geojson'), get('data/baeume.json'),
     get('data/weihnachtsmaerkte.json'), get('data/gewaesser.geojson'), get('data/gewaesser_namen.json'), get('data/ubahn.json'),
-    get('data/osm_bezirke.json', true).catch(() => null),
+    get('data/tram.json'), get('data/osm_bezirke.json', true).catch(() => null),
   ]);
   D.BF = new Map(D.UB.bahnhoefe.map((b) => [b.name, b]));
   texteEinsetzen();
@@ -1248,8 +1366,18 @@ async function laden() {
     D.BEZIRKE.features.map((f) => `<option>${esc(f.properties.name)}</option>`).join('');
   $('start').disabled = false;
   vergleichAusLink();
-  startBildschirm(ausgabeAusLink() || ersteRunde());
-  addEventListener('hashchange', () => { vergleichAusLink(); const a = ausgabeAusLink(); if (a) startBildschirm(a); });
+  const anzahl = D.AUSGABEN.ausgaben.length;
+  $('grafiken-titel').textContent = t('grafiken', { n: anzahl });
+  $('open-grafiken').textContent = t('grafiken', { n: anzahl });
+  $('r-grafiken').textContent = t('grafiken_link', { n: anzahl });
+  gewaehlt = ersteRunde();
+  const ausLink = () => {
+    const g = grafikAusLink(), a = ausgabeAusLink();
+    if (g) grafiken(g.nr); else if (a) startBildschirm(a);
+    return g || a;
+  };
+  if (!ausLink()) startBildschirm(ersteRunde());
+  addEventListener('hashchange', () => { vergleichAusLink(); ausLink(); });
 }
 
 // Link wie ".../#ausgabe-3" öffnet direkt diese Ausgabe
@@ -1309,17 +1437,20 @@ $('r-name').addEventListener('input', () => {
 });
 $('wie').addEventListener('click', () => introZeigen(() => startBildschirm(gewaehlt)));
 $('open-archive').addEventListener('click', archiv);
+$('open-grafiken').addEventListener('click', () => grafiken());
+$('r-grafiken').addEventListener('click', () => grafiken());
+$('grafiken-zurueck').addEventListener('click', () => { if (grafikAusLink()) history.replaceState(null, '', location.pathname + location.search); startBildschirm(gewaehlt || ersteRunde()); });
+$('grafiken-liste').addEventListener('click', (e) => { const d = e.target.closest('.grafik-spielen')?.closest('details'); if (d) rundeStarten(Number(d.dataset.nr)); });
 $('r-archive').addEventListener('click', archiv);
 $('archiv-zurueck').addEventListener('click', () => startBildschirm(gewaehlt || ersteRunde()));
 $('r-weiter').addEventListener('click', () => { if (weiterZiel) starteAusgabe(weiterZiel); });
 $('r-weiter-oben').addEventListener('click', () => { if (weiterZiel) starteAusgabe(weiterZiel); });
 $('archiv-liste').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-nr]');
-  if (!b) return;
-  // Klick auf eine Runde startet sie gleich, ohne Umweg über die Startseite (Paul, 22.12.)
-  gewaehlt = D.AUSGABEN.ausgaben.find((a) => a.nr === Number(b.dataset.nr));
-  if (introGesehen()) starteAusgabe(gewaehlt); else introZeigen(() => starteAusgabe(gewaehlt));
+  if (b) rundeStarten(Number(b.dataset.nr));
 });
+try { $('ohne-zeit').checked = localStorage.getItem(OHNE_ZEIT) === '1'; } catch { /* privater Modus */ }
+$('ohne-zeit').addEventListener('change', () => { try { localStorage.setItem(OHNE_ZEIT, ohneZeit() ? '1' : '0'); } catch { /* privater Modus */ } });
 $('answer-form').addEventListener('submit', antwortGeben);
 $('alt-bezirk').addEventListener('change', (e) => e.target.value && GameMap.pickBezirk(e.target.value));
 $('confirm').addEventListener('click', bestaetigen);

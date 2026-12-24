@@ -9,7 +9,7 @@ Dazu gehören:
 - Texte, Fragen und Erklärungen (`js/texte.js`, `data/ausgaben.json`)
 - die Pixelgrafik (Berlin im Hintergrund, Intro, Schacht, U-Bahn), die im Code gezeichnet wird
 - die Skizzen zu den Fragen (`js/skizzen.js`)
-- das Graffiti-Piece auf der U-Bahn (`img/piece-foto.png`), gemalt und fotografiert von Paul
+- das Graffiti-Piece (`img/piece-foto.png`), gemalt und fotografiert von Paul, im Spiel als Pixel-Bild auf der gezeichneten U-Bahn
 
 Namensnennung: „Wissenschacht“ von Paul, CC BY 4.0.
 

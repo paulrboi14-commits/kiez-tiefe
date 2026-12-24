@@ -14,11 +14,12 @@ URL = "https://overpass-api.de/api/interpreter"
 QUERY = ('[out:json][timeout:120];area["name"="Berlin"]["admin_level"="4"]->.b;'
          '(nwr["amenity"="nightclub"](area.b);nwr["cuisine"~"kebab"](area.b););out tags center;')
 
-data = urllib.parse.urlencode({"data": QUERY}).encode()
+# Overpass will wissen, welches Programm fragt. Mit der Kennung von Python kommt nur "406 Not Acceptable" zurück.
+anfrage = urllib.request.Request(URL, urllib.parse.urlencode({"data": QUERY}).encode(), {"User-Agent": "fetch_osm.py/1.0"})
 for wait in (0, 30, 60, 120):              # Overpass ist oft voll: mit Pause nochmal versuchen
     time.sleep(wait)
     try:
-        with urllib.request.urlopen(URL, data, timeout=180) as r:
+        with urllib.request.urlopen(anfrage, timeout=180) as r:
             elements = json.load(r)["elements"]
         break
     except Exception as e:

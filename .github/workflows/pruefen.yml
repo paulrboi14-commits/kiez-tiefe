@@ -1,0 +1,62 @@
+# Läuft bei jeder Änderung: Lassen sich die Daten nachbauen, stimmen sie, und lässt sich das Spiel fehlerfrei spielen?
+name: Prüfen
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  daten:
+    name: Daten
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Aus den Rohdaten neu bauen, dabei darf sich nichts ändern
+        run: |
+          python3 scripts/prepare_data.py
+          python3 scripts/prepare_extra.py
+          git diff --exit-code data/
+      - name: Gegen andere Quellen prüfen
+        run: python3 scripts/pruefe_daten.py
+
+  spiel:
+    name: Spiel, ${{ matrix.teil }}
+    runs-on: ubuntu-latest
+    container: ${{ matrix.container }}   # nur für Safari: Der Motor von Safari (WebKit) braucht Pakete, die auf dem Server fehlen
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { teil: Randfälle, befehl: randfaelle }
+          - { teil: Runden 1 bis 4, befehl: alle-runden, runden: "1,2,3,4" }
+          - { teil: Runden 5 bis 8, befehl: alle-runden, runden: "5,6,7,8" }
+          - { teil: Runden 9 bis 12, befehl: alle-runden, runden: "9,10,11,12" }
+          - { teil: "Safari, Randfälle", befehl: randfaelle, browser: webkit, container: "mcr.microsoft.com/playwright:v1.66.1-noble" }
+          - { teil: "Safari, Runden 1 bis 6", befehl: alle-runden, runden: "1,2,3,4,5,6", browser: webkit, container: "mcr.microsoft.com/playwright:v1.66.1-noble" }
+          - { teil: "Safari, Runden 7 bis 12", befehl: alle-runden, runden: "7,8,9,10,11,12", browser: webkit, container: "mcr.microsoft.com/playwright:v1.66.1-noble" }
+          - { teil: "Firefox, Randfälle", befehl: randfaelle, browser: firefox }
+          - { teil: "Firefox, Runden 1 bis 6", befehl: alle-runden, runden: "1,2,3,4,5,6", browser: firefox }
+          - { teil: "Firefox, Runden 7 bis 12", befehl: alle-runden, runden: "7,8,9,10,11,12", browser: firefox }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Browser einrichten
+        working-directory: tests
+        run: |
+          npm install
+          # ohne --with-deps: Alles, was die Browser brauchen, ist auf dem Server schon da. Es fehlten nur Schriften
+          # für andere Sprachen, und deren Download hing einmal 15 Minuten.
+          npx playwright install ${{ matrix.browser || 'chromium' }}
+      - name: ${{ matrix.teil }}
+        working-directory: tests
+        run: npm run ${{ matrix.befehl }}
+        env:
+          RUNDEN: ${{ matrix.runden }}
+          TEST_BROWSER: ${{ matrix.browser }}

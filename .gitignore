@@ -1,5 +1,6 @@
-# Abhängigkeiten der Tests
+# Abhängigkeiten der Tests, Zwischenspeicher von Python
 tests/node_modules/
+__pycache__/
 
 # Entwürfe und alte Bildschirmfotos, nicht Teil des Spiels
 design-vorschlaege/

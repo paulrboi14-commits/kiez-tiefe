@@ -20,6 +20,11 @@
    "url": "https://daten.berlin.de/datensaetze/alkis-berlin-ortsteile-wfs-61bd3084",
    "lizenz": "dl-de/zero-2.0"
   },
+  "bezirke": {
+   "titel": "ALKIS Berlin Bezirke",
+   "url": "https://daten.berlin.de/datensaetze/alkis-berlin-bezirke-wfs-ced31d7d",
+   "lizenz": "dl-de/zero-2.0"
+  },
   "mauer": {
    "titel": "Verlauf der Berliner Mauer, 1989",
    "url": "https://daten.berlin.de/datensaetze/verlauf-der-berliner-mauer-1989-wfs-3dcda64c",
@@ -27,7 +32,7 @@
   },
   "gewaesser": {
    "titel": "Gewässerkarte Berlin",
-   "url": "https://gdi.berlin.de/services/wfs/gewaesserkarte?service=WFS&request=GetCapabilities",
+   "url": "https://daten.berlin.de/datensaetze/gewasserkarte-wms-e1bd384a",
    "lizenz": "dl-de/zero-2.0"
   },
   "weihnachtsmaerkte": {
@@ -36,9 +41,9 @@
    "lizenz": "CC BY, Senatsverwaltung für Wirtschaft, Energie und Betriebe"
   },
   "ubahn": {
-   "titel": "U-Bahn-Linien in OpenStreetMap",
-   "url": "https://www.openstreetmap.org/copyright",
-   "lizenz": "© OpenStreetMap-Mitwirkende, ODbL. U6 Nord: VBB-Fahrplandaten, CC BY, VBB Verkehrsverbund Berlin-Brandenburg GmbH"
+   "titel": "VBB-Fahrplandaten",
+   "url": "https://daten.berlin.de/datensaetze/vbb-fahrplandaten-gtfs",
+   "lizenz": "CC BY, VBB Verkehrsverbund Berlin-Brandenburg GmbH"
   },
   "osm": {
    "titel": "OpenStreetMap",
@@ -153,7 +158,7 @@
    "mehring": "mehringdamm",
    "tierparkberlin": "tierpark",
    "kienberg": "kienberggaertenderwelt",
-   "magdalenenstrasse": "magdalenenstrassecampusfuerdemokratie",
+   "campusfuerdemokratie": "magdalenenstrasse",
    "gaertenderwelt": "kienberggaertenderwelt"
   },
   "baum": {
@@ -165,7 +170,6 @@
    "platanen": "platane",
    "birken": "birke",
    "ahorne": "ahorn",
-   "holunder": "hollunder",
    "thuja": "lebensbaum",
    "tanne": "tanne",
    "apfelbaum": "apfel",

@@ -18,28 +18,41 @@
 <!-- Für GitHub Pages hier die Adresse eintragen, dann enthält der Teilen-Text einen Link -->
 <meta name="spiel-url" content="https://paulrboi14-commits.github.io/kiez-tiefe/">
 <link rel="icon" href="data:,">
+<link rel="preload" href="fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/schriften.css">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="css/style.css">
+<noscript><style>.laedt #ladebild { display: none; } .laedt :is(header, main, footer) { visibility: visible; }</style></noscript>
 </head>
-<body>
+<!-- Solange Skripte und Daten laden, steht nur der Name da. zeige() in js/game.js nimmt die Klasse laedt weg. -->
+<body class="laedt">
+<div id="ladebild" aria-hidden="true">
+  <p class="logo">Wissen<span>schacht</span></p>
+  <p>lädt…</p>
+</div>
 <canvas id="szene" aria-hidden="true"></canvas>
 
-<div id="oben">
+<header id="oben">
   <button type="button" id="ton-knopf"></button>
   <div id="thema" role="group" aria-label="Farbschema">
     <button type="button" data-m="hell">Hell</button>
     <button type="button" data-m="auto">Auto</button>
     <button type="button" data-m="dunkel">Dunkel</button>
   </div>
-</div>
+</header>
 
 
 <main>
+  <noscript>
+    <section class="screen">
+      <h1 class="logo">Wissen<span>schacht</span></h1>
+      <p>Das Spiel läuft nur mit JavaScript. Schalte es im Browser ein und lade die Seite neu. Die Daten und der Code liegen offen auf <a href="https://github.com/paulrboi14-commits/kiez-tiefe">GitHub</a>.</p>
+    </section>
+  </noscript>
   <section id="screen-start" class="screen" hidden>
     <div class="intro">
-      <p class="logo">Wissen<span>schacht</span></p>
-      <p class="tagline" data-t="tagline"></p>
+      <h1 class="logo">Wissen<span>schacht</span></h1>
+      <p class="tagline" id="tagline"></p>
       <p class="date" id="today"></p>
       <h2 data-t="start_titel"></h2>
       <ul id="start-punkte" class="start-punkte"></ul>
@@ -49,7 +62,11 @@
         <button type="button" id="start" class="primary" disabled></button>
         <button type="button" id="open-archive" data-t="archiv"></button>
       </div>
-      <button id="wie" class="link" type="button" data-t="wie"></button>
+      <div class="start-links">
+        <button id="wie" class="link" type="button" data-t="wie"></button>
+        <button id="open-grafiken" class="link" type="button"></button>
+      </div>
+      <label class="ohne-zeit"><input type="checkbox" id="ohne-zeit"><span data-t="ohne_zeit"></span></label>
     </div>
     <div class="vorschau">
       <p class="label"><span id="vorschau-titel"></span><span id="vorschau-info"></span></p>
@@ -73,6 +90,13 @@
     <button type="button" id="archiv-zurueck" data-t="zurueck"></button>
   </section>
 
+  <section id="screen-grafiken" class="screen" hidden>
+    <h2 id="grafiken-titel"></h2>
+    <p data-t="grafiken_text"></p>
+    <div id="grafiken-liste" class="grafiken"></div>
+    <div class="buttons"><button type="button" id="grafiken-zurueck" data-t="zurueck"></button></div>
+  </section>
+
   <section id="screen-zwischen" class="screen zwischen" hidden aria-live="polite">
     <b id="zw-nr"></b>
     <span id="zw-art"></span>
@@ -80,8 +104,8 @@
   </section>
 
   <section id="screen-nenne" class="screen" hidden>
-    <div class="skizze" aria-hidden="true"></div>
     <p class="label"><span data-t="nenne_runde"></span><span class="stand"></span></p>
+    <div class="skizze" aria-hidden="true"></div>
     <h2 id="q-nenne"></h2>
     <p class="small" id="hint"></p>
     <p class="bewertet" id="b-nenne"></p>
@@ -95,13 +119,16 @@
   </section>
 
   <section id="screen-karte" class="screen" hidden>
-    <div class="skizze" aria-hidden="true"></div>
     <p class="label"><span data-t="karten_runde"></span><span class="stand"></span></p>
+    <div class="skizze" aria-hidden="true"></div>
     <h2 id="q-karte"></h2>
     <p class="small" id="karte-hinweis"></p>
     <p class="bewertet" id="b-karte"></p>
     <div class="timer-zeile"><div class="timer timer-karte" id="karte-timer" hidden><div class="timer-bar"></div><span class="timer-zahl"></span></div><span class="wecker" aria-hidden="true"></span></div>
-    <div id="map" data-t-label="karte_hilfe"></div>
+    <div class="karte-rahmen">
+      <div id="map" data-t-label="karte_hilfe"></div>
+      <ul id="karten-legende" hidden></ul>
+    </div>
     <div id="karte-aufloesung"></div>
     <div class="buttons map-buttons knopf-leiste">
       <span id="bezirk-wahl">
@@ -113,8 +140,8 @@
   </section>
 
   <section id="screen-schaetzen" class="screen" hidden>
-    <div class="skizze" aria-hidden="true"></div>
     <p class="label"><span data-t="schaetzen_runde"></span><span class="stand"></span></p>
+    <div class="skizze" aria-hidden="true"></div>
     <h2 id="q-schaetzen"></h2>
     <p class="small" id="s-hinweis"></p>
     <p class="bewertet" id="b-schaetzen"></p>
@@ -156,10 +183,17 @@
       <button id="r-weiter-oben" class="primary" type="button"></button>
     </div>
     <section id="r-einsicht" class="einsicht" data-t-label="einsicht.titel" hidden></section>
-    <div id="r-schacht" class="r-schacht"></div>
-    <p id="r-schicht" class="small"></p>
-    <p id="r-vergleich"></p>
-    <ol id="r-rows"></ol>
+    <button id="r-grafiken" class="link" type="button"></button>
+    <div class="r-zwei">
+      <div>
+        <div id="r-schacht" class="r-schacht"></div>
+        <p id="r-schicht" class="small"></p>
+      </div>
+      <div>
+        <p id="r-vergleich"></p>
+        <ol id="r-rows"></ol>
+      </div>
+    </div>
     <div id="r-gelernt" class="gelernt" hidden><p class="label" id="r-gelernt-titel"></p><ul id="r-gelernt-liste"></ul></div>
     <label for="r-name" class="small" data-t="name_label"></label>
     <input id="r-name" type="text" maxlength="20" autocomplete="nickname" data-t-placeholder="name_platzhalter">
@@ -175,17 +209,16 @@
 <footer>
   <details>
     <summary>Über das Spiel, Daten und Methode</summary>
-    <p>Beitrag zum Open-Data-Ideenwettbewerb Berlin 2026/27. Antworten werden nur mit den Datensätzen geprüft, ohne KI und ohne Server. Die Grafik „Was sagt das über Berlin?“ nach jeder Runde rechnet das Spiel aus denselben Daten. Jede Runde hat 7 feste Fragen. Runde 1 ist der Einstieg, die anderen Runden zeigen, wie es weitergeht (zum Beispiel jeden Tag eine neue).</p>
+    <p>Beitrag zum Open-Data-Ideenwettbewerb Berlin 2026/27. Antworten werden nur mit den Datensätzen geprüft, ohne KI und ohne Server. Die Grafik „Was sagt das über Berlin?“ nach jeder Runde rechnet das Spiel aus denselben Daten, alle zusammen stehen auf <a href="#grafiken">Berlin in 12 Grafiken</a>. Jede Runde hat 7 feste Fragen. Runde 1 ist der Einstieg, die anderen elf stehen unter „Alle Runden“.</p>
     <ul>
-      <li>daten.berlin.de und Geoportal Berlin: Vornamen 2023 (BerlinOnline GmbH auf Basis von Daten des LABO), Badestellen (LAGeSo), Straßenbäume, Ortsteile, Gewässerkarte, Berliner Mauer 1989, Weihnachtsmärkte 2026 (Senatsverwaltung für Wirtschaft, Energie und Betriebe), VBB-Fahrplandaten (VBB, für die gesperrte U6 nach Alt-Tegel)</li>
-      <li>Bezirksgrenzen: berlin-shapes (Amt für Statistik Berlin-Brandenburg, CC BY 3.0 DE)</li>
-      <li>U-Bahn-Linien, Clubs und Dönerläden: © OpenStreetMap-Mitwirkende (ODbL)</li>
+      <li>daten.berlin.de und Geoportal Berlin: Vornamen 2023 (BerlinOnline GmbH auf Basis von Daten des LABO), Badestellen (LAGeSo), Straßenbäume, Ortsteile und Bezirke (ALKIS), Gewässerkarte, Berliner Mauer 1989, Weihnachtsmärkte 2026 (Senatsverwaltung für Wirtschaft, Energie und Betriebe), U-Bahn und Tram aus den VBB-Fahrplandaten (VBB Verkehrsverbund Berlin-Brandenburg GmbH)</li>
+      <li>Clubs und Dönerläden: © OpenStreetMap-Mitwirkende (ODbL)</li>
     </ul>
     <p>Der Schacht: Die Punkte einer Runde bohren immer weiter unter Berlin. Rohrpost, Kanalisation, U-Bahn, Geisterbahnhöfe, Bunker, Eiszeit-Sand, Braunkohle, Rupelton mit Haizähnen und das Salzwasser darunter gibt es wirklich. Höhle, Schatz, Mücke im Bernstein, Riesenkiefer, Leuchtquallen und Magma in dieser Tiefe sind ausgedacht.</p>
     <p>Punkte: Nenne-Fragen nach Seltenheit, Größe (Gewässer) oder Entfernung zum Alexanderplatz. Karte: 100 · e<sup>−d/2</sup>, d in km, mindestens 5 Punkte. Die Idee, dass seltene Antworten mehr Punkte geben, kommt vom Wortspiel Krillion.</p>
     <p>Tastatur: Auf der Karte verschieben die Pfeiltasten, Plus und Minus zoomen, Enter setzt den Punkt im Fadenkreuz, beim Malen setzt die Leertaste Punkte.</p>
     <p>Methode: Code und Texte entstanden mit Hilfe von KI (Claude, Anthropic). Spielidee, Fragen, Punkte-Regeln und Gestaltung habe ich (Paul) entschieden und die Runden selbst durchgespielt. Ausführlich in <code>METHODE.md</code> im <a href="https://github.com/paulrboi14-commits/kiez-tiefe" target="_blank" rel="noopener">Quellcode auf GitHub</a>.</p>
-    <p>Lizenzen: Code MIT, Inhalte (Texte, Pixelgrafik, Skizzen, Graffiti) CC BY 4.0, Daten nach ihren Quellen. Das Graffiti-Piece auf der U-Bahn habe ich selbst gemalt und fotografiert. Karte mit Leaflet (BSD-2), Schriften unter SIL Open Font License.</p>
+    <p>Lizenzen: Code MIT, Inhalte (Texte, Pixelgrafik, Skizzen, Graffiti) CC BY 4.0, Daten nach ihren Quellen. Das Graffiti auf der gezeichneten U-&#8288;Bahn ist von mir: selbst gemalt, fotografiert und als Pixel-Bild eingesetzt. Karte mit Leaflet (BSD-2), Schriften unter SIL Open Font License.</p>
   </details>
 </footer>
 
