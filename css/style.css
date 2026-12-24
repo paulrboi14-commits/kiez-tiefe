@@ -229,6 +229,8 @@ button:disabled { opacity: .5; cursor: default; }
 .solution { fill: var(--teal); fill-opacity: .4; stroke: var(--teal-d); animation: rein .5s var(--weich) both; }
 .solution.nur-rand { fill: none; }
 /* Auflösung der Bezirks-Fragen: jeder Eintrag im Datensatz ein Punkt, dazu eine kleine Legende */
+.halt-u { fill: var(--teal-d); fill-opacity: 1; stroke: var(--punkt-rand); animation: rein .6s .5s var(--weich) both; }
+.halt-tram { fill: var(--k-tram); fill-opacity: 1; stroke: var(--punkt-rand); stroke-width: .6; animation: rein .6s .5s var(--weich) both; }
 .datenpunkt { fill: var(--punkt); fill-opacity: 1; stroke: var(--punkt-rand); animation: rein .6s .5s var(--weich) both; }
 .stufe { fill-opacity: 1; stroke: var(--kiez-rand); }
 .karte-rahmen { position: relative; }
@@ -236,6 +238,8 @@ button:disabled { opacity: .5; cursor: default; }
 #karten-legende i { display: inline-block; width: 9px; height: 9px; margin: 0 8px 0 2px; border-radius: 50%; background: var(--punkt); }
 #karten-legende i.flaeche { width: 13px; height: 13px; margin: 0 6px -2px 0; border-radius: 3px; background: color-mix(in srgb, var(--teal) 45%, var(--kiez)); border: 2px solid var(--teal-d); }
 #karten-legende i.nur-rand { background: none; }
+#karten-legende i.halt-u { background: var(--teal-d); }
+#karten-legende i.halt-tram { width: 8px; height: 8px; margin-left: 12px; border-radius: 0; background: var(--k-tram); }
 #karten-legende svg { vertical-align: -1px; margin: 0 3px; }
 #karten-legende rect { stroke: var(--kiez-rand); }
 .pin { fill: var(--red); fill-opacity: 1; stroke: #fff; }

@@ -31,6 +31,14 @@ seite.on('pageerror', (e) => fehler.push(`Runde ${aktuelleRunde}: ${e.message}`)
 seite.on('console', (m) => { if (m.type() === 'error') fehler.push(`Runde ${aktuelleRunde}: ${m.text()}`); });
 await seite.addInitScript(() => { window.__ohneIntro = true; });   // Intro überspringen (Testschalter, kein Speicher)
 
+// Wartet auf einen Zustand im Spiel. Kommt er nicht, steht in der Meldung, wo das Spiel gerade ist.
+async function bis(was, test, wert) {
+  try { await seite.waitForFunction(test, wert, { timeout: 15000 }); } catch {
+    const lage = await seite.evaluate(() => `Bildschirm ${document.querySelector('.screen:not([hidden])')?.id}, Frage ${aktuell + 1}, ${ergebnisse.length} beantwortet, Fokus auf „${document.activeElement.id}“`);
+    throw new Error(`Runde ${aktuelleRunde}: warte vergeblich auf „${was}“. ${lage}. ${fehler.join(' | ')}`);
+  }
+}
+
 for (const nr of runden) {
   aktuelleRunde = nr;
   await seite.goto('about:blank');
@@ -41,7 +49,9 @@ for (const nr of runden) {
   if (await seite.isVisible('#screen-intro')) { await seite.focus('#intro-ueberspringen'); await seite.keyboard.press('Enter'); }
   const punkte = [];
   for (let i = 0; i < 7; i++) {
-    await seite.waitForSelector('#screen-nenne:not([hidden]), #screen-karte:not([hidden]), #screen-schaetzen:not([hidden])', { timeout: 8000 });
+    // Die neue Frage steht da, die alte ist ganz ausgeblendet
+    await bis(`Frage ${i + 1}`, (n) => aktuell === n && ergebnisse.length === n && !document.querySelector('.screen.raus')
+      && ['screen-nenne', 'screen-karte', 'screen-schaetzen'].some((id) => !document.getElementById(id).hidden), i);
     await seite.waitForTimeout(400);
     const bild = await seite.evaluate(() => document.querySelector('.screen:not([hidden])').id);
     if (bild === 'screen-nenne') {
@@ -64,7 +74,7 @@ for (const nr of runden) {
       if (await seite.evaluate(() => document.getElementById('confirm').disabled)) throw new Error(`Runde ${nr}, Frage ${i + 1}: Karte per Tastatur nicht beantwortbar`);
       await seite.focus('#confirm'); await seite.keyboard.press('Enter');
     }
-    await seite.waitForFunction(() => !Schacht.laeuft(), null, { timeout: 15000 });
+    await bis(`Antwort ${i + 1}`, (n) => ergebnisse.length === n + 1 && !Schacht.laeuft(), i);
     punkte.push(await seite.evaluate(() => ergebnisse.at(-1).punkte));
     await seite.waitForTimeout(300);
     // Jede Antwort hat eine Erklärung ohne Lücken: kein vergessener Platzhalter, kein „undefined“
@@ -76,7 +86,7 @@ for (const nr of runden) {
     await seite.keyboard.press('Enter');
     await seite.waitForTimeout(300);
   }
-  await seite.waitForSelector('#screen-result:not([hidden])', { timeout: 8000 });
+  await bis('Ergebnis', () => !document.getElementById('screen-result').hidden);
   console.log(`Runde ${nr}: ${punkte.join(' + ')} = ${punkte.reduce((a, b) => a + b, 0)} Punkte`);
 }
 

@@ -365,6 +365,19 @@ const GameMap = (() => {
     }
   }
 
+  // Haltestellen als kleine Zeichen, U-Bahn rund und Tram eckig wie in den Grafiken, nie nur an der Farbe zu erkennen.
+  // Leaflet kennt nur runde Punkte in fester Größe, darum zeichnet Quadrat sich seinen Rand selbst.
+  const Quadrat = L.CircleMarker.extend({
+    _updatePath() {
+      const { x, y } = this._point, r = this._radius;
+      this._renderer._setPath(this, this._empty() ? 'M0 0' : `M${x - r} ${y - r}h${2 * r}v${2 * r}h${-2 * r}z`);
+    },
+  });
+  function showHalte(ubahn, tram) {
+    for (const h of tram) new Quadrat([h.lat, h.lon], { radius: 2.8, weight: 1, className: 'halt-tram', interactive: false }).addTo(markLayer);
+    for (const h of ubahn) L.circleMarker([h.lat, h.lon], { radius: 4.2, weight: 1, className: 'halt-u', interactive: false }).addTo(markLayer);
+  }
+
   // Bezirks-Fragen: Die ganze Stadt bleibt im Bild und zeigt, was gezählt wurde: jeden Club, jeden Bahnhof als Punkt.
   // Bäume gibt es nur als Summe pro Bezirk, die Karte hat dann vier Farbstufen (stufen: Bezirk -> 1 bis 4).
   // Der Name steht in der Legende (game.js) und nicht auf der Karte, dort würde er in der Innenstadt alles verdecken.
@@ -384,5 +397,5 @@ const GameMap = (() => {
     fly(kiezLayer.getBounds(), { padding: [4, 4] });
   }
 
-  return { init, reset, einpassen, zeichnen, strichAbschliessen, zeigeZeichnungLoesung, linienAbstand, umrissAbstand, mitte, pickBezirk, distanceKm, distanceToLines, distanceToArea, innen, flaechenMitte, bezirkAt, showPoint, showArea, showLines, showUbahn, showBezirk };
+  return { init, reset, einpassen, zeichnen, strichAbschliessen, zeigeZeichnungLoesung, linienAbstand, umrissAbstand, mitte, pickBezirk, distanceKm, distanceToLines, distanceToArea, innen, flaechenMitte, bezirkAt, showPoint, showArea, showLines, showUbahn, showHalte, showBezirk };
 })();

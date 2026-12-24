@@ -14,7 +14,7 @@ Alle Quellen mit Link und Lizenz stehen in `DATA.md`. Die Rohdaten liegen in `da
 
 - **Zählen:** Vornamen 2023 pro Name, Straßenbäume pro Gattung und Bezirk, U-Bahnhöfe pro Bezirk und Ortsteil und Tram-Haltestellen pro Bezirk (VBB), Clubs und Dönerläden pro Bezirk (OpenStreetMap), Weihnachtsmärkte pro Bezirk.
 - **Geometrie:** Ortsteile, Bezirke, Gewässer und Mauerverlauf werden vereinfacht, damit die Seite schnell lädt. Abstände rechnet das Spiel im Browser in Kilometern.
-- **Verbinden:** Die Mauer-Karte nach Runde 1 steckt in keinem einzelnen Datensatz. Sie legt drei übereinander: den Verlauf der Mauer 1989, U-Bahn und Tram aus den VBB-Fahrplandaten und die Ortsteile. Ein Halt zählt als West, wenn er innerhalb des Rings liegt, den die Mauer um West-Berlin gezogen hat.
+- **Verbinden:** Die Mauer-Karte nach Runde 1 steckt in keinem einzelnen Datensatz. Sie legt drei übereinander: den Verlauf der Mauer 1989, U-Bahn und Tram aus den VBB-Fahrplandaten und die Ortsteile. Ein Halt zählt als West, wenn er innerhalb des Rings liegt, den die Mauer um West-Berlin gezogen hat. Auch die Karten-Antworten verbinden Datensätze: Bei einem Ortsteil zählt das Spiel, welche Haltestellen in seinen Grenzen liegen, bei einem Bahnhof misst es den Abstand zur Mauer.
 - **Punkte:** Seltenheit, Abstand oder Fläche, die Formeln stehen im `README.md`. Es gibt keine Punkte nach Gefühl und keine Daten von anderen Spielern.
 
 Die Fehler und Lücken, die beim Bauen in den Daten aufgefallen sind, stehen in `DATA.md` unter „Für das Datenfeedback“.
@@ -51,7 +51,7 @@ Automatisch, von Claude eingerichtet:
 
 - **Daten gegen andere Quellen (24.12.2026):** `scripts/pruefe_daten.py` vergleicht die Daten im Spiel mit Zahlen aus anderen Quellen. Die Fläche aller Ortsteile kommt auf 891,1 km², genau wie beim Amt für Statistik. Die Reihenfolge der Halte ist auf allen 9 U-Bahn-Linien beim VBB und in OpenStreetMap gleich. West und Ost stimmen für alle Bahnhöfe und Haltestellen in den Bezirken, die ganz auf einer Seite der Mauer lagen. Die ganze Liste steht in `DATA.md`.
 - **Faktencheck (22.12.2026):** Claude hat alle Zahlen in den Texten und Grafiken gegen die Rohdaten nachgerechnet und die Fakten zu den Schichten im Schacht mit Quellen abgeglichen. Dabei wurden unter anderem die U6 (Alt-Tegel) und einige zu starke Sätze korrigiert. Die Zahlen in den Grafiken rechnet das Spiel selbst aus den Daten.
-- **Test wie eine strenge Jury (24.12.2026):** In meinem Auftrag hat Claude alle Runden gespielt, das Spiel nach den fünf Kriterien bewertet und daraus verbessert: Karten statt Balken nach den Runden, U-Bahn und Tram zusammen auf der Mauer-Karte, jeder Club und jeder U-Bahnhof als Punkt nach den Bezirks-Fragen, eine neue Reihenfolge in Runde 1, zu jeder Grafik ein „Warum?“ oder „Und heute?“ mit Quelle, amtliche Quellen für Bezirke und U-Bahn, fairere Punkte bei Bäumen und Badeseen, „Ohne Zeitdruck spielen“.
+- **Test wie eine strenge Jury (24.12.2026):** In meinem Auftrag hat Claude alle Runden gespielt, das Spiel nach den fünf Kriterien bewertet und daraus verbessert: Karten statt Balken nach den Runden, U-Bahn und Tram zusammen auf der Mauer-Karte, jeder Club und jeder U-Bahnhof als Punkt nach den Bezirks-Fragen, Karten-Antworten mit Zahlen aus den Daten, auf dem Handy die Erklärung gleich im Bild, eine neue Reihenfolge in Runde 1, zu jeder Grafik ein „Warum?“ oder „Und heute?“ mit Quelle, amtliche Quellen für Bezirke und U-Bahn, fairere Punkte bei Bäumen und Badeseen, „Ohne Zeitdruck spielen“.
 - **Tests im Browser:** Einer spielt alle 12 Runden durch und meldet Fehler. Ein zweiter prüft 39 Randfälle: Zeit läuft ab, Doppelklick auf „Weiter“, HTML als Antwort, Link eines Freundes. Dabei sind mehrere Fehler aufgefallen und behoben worden, zum Beispiel hat ein Doppeltipp eine Frage übersprungen. Beide laufen in Chrome, Firefox und WebKit, dem Motor von Safari. Daten-Prüfung und Tests starten bei jedem neuen Stand auf GitHub von selbst.
 - **Barrieren:** axe-core auf sieben Bildschirmen, hell und dunkel: 0 Verstöße. Dabei fiel auf, dass die Zahl im Zeitbalken im dunklen Look kaum zu lesen war, das ist behoben. Lighthouse: Barrierefreiheit, Best Practices und SEO je 100.
 - **Nachbauen:** Die Skripte in `scripts/` machen aus `data/raw/` genau die Dateien, die das Spiel lädt (verglichen am 24.12.2026). Beim Übertragen der Geodaten wurde eine Prüfsumme verglichen, damit nichts verloren geht.
@@ -78,6 +78,15 @@ Die Zahlen in den Grafiken kommen aus den Datensätzen. Die Sätze unter „Waru
 - Groß-Berlin 1920, von 65,72 auf 878,1 km²: [berlin.de](https://www.berlin.de/geschichte/8481401-3689745-gross-berlin-gesetz.html)
 - Erste Techno-Clubs in Ost-Berlin wenige Monate nach dem Mauerfall: [Goethe-Institut](https://www.goethe.de/ins/cz/de/kul/mag/20656781.html). Kulturerbe seit 2024: [Kultusministerkonferenz](https://www.kmk.org/aktuelles/pressearchiv/mitteilung/sechs-neuzugaenge-auf-deutschlands-liste-des-immateriellen-kulturerbes.html)
 - Entfernung zum Flughafen BER: Luftlinie vom Alexanderplatz zum Terminal, 18,7 km, selbst gerechnet
+
+Die Sätze zu den Schichten im Schacht:
+
+- Rohrpost, in Ost-Berlin bis 1976: [Rohrpost in Berlin](https://en.wikipedia.org/wiki/Rohrpost_in_Berlin)
+- Kanalisation ab 1873, James Hobrecht: [Tagesspiegel](https://www.tagesspiegel.de/berlin/berliner-wirtschaft/bau-der-berliner-kanalisation-ab-1873-dufte-idee-mit-den-abwasserrohren-10221172.html)
+- U-Bahn seit 1902: [Berlin U-Bahn](https://en.wikipedia.org/wiki/Berlin_U-Bahn). Geisterbahnhöfe: [Stiftung Berliner Mauer](https://www.stiftung-berliner-mauer.de/en/node/1756). Bunker mit Führungen: [visitBerlin](https://www.visitberlin.de/de/berliner-unterwelten-museum)
+- Grundwasser im Urstromtal höchstens wenige Meter tief, etwa 3 Grad mehr pro 100 Meter: [Umweltatlas, Grundwassertemperatur](https://www.berlin.de/umweltatlas/_assets/wasser/grundwassertemperatur/de-texte/k214_2024.pdf). Rosa Rohre halten Baugruben trocken: [Berliner Zeitung](https://www.berliner-zeitung.de/article/das-geheimnis-der-rosa-rohre-in-berlin-10020512)
+- Schichten der Eiszeit meist 20 bis 100 Meter dick, Rupelton meist 150 bis 200 Meter tief und rund 80 Meter dick, darunter Salzwasser: [Umweltatlas, Geologische Skizze](https://www.berlin.de/umweltatlas/_assets/boden/geologische-skizze/de-texte/k117.pdf)
+- Mammut aus Neukölln: [Museum für Naturkunde](https://www.museumfuernaturkunde.berlin/en/woolly-mammoth-berlin-neukolln). Braunkohle: [LMBV](https://www.lmbv.de/glossareintrag/entstehung-der-braunkohle/?print=pdf). Haizähne aus Rupelton: [steinkern.de](https://www.steinkern.de/fossilien-aller-zeitalter/tertiaer-und-juenger/451-die-praeparation-eines-haizahns-carcharias-acutissimus.html)
 
 ## Grenzen
 

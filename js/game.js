@@ -805,7 +805,7 @@ function ohneTipp(r) {
   if (r.malen) GameMap.zeigeZeichnungLoesung();
   if (r.art === 'ortsteil_malen') {
     GameMap.showArea(r.flaeche, r.flaeche.properties.name, GameMap.flaechenMitte(r.flaeche.geometry));
-    return { punkte: 0, stufe: t('daneben'), kopf: t('zeit_um'), text: ortsteilText(r.flaeche), quelle: ['ortsteile', 'ubahn'] };
+    return { punkte: 0, stufe: t('daneben'), kopf: t('zeit_um'), ...ortsteilLoesung(r.flaeche) };
   }
   if (r.art === 'fluss_malen') {
     GameMap.showArea({ type: 'FeatureCollection', features: r.flaechen }, r.spec.name);
@@ -860,8 +860,15 @@ function flaechenForm(features) {
   return { type: 'MultiPolygon', coordinates: features.flatMap((f) => (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates)) };
 }
 
-function ortsteilText(f) {
-  return `${t('e_ortsteil_finden', { name: f.properties.name, bezirk: f.properties.bezirk, km: km1(f.properties.km) })} ${halteImOrtsteil(f)}`;
+// Auflösung zu einem Ortsteil: alle Haltestellen auf der Karte, dazu ein Satz, was davon hier liegt
+function ortsteilLoesung(f) {
+  GameMap.showHalte(D.UB.bahnhoefe, D.TRAM.halte);
+  $('karten-legende').innerHTML = `<li><i class="halt-u"></i>${t('auf_karte.bahnhoefe')} <i class="halt-tram"></i>${t('auf_karte.tram')}</li>`;
+  $('karten-legende').hidden = false;
+  return {
+    text: `${t('e_ortsteil_finden', { name: f.properties.name, bezirk: f.properties.bezirk, km: km1(f.properties.km) })} ${halteImOrtsteil(f)}`,
+    quelle: ['ortsteile', 'ubahn'],
+  };
 }
 
 // Wie viele U-Bahnhöfe und Tram-Haltestellen im Ortsteil liegen und ob das für seine Seite der Mauer typisch ist
@@ -876,16 +883,17 @@ function halteImOrtsteil(f) {
   return typisch ? `${satz} ${t(`halte.${typisch}`)}` : satz;
 }
 
-// Ein Satz mehr zum gesuchten U-Bahnhof: Rand des Netzes, viele Linien, nah an der Mauer oder auf welcher Seite
+// Ein Satz mehr zum gesuchten U-Bahnhof: Rand des Netzes, viele Linien, nah an der Mauer (dann kommt sie
+// mit auf die Karte) oder auf welcher Seite er liegt
 function bahnhofDazu(b) {
   const alle = D.UB.bahnhoefe, lon = alle.map((x) => x.lon), wie = (test) => ({ n: alle.filter(test).length, von: alle.length });
-  if (b.lon === Math.min(...lon)) return t('bahnhof.west');
-  if (b.lon === Math.max(...lon)) return t('bahnhof.ost');
-  if (b.linien.length > 2) return t('bahnhof.linien', wie((x) => x.linien.length > 2));
-  const km = GameMap.distanceToLines({ lat: b.lat, lng: b.lon }, D.MAUER.geometry.coordinates);
-  if (km < 1) return t('bahnhof.mauer_m', { n: Math.round(km * 100) * 10 });
-  if (km < 2) return t('bahnhof.mauer_km', { n: km1(km) });
-  return t(b.seite === 'West' ? 'bahnhof.seite_west' : 'bahnhof.seite_ost', wie((x) => x.seite === b.seite));
+  if (b.lon === Math.min(...lon)) return { satz: t('bahnhof.west'), quelle: 'ubahn' };
+  if (b.lon === Math.max(...lon)) return { satz: t('bahnhof.ost'), quelle: 'ubahn' };
+  if (b.linien.length > 2) return { satz: t('bahnhof.linien', wie((x) => x.linien.length > 2)), quelle: 'ubahn' };
+  const quelle = ['ubahn', 'mauer'], km = GameMap.distanceToLines({ lat: b.lat, lng: b.lon }, D.MAUER.geometry.coordinates);
+  if (km < 1) return { satz: t('bahnhof.mauer_m', { n: Math.round(km * 100) * 10 }), quelle, mauer: true };
+  if (km < 2) return { satz: t('bahnhof.mauer_km', { n: km1(km) }), quelle, mauer: true };
+  return { satz: t(b.seite === 'West' ? 'bahnhof.seite_west' : 'bahnhof.seite_ost', wie((x) => x.seite === b.seite)), quelle };
 }
 
 // 1. Klick: Lösung und Erklärung auf der Karten-Seite. 2. Klick: weiter.
@@ -919,15 +927,16 @@ function bestaetigen() {
       break;
     }
     case 'bahnhof_finden': {
-      const b = r.ziel;
+      const b = r.ziel, dazu = bahnhofDazu(b);
       GameMap.showUbahn(D.UB.linien, b.linien);
-      e = punktRunde(b, b.name, `${t(b.linien.length > 1 ? 'e_bahnhof_finden' : 'e_bahnhof_finden_1', { linien: undListe(b.linien), bezirk: b.bezirk })} ${bahnhofDazu(b)}`);
-      e.quelle = ['ubahn', 'mauer'];
+      if (dazu.mauer) GameMap.showLines(D.MAUER);
+      e = punktRunde(b, b.name, `${t(b.linien.length > 1 ? 'e_bahnhof_finden' : 'e_bahnhof_finden_1', { linien: undListe(b.linien), bezirk: b.bezirk })} ${dazu.satz}`);
+      e.quelle = dazu.quelle;
       break;
     }
     case 'ortsteil_finden': {
       const f = r.flaeche;
-      e = { ...flaechenRunde([f], f.properties.name), text: ortsteilText(f), quelle: ['ortsteile', 'ubahn'] };
+      e = { ...flaechenRunde([f], f.properties.name), ...ortsteilLoesung(f) };
       break;
     }
     case 'ortsteil_malen': {
@@ -936,7 +945,7 @@ function bestaetigen() {
       const { km } = GameMap.umrissAbstand(r.zeichnung, f.geometry);
       GameMap.showArea(f, f.properties.name, GameMap.flaechenMitte(f.geometry));
       const punkte = punkteUmriss(km, GameMap.flaechenMitte(f.geometry).km2);
-      e = { punkte, stufe: stufenName(punkte), kopf: t('umriss_daneben', { km: km1(km) }), text: ortsteilText(f), quelle: ['ortsteile', 'ubahn'] };
+      e = { punkte, stufe: stufenName(punkte), kopf: t('umriss_daneben', { km: km1(km) }), ...ortsteilLoesung(f) };
       break;
     }
     case 'see_finden': {
