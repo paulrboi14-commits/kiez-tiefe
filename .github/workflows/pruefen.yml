@@ -44,7 +44,9 @@ jobs:
         working-directory: tests
         run: |
           npm install
-          npx playwright install --with-deps chromium
+          # ohne --with-deps: Alles, was Chromium braucht, ist auf dem Server schon da. Es fehlten nur Schriften
+          # für andere Sprachen, und deren Download hing einmal 15 Minuten.
+          npx playwright install chromium
       - name: ${{ matrix.teil }}
         working-directory: tests
         run: npm run ${{ matrix.befehl }}
