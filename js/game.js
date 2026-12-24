@@ -400,6 +400,7 @@ async function zeige(id) {
   const neu = $(id);
   if (alt && sichtbar !== id) Ton.swoosh(id === 'screen-zwischen' ? .3 : .45);
   neu.hidden = false;
+  document.body.classList.remove('laedt');   // beim ersten Mal verschwindet das Ladebild
   neu.classList.remove('rein'); void neu.offsetWidth; neu.classList.add('rein');
   sichtbar = id;
   window.scrollTo({ top: 0, behavior: ruhig ? 'auto' : 'smooth' });

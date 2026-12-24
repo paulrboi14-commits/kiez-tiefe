@@ -89,6 +89,17 @@ h2, .score b, #i-antwort, .kacheln b, .tier-big, .timer-zahl, .zwischen b, .arch
 h2 { font-size: clamp(24px, 4.6vw, 36px); line-height: 1.12; margin: 0 0 10px; font-weight: 700; text-wrap: balance; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
+/* Ladebild: nur der Name, bis Skripte und Daten da sind. Der Rest ist so lange unsichtbar, darum springt nichts. */
+#ladebild { display: none; }
+.laedt #ladebild {
+  position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; justify-items: center;
+  background: #151a3a; color: #eef0f6;
+}
+#ladebild .logo { font-size: clamp(56px, 17vw, 128px); margin: 0; }
+#ladebild .logo span { color: #ff7a5c; }
+#ladebild p + p { margin: 10px 0 0; animation: rein .4s var(--weich) 1.5s both; }   /* erst, wenn es länger dauert */
+.laedt :is(header, main, footer) { visibility: hidden; }
+
 /* Lofi-Hintergrund: kleine Leinwand, pixelig groß gezogen */
 #szene {
   position: fixed; inset: 0; z-index: -1;

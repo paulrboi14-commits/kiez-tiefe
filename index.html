@@ -18,11 +18,18 @@
 <!-- Für GitHub Pages hier die Adresse eintragen, dann enthält der Teilen-Text einen Link -->
 <meta name="spiel-url" content="https://paulrboi14-commits.github.io/kiez-tiefe/">
 <link rel="icon" href="data:,">
+<link rel="preload" href="fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/schriften.css">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="css/style.css">
+<noscript><style>.laedt #ladebild { display: none; } .laedt :is(header, main, footer) { visibility: visible; }</style></noscript>
 </head>
-<body>
+<!-- Solange Skripte und Daten laden, steht nur der Name da. zeige() in js/game.js nimmt die Klasse laedt weg. -->
+<body class="laedt">
+<div id="ladebild" aria-hidden="true">
+  <p class="logo">Wissen<span>schacht</span></p>
+  <p>lädt…</p>
+</div>
 <canvas id="szene" aria-hidden="true"></canvas>
 
 <header id="oben">

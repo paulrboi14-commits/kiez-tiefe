@@ -3,7 +3,7 @@
 // Antwort im Feld bei Zeitende, Klick in „Alle Runden“, Grafik „Was sagt das über Berlin?“ zu jeder Runde,
 // Seite mit allen Grafiken, „Ohne Zeitdruck“, Karte endet über der Knopfleiste, 100 Punkte bei Bäumen sind selten,
 // Auflösung der Bezirks-Fragen zeigt jeden Eintrag als Punkt und ganz Berlin, Erklärung auf dem Handy ohne Scrollen,
-// Seen zählen nicht als Fluss, beim Malen zählt die Form und nicht die Zahl der Ecken.
+// Seen zählen nicht als Fluss, beim Malen zählt die Form und nicht die Zahl der Ecken, beim Laden springt nichts.
 // Start:  cd tests && npm install && npx playwright install chromium && npm run randfaelle
 import * as playwright from 'playwright';
 import http from 'node:http';
@@ -372,6 +372,26 @@ for (const [hash, nr, eingabe, antwort] of [['#ausgabe-2', 5, 'Müggelsee', /Gro
     return [g, { type: 'MultiPolygon', coordinates: g.coordinates.map((p) => p.map(dichter)) }].map((x) => GameMap.umrissAbstand(kreis, x).km);
   });
   pruefe(wenig > 0.1 && Math.abs(wenig - viel) < 0.005, `Grenze malen: ${Math.round(wenig * 1000)} m daneben, mit mehr Ecken ${Math.round(viel * 1000)} m`);
+  await s.close();
+}
+
+// 19) Beim Laden steht erst nur der Name da, danach springt nichts (Layout-Sprünge meldet nur Chrome)
+{
+  const s = await browser.newPage({ viewport: { width: 412, height: 823 } });
+  await s.addInitScript(() => {
+    window.__ohneIntro = true;
+    window.__sprung = 0;
+    new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__sprung += e.value; }).observe({ type: 'layout-shift', buffered: true });
+  });
+  await s.route('**/js/game.js', async (r) => { await new Promise((ok) => setTimeout(ok, 1000)); await r.continue(); });
+  const offen = s.goto(basis);
+  await s.waitForSelector('#ladebild .logo');
+  const zuFrueh = await s.isVisible('#oben');
+  await offen;
+  await s.waitForSelector('#start:not([disabled])');
+  await s.waitForTimeout(800);
+  const sprung = await s.evaluate(() => window.__sprung);
+  pruefe(!zuFrueh && !(await s.isVisible('#ladebild')) && sprung < 0.01, `Laden: erst der Name, dann die Startseite, Sprung ${sprung.toFixed(3)}`);
   await s.close();
 }
 
