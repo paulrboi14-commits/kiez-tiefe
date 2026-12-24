@@ -4,13 +4,14 @@ Aufruf (im Projektordner):  python scripts/prepare_data.py
 
 Rohdaten (siehe DATA.md für Quellen und Lizenzen):
   data/raw/vornamen_2023_all_names.json  Vornamen 2023 (github.com/berlin/haeufige-vornamen-berlin)
-  data/raw/bezirke.geojson               Bezirksgrenzen (github.com/m-hoerz/berlin-shapes)
+  data/raw/bezirksgrenzen_odis.geojson   ALKIS Berlin Bezirke, Download der ODIS (siehe scripts/fetch_odis.py)
   data/raw/badestellen.csv               LAGeSo-CSV (data.lageso.de/baden/0_letzte/letzte.csv)
     oder ersatzweise data/raw/badestellen_extract.json
 """
 
 import csv
 import json
+import math
 import unicodedata
 from pathlib import Path
 
@@ -27,24 +28,73 @@ def slug(name):
     return s.replace(" ", "-")
 
 
-def build_bezirke():
-    """Bezirksgrenzen: Koordinaten auf 4 Nachkommastellen (ca. 10 m) runden."""
-    src = json.loads((RAW / "bezirke.geojson").read_text(encoding="utf-8"))
+def vereinfache(linie, toleranz):
+    """Douglas-Peucker: lässt Punkte weg, die weniger als `toleranz` km neben der Linie liegen."""
+    if len(linie) < 3:
+        return linie
+    (x1, y1), (x2, y2) = ((x * 67.8, y * 111.2) for x, y in (linie[0], linie[-1]))
+    dx, dy = x2 - x1, y2 - y1
+    laenge = math.hypot(dx, dy)
+
+    def abstand(p):
+        x, y = p[0] * 67.8 - x1, p[1] * 111.2 - y1
+        return abs(x * dy - y * dx) / laenge if laenge else math.hypot(x, y)
+
+    i = max(range(1, len(linie) - 1), key=lambda k: abstand(linie[k]))
+    if abstand(linie[i]) <= toleranz:
+        return [linie[0], linie[-1]]
+    return vereinfache(linie[: i + 1], toleranz)[:-1] + vereinfache(linie[i:], toleranz)
+
+
+def build_bezirke(toleranz=0.012):
+    """Bezirksgrenzen (ALKIS) auf rund 12 Meter vereinfacht, damit die Datei klein bleibt.
+
+    Nachbarn teilen sich ihre Grenze Punkt für Punkt. Damit keine Lücken entstehen, wird jede
+    gemeinsame Grenze nur einmal vereinfacht: Die Ringe werden an den Knoten zerschnitten, also
+    dort, wo ein Punkt mehr als zwei verschiedene Nachbarpunkte hat.
+    Vier winzige Teile von Pankow (Splitterflächen und ein Loch, je unter 20 Punkte) fallen weg.
+    """
+    src = json.loads((RAW / "bezirksgrenzen_odis.geojson").read_text(encoding="utf-8"))
+    ringe = {}
+    for f in sorted(src["features"], key=lambda f: f["properties"]["Gemeinde_schluessel"]):
+        groesster = max((p[0] for p in f["geometry"]["coordinates"]), key=len)
+        ringe[f["properties"]["Gemeinde_name"]] = [(round(x, 6), round(y, 6)) for x, y in groesster[:-1]]
+
+    nachbarn = {}
+    for r in ringe.values():
+        for i, p in enumerate(r):
+            nachbarn.setdefault(p, set()).update((r[i - 1], r[(i + 1) % len(r)]))
+    knoten = {p for p, n in nachbarn.items() if len(n) > 2}
+
+    fertig = {}                                   # Grenzstück -> vereinfachtes Grenzstück
+
+    def stueck(punkte):
+        vorwaerts = punkte[0] <= punkte[-1]
+        key = tuple(punkte if vorwaerts else punkte[::-1])
+        if key not in fertig:
+            fertig[key] = vereinfache(list(key), toleranz)
+        return fertig[key] if vorwaerts else fertig[key][::-1]
+
     features = []
-    for f in src["features"]:
-        name = f["properties"]["spatial_alias"]
-        rings = []
-        for ring in f["geometry"]["coordinates"]:
-            pts = []
-            for lon, lat in ring:
-                p = [round(lon, 4), round(lat, 4)]
-                if not pts or pts[-1] != p:
-                    pts.append(p)
-            rings.append(pts)
+    for name, r in ringe.items():
+        start = next(i for i, p in enumerate(r) if p in knoten)
+        r = r[start:] + r[:start + 1]             # beginnt und endet an einem Knoten
+        ring, teil = [], [r[0]]
+        for p in r[1:]:
+            teil.append(p)
+            if p in knoten:
+                ring += stueck(teil)[:-1]
+                teil = [p]
+        pts = []
+        for lon, lat in ring:
+            q = [round(lon, 4), round(lat, 4)]
+            if not pts or pts[-1] != q:
+                pts.append(q)
+        pts.append(pts[0])
         features.append({
             "type": "Feature",
             "properties": {"name": name, "id": slug(name)},
-            "geometry": {"type": "Polygon", "coordinates": rings},
+            "geometry": {"type": "Polygon", "coordinates": [pts]},
         })
     return {"type": "FeatureCollection", "features": features}
 
