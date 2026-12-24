@@ -12,7 +12,7 @@ Ein Berlin-Quiz aus zehn offenen Datensätzen. Beitrag von Paul zum Open-Data-Id
 - **Nenne-Fragen:** Nenne etwas, das in einem Datensatz steht, zum Beispiel einen Vornamen oder einen U-Bahnhof. Je seltener die richtige Antwort, desto mehr Punkte.
 - **Karten-Fragen:** Tippe auf die Karte oder male nach, etwa die Spree oder die Grenze eines Ortsteils. Je näher dran, desto mehr Punkte.
 - **Der Datensatz steht unter jeder Frage**, mit Link. Nach der Antwort zeigt das Spiel, was in den Daten steht: die besten drei, die eigene Antwort mit ihrem Platz und die letzte. Bei Bezirks-Fragen kommt jeder Eintrag als Punkt auf die Karte, zum Beispiel alle 138 Clubs.
-- **Was sagt das über Berlin?** Nach jeder Runde kommt eine Karte oder Grafik aus denselben Daten. Runde 1 legt U-Bahn und Tram auf den Verlauf der Mauer: 128 von 175 U-Bahnhöfen liegen im früheren West-Berlin, 387 von 408 Tram-Haltestellen im früheren Osten. Darunter steht, was die Daten nicht zeigen, und die Zahlen gibt es als CSV.
+- **Was sagt das über Berlin?** Nach jeder Runde kommt eine Karte oder Grafik aus denselben Daten. Runde 1 legt U-Bahn und Tram auf den Verlauf der Mauer: 128 von 175 U-Bahnhöfen liegen im früheren West-Berlin, 387 von 408 Tram-Haltestellen im früheren Osten. Darunter steht, warum das so ist und was die Daten nicht zeigen, und die Zahlen gibt es als CSV.
 - **Der Schacht:** Die Punkte bohren immer tiefer unter Berlin, durch Kanalisation, U-Bahn und Bunker bis zum Rupelton und weiter.
 - **Teilen wie bei Wordle:** Der Link enthält die eigenen Punkte. Wer ihn öffnet, spielt dieselbe Runde und sieht am Ende den Vergleich.
 
@@ -36,13 +36,16 @@ cd tests
 npm install
 npx playwright install chromium
 npm test                           # Spiel im Browser
+
+npx playwright install firefox webkit
+TEST_BROWSER=firefox npm test      # dasselbe in Firefox, mit webkit im Motor von Safari
 ```
 
 `alle-runden.mjs` spielt alle 12 Runden durch, nur mit der Tastatur, und meldet JavaScript-Fehler. `randfaelle.mjs` prüft 37 Dinge, die schiefgehen können: Die Zeit läuft ab, ein Doppelklick auf „Weiter“, HTML als Antwort, der Link eines Freundes, Tippfehler, die Bezirks-Punkte, die Grafik zu jeder Runde, „Ohne Zeitdruck“, ob die Karte auf fünf Bildschirmgrößen über der Knopfleiste endet und ob sie nach der Antwort jeden Eintrag zeigt.
 
 `npm run alle-runden` oder `npm run randfaelle` startet nur einen der beiden. `RUNDEN=1,5 npm run alle-runden` spielt nur diese Runden, `SICHTBAR=1` zeigt das Browser-Fenster.
 
-Bei jedem Pull Request und jedem neuen Stand läuft das alles auf GitHub von selbst ([pruefen.yml](.github/workflows/pruefen.yml)). Dazu werden alle Daten aus den Rohdaten neu gebaut, und dabei darf sich nichts ändern.
+Bei jedem Pull Request und jedem neuen Stand läuft das alles auf GitHub von selbst, in Chrome, Firefox und dem Motor von Safari ([pruefen.yml](.github/workflows/pruefen.yml)). Dazu werden alle Daten aus den Rohdaten neu gebaut, und dabei darf sich nichts ändern.
 
 ## Daten neu aufbereiten
 
@@ -97,6 +100,7 @@ data/ausgaben.json       Die 12 Runden mit je 7 Fragen
 data/regeln.json         Quellen, Punktestufen, Slang-Liste
 data/ubahnhoefe.csv      Alle U-Bahnhöfe als Tabelle zum Weiterverwenden
 data/tramhalte.csv       Alle Tram-Haltestellen als Tabelle zum Weiterverwenden
+datapackage.json         Beschreibt alle Daten-Dateien für andere Programme (Standard von Frictionless Data)
 scripts/                 Daten laden, aufbereiten und prüfen (Python)
 tests/                   Automatische Tests (Playwright)
 vendor/leaflet/          Leaflet 1.9.4

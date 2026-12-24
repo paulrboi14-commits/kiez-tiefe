@@ -21,6 +21,7 @@ Reinschauen geht ohne GIS-Programm im [WFS-Explorer der ODIS](https://wfsexplore
 
 - **`data/ubahnhoefe.csv`**: alle 175 U-Bahnhöfe mit Linie, Reihenfolge, VBB-Nummer, Koordinaten, Bezirk und früherer Seite der Mauer. So eine Liste habe ich fertig nirgends gefunden, darum steht sie hier als eigene Datei.
 - **`data/tramhalte.csv`**: dasselbe für alle 408 Tram-Haltestellen in Berlin, eine Zeile pro Haltestelle.
+- **[`datapackage.json`](datapackage.json)**: beschreibt alle 14 Daten-Dateien nach dem Standard von [Frictionless Data](https://specs.frictionlessdata.io/data-package/), mit Lizenz und Quelle, bei den beiden Listen auch jede Spalte. Damit laden zum Beispiel Python und R die Listen direkt mit den richtigen Typen.
 - **CSV zu jeder Grafik:** Unter jeder der [12 Grafiken](https://paulrboi14-commits.github.io/kiez-tiefe/#grafiken) steht „Zahlen als CSV“.
 
 | Datei | Aufbau |
@@ -61,6 +62,7 @@ Reinschauen geht ohne GIS-Programm im [WFS-Explorer der ODIS](https://wfsexplore
 | West oder Ost | richtig bei allen Bahnhöfen, Haltestellen und Ortsteilen in den 10 Bezirken, die ganz auf einer Seite lagen |
 | 434.765 Straßenbäume | nach Gattung und nach Bezirk gezählt dieselbe Summe |
 | 39 Badestellen | alle liegen auf der Karte in dem Bezirk, der in der Liste steht |
+| `datapackage.json` | Spalten, Werte und Schlüssel beider Listen passen zur Beschreibung, auch das Prüfprogramm [frictionless](https://framework.frictionlessdata.io) meldet keinen Fehler |
 
 ## Nachbauen
 
@@ -83,7 +85,7 @@ Reinschauen geht ohne GIS-Programm im [WFS-Explorer der ODIS](https://wfsexplore
 
 - **Vornamen:** Die Zahlen pro Bezirk sind sehr ungleich: In `all_names.json` stehen für Tempelhof-Schöneberg 6.178 Vornamen, für Reinickendorf nur 251 (jeweils Namen, die im Bezirk mehr als einmal vorkommen). Auf der Datensatzseite steht nicht, ob der Bezirk der Geburt (also der Klinik) oder der Wohnbezirk zählt. Nur im README auf GitHub steht nebenbei „Geburtsbezirk“. Ein Satz auf der Datensatzseite würde helfen. Das Spiel nutzt darum nur die Zahlen für ganz Berlin.
 - **Vornamen:** Schreibweisen desselben Namens werden getrennt gezählt (Mohammed, Muhammad …).
-- **Straßenbäume:** Der älteste Baum hat das Pflanzjahr 1556 (Robinie, Wulkower Straße, Marzahn-Hellersdorf). Robinien kamen erst um 1600 nach Europa, das ist sehr wahrscheinlich ein Eingabefehler. 9.348 Bäume haben keine Gattung, 1.589 keinen Bezirk.
+- **Straßenbäume:** Der älteste Baum hat das Pflanzjahr 1556 (Robinie, Wulkower Straße, Marzahn-Hellersdorf). Robinien kamen erst um 1600 nach Europa, das ist sehr wahrscheinlich ein Eingabefehler. 9.348 Bäume haben keine Gattung, 1.589 keinen Bezirk. Zwei Gattungen sind falsch geschrieben: „Hollunder“ (80 Bäume) und „Gelnholz“ statt Gelbholz (7). Im Spiel stehen sie richtig.
 - **Weihnachtsmärkte:** „Weihnachtsmarkt am Schloss Charlottenburg“ steht unter Bezirk Spandau, liegt laut Koordinaten aber in Charlottenburg-Wilmersdorf. „Mexikoplatz“ hat den Bezirk „Zehlendorf“ (alter Bezirksname). Mehrere Termine stehen als freier Text in einem Feld, bei 5 Märkten fehlt das Enddatum.
 - **Gewässerkarte:** Der Große Müggelsee ist als Fließgewässer eingeordnet (er gehört zur Spree), eine Frage nach Seen muss das extra abfangen. Die Datensatzseite nennt nur den WMS, dass es auch einen WFS gibt, muss man wissen.
 - **VBB-Fahrplandaten:** Zum Herunterladen gibt es nur den aktuellen Stand, ältere nur auf Anfrage. Ist eine Strecke länger gesperrt wie die U6 nach Alt-Tegel, verschwinden ihre Bahnhöfe aus den Daten.
