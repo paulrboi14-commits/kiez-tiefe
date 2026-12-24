@@ -41,7 +41,7 @@ npx playwright install firefox webkit
 TEST_BROWSER=firefox npm test      # dasselbe in Firefox, mit webkit im Motor von Safari
 ```
 
-`alle-runden.mjs` spielt alle 12 Runden durch, nur mit der Tastatur, und meldet JavaScript-Fehler. `randfaelle.mjs` prüft 39 Dinge, die schiefgehen können: Die Zeit läuft ab, ein Doppelklick auf „Weiter“, HTML als Antwort, der Link eines Freundes, Tippfehler, die Bezirks-Punkte, die Grafik zu jeder Runde, „Ohne Zeitdruck“, ob die Karte auf fünf Bildschirmgrößen über der Knopfleiste endet, ob sie nach der Antwort jeden Eintrag zeigt und ob man die Erklärung auf dem Handy ohne Scrollen liest.
+`alle-runden.mjs` spielt alle 12 Runden durch, nur mit der Tastatur, und meldet JavaScript-Fehler und Lücken in den Erklärungen. `randfaelle.mjs` prüft 39 Dinge, die schiefgehen können: Die Zeit läuft ab, ein Doppelklick auf „Weiter“, HTML als Antwort, der Link eines Freundes, Tippfehler, die Bezirks-Punkte, die Grafik zu jeder Runde, „Ohne Zeitdruck“, ob die Karte auf fünf Bildschirmgrößen über der Knopfleiste endet, ob sie nach der Antwort jeden Eintrag zeigt und ob man die Erklärung auf dem Handy ohne Scrollen liest.
 
 `npm run alle-runden` oder `npm run randfaelle` startet nur einen der beiden. `RUNDEN=1,5 npm run alle-runden` spielt nur diese Runden, `SICHTBAR=1` zeigt das Browser-Fenster.
 

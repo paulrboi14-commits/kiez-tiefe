@@ -1,4 +1,4 @@
-// Spielt alle 12 Runden im Browser durch, nur mit der Tastatur, und meldet JavaScript-Fehler.
+// Spielt alle 12 Runden im Browser durch, nur mit der Tastatur, und meldet JavaScript-Fehler und Lücken in den Erklärungen.
 // Start:  cd tests && npm install && npx playwright install chromium && npm test
 // Optional: RUNDEN=1,5 npm test   (nur diese Runden)   ·   SICHTBAR=1 npm test   (Browser-Fenster zeigen)
 import * as playwright from 'playwright';
@@ -67,6 +67,9 @@ for (const nr of runden) {
     await seite.waitForFunction(() => !Schacht.laeuft(), null, { timeout: 15000 });
     punkte.push(await seite.evaluate(() => ergebnisse.at(-1).punkte));
     await seite.waitForTimeout(300);
+    // Jede Antwort hat eine Erklärung ohne Lücken: kein vergessener Platzhalter, kein „undefined“
+    const text = await seite.evaluate(() => ['i-head', 'i-text', 'i-bars', 'i-extra', 'i-source'].map((id) => document.getElementById(id).textContent.trim()));
+    if (!text[1] || /[{}]|undefined|NaN|\be_\w/.test(text.join(' '))) fehler.push(`Runde ${nr}, Frage ${i + 1}: Lücke in der Erklärung „${text.join(' · ').slice(0, 200)}“`);
     // Nach jeder Antwort soll der Fokus auf „Weiter“ stehen, damit Enter weiterführt
     const fokus = await seite.evaluate(() => document.activeElement.id);
     if (!['next', 'confirm', 's-ok'].includes(fokus)) fehler.push(`Runde ${nr}, Frage ${i + 1}: Fokus nach der Antwort auf „${fokus || 'nichts'}“ statt auf Weiter`);

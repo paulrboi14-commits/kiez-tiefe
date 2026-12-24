@@ -248,9 +248,30 @@ const TEXTE = {
     e_markt_fehler: ' Kurios: In der Liste steht „{daten}“, der Markt liegt aber in {karte}.',
     e_badestelle: '„{name}“ liegt in {bezirk} (Gewässer: {gewaesser}). Die meisten der {anzahl} Badestellen sind am Stadtrand.',
     e_ortsteil_finden: '{name} gehört zu {bezirk}, {km} km vom Alex entfernt.',
-    e_see_finden: '„{name}“ ist {ha} Hektar groß, ungefähr {felder} Fußballfelder.',
+    // dazu U-Bahn und Tram im Ortsteil, gezählt aus den VBB-Daten (halteImOrtsteil in js/game.js)
+    halte: {
+      u: ['keinen U-Bahnhof', 'einen U-Bahnhof', '{n} U-Bahnhöfe'],
+      tram: ['keine Tram', 'eine Tram-Haltestelle', '{n} Tram-Haltestellen'],
+      beides: 'Hier gibt es {u} und {tram}.',
+      nur_eins: 'Hier gibt es {u}, aber {tram}.',
+      nichts: 'Hier hält weder U-Bahn noch Tram.',
+      west: 'Das ist typisch für das frühere West-Berlin.',
+      west_tram: 'Die Tram kam hierher erst nach dem Mauerfall zurück.',
+      ost: 'Das ist typisch für den früheren Osten.',
+    },
+    e_see_finden: '„{name}“ ist {ha} Hektar groß, ungefähr {felder} Fußballfelder. Unter den {anzahl} Gewässern mit Namen ist das Platz {platz}.',
     e_bahnhof_finden: 'Hier halten {linien}, mitten in {bezirk}.',
     e_bahnhof_finden_1: 'Hier hält nur die {linien}, in {bezirk}.',
+    // dazu ein Satz, den die Daten über diesen Bahnhof hergeben (bahnhofDazu in js/game.js)
+    bahnhof: {
+      west: 'Weiter im Westen liegt kein anderer U-Bahnhof.',
+      ost: 'Weiter im Osten liegt kein anderer U-Bahnhof.',
+      linien: 'Drei Linien oder mehr halten nur an {n} von {von} U-Bahnhöfen.',
+      mauer_m: 'Bis zur Mauer waren es von hier nur {n} Meter Luftlinie.',
+      mauer_km: 'Bis zur Mauer waren es von hier {n} km Luftlinie.',
+      seite_west: 'Der Bahnhof liegt im früheren West-Berlin, wie {n} von {von}.',
+      seite_ost: 'Der Bahnhof liegt im früheren Ost-Berlin, wie {n} von {von}.',
+    },
     e_fluss_malen: {
       Spree: 'Die Spree kommt im Südosten bei Rahnsdorf nach Berlin, fließt durch den Müggelsee, an Köpenick und Treptow vorbei, quer durch Mitte und mündet in Spandau in die Havel.',
       Panke: 'Die Panke ist ein kleiner Fluss: Sie kommt von Norden über Buch und Pankow und fließt durch den Wedding bis zum Schifffahrtskanal.',

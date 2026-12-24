@@ -384,5 +384,5 @@ const GameMap = (() => {
     fly(kiezLayer.getBounds(), { padding: [4, 4] });
   }
 
-  return { init, reset, einpassen, zeichnen, strichAbschliessen, zeigeZeichnungLoesung, linienAbstand, umrissAbstand, mitte, pickBezirk, distanceKm, distanceToLines, distanceToArea, flaechenMitte, bezirkAt, showPoint, showArea, showLines, showUbahn, showBezirk };
+  return { init, reset, einpassen, zeichnen, strichAbschliessen, zeigeZeichnungLoesung, linienAbstand, umrissAbstand, mitte, pickBezirk, distanceKm, distanceToLines, distanceToArea, innen, flaechenMitte, bezirkAt, showPoint, showArea, showLines, showUbahn, showBezirk };
 })();
