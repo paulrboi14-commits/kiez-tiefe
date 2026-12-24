@@ -41,7 +41,7 @@ npx playwright install firefox webkit
 TEST_BROWSER=firefox npm test      # dasselbe in Firefox, mit webkit im Motor von Safari
 ```
 
-`alle-runden.mjs` spielt alle 12 Runden durch, nur mit der Tastatur, und meldet JavaScript-Fehler und Lücken in den Erklärungen. `randfaelle.mjs` prüft 44 Dinge, die schiefgehen können: Die Zeit läuft ab, ein Doppelklick auf „Weiter“, HTML als Antwort, der Link eines Freundes, Tippfehler, die Bezirks-Punkte, ein See auf die Frage nach einem Fluss, die Grafik zu jeder Runde, „Ohne Zeitdruck“, ob die Karte auf fünf Bildschirmgrößen über der Knopfleiste endet, ob sie nach der Antwort jeden Eintrag zeigt und ob man die Erklärung auf dem Handy ohne Scrollen liest.
+`alle-runden.mjs` spielt alle 12 Runden durch, nur mit der Tastatur, und meldet JavaScript-Fehler und Lücken in den Erklärungen. `randfaelle.mjs` prüft 44 Dinge, die schiefgehen können: Die Zeit läuft ab, ein Doppelklick auf „Weiter“, HTML als Antwort, der Link eines Freundes, Tippfehler, die Bezirks-Punkte, ein See auf die Frage nach einem Fluss, die Grafik zu jeder Runde, „Ohne Zeitdruck“, ob die Karte auf fünf Bildschirmgrößen über der Knopfleiste endet, ob sie nach der Antwort jeden Eintrag zeigt, ob man die Erklärung auf dem Handy ohne Scrollen liest und ob beim Laden etwas springt.
 
 `npm run alle-runden` oder `npm run randfaelle` startet nur einen der beiden. `RUNDEN=1,5 npm run alle-runden` spielt nur diese Runden, `SICHTBAR=1` zeigt das Browser-Fenster.
 
@@ -140,7 +140,7 @@ Pro Frage höchstens 100, pro Runde höchstens 700. 95 bis 100 Punkte sollen sel
 
 ## Ladezeit
 
-Keine Frameworks, keine fremden Server, Schriften und Leaflet liegen im Projekt. Die Pixel-Bilder (Stadt, Intro, Schacht) werden beim Start im Browser gemalt, die Farbverläufe dabei direkt in den Bildspeicher statt mit einem Zeichenbefehl pro Pixel. Die Erde für den Schacht entsteht Schicht für Schicht mit kleinen Pausen, damit ein langsames Handy beim Start nicht hakt. Lighthouse (Handy, lokal, komprimiert wie auf GitHub Pages, drei Messungen am 24.12.2026): Leistung 93 bis 94, Total Blocking Time 150 bis 240 ms, je nach Rechner.
+Keine Frameworks, keine fremden Server, Schriften und Leaflet liegen im Projekt. Beim Öffnen steht sofort der Name da, bis Skripte und Daten geladen sind, und danach springt nichts mehr. Die Pixel-Bilder (Stadt, Intro, Schacht) werden beim Start im Browser gemalt, die Farbverläufe dabei direkt in den Bildspeicher statt mit einem Zeichenbefehl pro Pixel. Die Erde für den Schacht entsteht Schicht für Schicht mit kleinen Pausen, damit ein langsames Handy beim Start nicht hakt. Lighthouse (Handy, lokal, komprimiert wie auf GitHub Pages, fünf Messungen am 24.12.2026): Leistung 94 bis 97, Total Blocking Time 140 bis 260 ms, je nach Rechner.
 
 ## Methode und KI
 

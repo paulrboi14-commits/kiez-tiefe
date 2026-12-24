@@ -55,7 +55,7 @@ Automatisch, von Claude eingerichtet:
 - **Tests im Browser:** Einer spielt alle 12 Runden durch und meldet Fehler. Ein zweiter prüft 44 Randfälle: Zeit läuft ab, Doppelklick auf „Weiter“, HTML als Antwort, Link eines Freundes. Dabei sind mehrere Fehler aufgefallen und behoben worden, zum Beispiel hat ein Doppeltipp eine Frage übersprungen. Beide laufen in Chrome, Firefox und WebKit, dem Motor von Safari. Daten-Prüfung und Tests starten bei jedem neuen Stand auf GitHub von selbst.
 - **Barrieren:** axe-core auf neun Bildschirmen, hell und dunkel, am Laptop und am Handy: 0 Verstöße. Dabei fiel auf, dass die Zahl im Zeitbalken im dunklen Look kaum zu lesen war, das ist behoben. Lighthouse: Barrierefreiheit, Best Practices und SEO je 100.
 - **Nachbauen:** Die Skripte in `scripts/` laden acht der zehn Datensätze neu und machen aus `data/raw/` genau die Dateien, die das Spiel lädt. Am 24.12.2026 neu geladen: Es kam dasselbe heraus wie beim ersten Mal, nur der Server von OpenStreetMap war nicht erreichbar.
-- **Code und Ladezeit:** Prüfung mit ESLint und html-validate, Leistung in Lighthouse 93 bis 94 (Handy, lokal, komprimiert wie auf GitHub Pages). Das Malen der Pixel-Bilder wurde dafür beschleunigt, die Bilder sind Pixel für Pixel gleich geblieben.
+- **Code und Ladezeit:** Prüfung mit ESLint und html-validate, Leistung in Lighthouse 94 bis 97 (Handy, lokal, komprimiert wie auf GitHub Pages). Das Malen der Pixel-Bilder wurde dafür beschleunigt, die Bilder sind Pixel für Pixel gleich geblieben.
 
 ## Woher die Erklärungen kommen
 
