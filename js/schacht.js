@@ -88,7 +88,8 @@ const Schacht = (() => {
   // dazu kommt feine Körnung und eine helle Kante oben an jeder Schicht (Paul: "paar mehr pixel")
   const FEIN = 2;
   function* feinschliff(c, G) {
-    const gg = c.getContext('2d'), w = c.width, h = c.height, oben = OBEN * FEIN, streifen = Math.ceil((h - oben) / 4);
+    const gg = c.getContext('2d'), w = c.width, h = c.height, oben = OBEN * FEIN;
+    const bild = gg.getImageData(0, oben, w, h - oben), d = bild.data, viertel = Math.ceil(d.length / 16) * 4;
     let sa = 11;
     // Gleiche Zufallsfolge wie (sa * 16807) % 2147483647, aber nur mit ganzen Zahlen (Schrage), das ist hier viel schneller
     const r = () => {
@@ -96,16 +97,13 @@ const Schacht = (() => {
       sa = t > 0 ? t : t + 2147483647;
       return sa / 2147483647;
     };
-    for (let y = oben; y < h; y += streifen) {
-      const bild = gg.getImageData(0, y, w, Math.min(streifen, h - y)), d = bild.data;
-      for (let i = 0; i < d.length; i += 4) {
-        const z = r();
-        if (z < .1) { const k = .84 + r() * .06; d[i] *= k; d[i + 1] *= k; d[i + 2] *= k; }
-        else if (z > .93) { const k = 1.08 + r() * .08; d[i] = Math.min(255, d[i] * k); d[i + 1] = Math.min(255, d[i + 1] * k); d[i + 2] = Math.min(255, d[i + 2] * k); }
-      }
-      gg.putImageData(bild, 0, y);
-      yield;
+    for (let i = 0; i < d.length; i += 4) {
+      if (i && i % viertel === 0) yield;
+      const z = r();
+      if (z < .1) { const k = .84 + r() * .06; d[i] *= k; d[i + 1] *= k; d[i + 2] *= k; }
+      else if (z > .93) { const k = 1.08 + r() * .08; d[i] = Math.min(255, d[i] * k); d[i + 1] = Math.min(255, d[i + 1] * k); d[i + 2] = Math.min(255, d[i + 2] * k); }
     }
+    gg.putImageData(bild, 0, oben);
     gg.setTransform(1, 0, 0, 1, 0, 0);
     gg.fillStyle = 'rgba(255,255,255,.14)';
     for (const [a] of G.slice(1)) gg.fillRect(0, a * FEIN + FEIN, w, 1);
