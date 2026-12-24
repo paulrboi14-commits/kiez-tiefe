@@ -121,6 +121,8 @@ const TEXTE = {
     mehrdeutig: 'Das passt auf mehr als eine Antwort. Schreib den ganzen Namen.',
     vorschlag: 'Meinst du <b>{name}</b>? Nochmal Enter oder Prüfen, dann zählt’s.',
     keine_badestelle: 'An „{name}“ gibt es keine offizielle Badestelle. Versuch’s nochmal!',
+    kein_S: '„{name}“ ist kein See oder Teich. Versuch’s nochmal!',
+    kein_F: '„{name}“ ist kein Fluss, Kanal oder Graben. Versuch’s nochmal!',
     zeit_um: 'Zeit abgelaufen.',
     karte_hilfe: 'Karte der Berliner Ortsteile. Tippe, um einen Punkt zu setzen. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus zoomen, Enter setzt den Punkt in der Mitte. Beim Malen setzt die Leertaste einen Punkt, Enter schließt die Linie ab.',
     karte_tasten: 'Pfeiltasten: schieben · +/−: zoomen · Enter: Punkt setzen',

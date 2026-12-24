@@ -252,8 +252,8 @@ function baueRunde(spec) {
     case 'gewaesser': {
       const typ = { S: 'See', F: 'Fluss' }[spec.typ];
       r.text = t(spec.typ ? `f_gewaesser_${spec.typ}` : 'f_gewaesser'); r.hint = t('h_gewaesser');
-      // Der Müggelsee gilt in den Daten als Fließgewässer (die Spree fließt durch). Alles mit "see" im Namen zählt als See.
-      const passt = (g) => !typ || g.art.startsWith(typ) || (spec.typ === 'S' && /see\b/i.test(g.name));
+      // Was als See zählt und was als Fluss, entscheidet scripts/prepare_extra.py. Nur „Gosener Kanal mit Seddinsee“ ist beides.
+      const passt = (g) => !typ || g.art.startsWith(typ) || /kanal mit .*see$/i.test(g.name);
       eintraege = D.GEWN.filter(passt).map((g) => ({ label: g.name, count: g.ha }));
       r.messung = 'ha';
       break;
@@ -482,6 +482,14 @@ function antwortGeben(e) {
   if (v && eingabe === v.h.label) return beendeNenne(r, v.h, v.eingabe);
   if (r.spec.b && eingabe[0].toUpperCase() !== r.spec.b) return falsch(t('falscher_buchstabe', { b: r.spec.b }));
   const treffer = Match.find(eingabe, r.antworten, r.slang, r.teile, { streng: r.spec.art === 'name' });
+  // Ein echtes Gewässer, nur hier nicht gesucht: An der Spree gibt es keine offizielle Badestelle, der Müggelsee ist kein Fluss.
+  // Das kommt vor jeder Korrektur, sonst macht das Spiel aus dem Müggelsee die Müggelspree.
+  const statt = { badesee: 'keine_badestelle', gewaesser: `kein_${r.spec.typ}` }[r.spec.art];
+  if (statt && (!treffer || treffer.via === 'tippfehler')) {
+    D.GEW_LISTE = D.GEW_LISTE || antwortListe(D.GEWN.map((g) => ({ label: g.name, count: g.ha })), 'gewaesser');
+    const gew = Match.find(eingabe, D.GEW_LISTE.antworten, D.GEW_LISTE.slang);
+    if (gew && gew.via !== 'tippfehler') return falsch(t(statt, { name: gew.label }));
+  }
   if (treffer && treffer.mehrdeutig) return falsch(t('mehrdeutig'));
   if (treffer && treffer.via !== 'exakt' && treffer.label !== eingabe) {
     r.vorschlag = { h: treffer, eingabe };
@@ -491,15 +499,7 @@ function antwortGeben(e) {
     $('feedback').innerHTML = `<span class="vorschlag">${t('vorschlag', { name: treffer.label })}</span>`;
     return;
   }
-  if (!treffer) {
-    // z. B. „Spree“: echtes Gewässer, aber ohne offizielle Badestelle
-    let gew = null;
-    if (r.spec.art === 'badesee') {
-      D.GEW_LISTE = D.GEW_LISTE || antwortListe(D.GEWN.map((g) => ({ label: g.name, count: g.ha })), 'gewaesser');
-      gew = Match.find(eingabe, D.GEW_LISTE.antworten, D.GEW_LISTE.slang);
-    }
-    return falsch(gew && gew.label && gew.via !== 'tippfehler' ? t('keine_badestelle', { name: gew.label }) : t('nicht_gefunden', { eingabe }));
-  }
+  if (!treffer) return falsch(t('nicht_gefunden', { eingabe }));
   beendeNenne(r, treffer, eingabe);
 }
 
@@ -873,7 +873,7 @@ function ortsteilLoesung(f) {
 
 // Wie viele U-Bahnhöfe und Tram-Haltestellen im Ortsteil liegen und ob das für seine Seite der Mauer typisch ist
 function halteImOrtsteil(f) {
-  const darin = (liste) => liste.filter((h) => GameMap.innen({ lat: h.lat, lng: h.lon }, f.geometry));
+  const darin = (liste) => liste.filter((h) => h.ortsteil === f.properties.name);
   const u = darin(D.UB.bahnhoefe), tram = darin(D.TRAM.halte), alle = [...u, ...tram];
   if (!alle.length) return t('halte.nichts');
   const wort = (art, n) => TEXTE[SPRACHE].halte[art][Math.min(n, 2)].replace('{n}', fmt(n));

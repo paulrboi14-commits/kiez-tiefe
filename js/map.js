@@ -5,6 +5,7 @@
 const GameMap = (() => {
   let map, kiezLayer, bezirkLayer, markLayer, guess, onPick, picked, showNames = true, ganzerBezirk = false;
   const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const KX = 67.91, KY = 111.277;   // Kilometer pro Grad bei 52,5° Nord
 
   function init(elementId, ortsteile, gewaesser, bezirke) {
     map = L.map(elementId, { zoomSnap: 0.25, maxBounds: [[52.25, 12.95], [52.75, 13.95]], zoomControl: false });
@@ -185,13 +186,16 @@ const GameMap = (() => {
     zeichnenAus();
   }
 
-  // Linie in gleichmäßige Punkte zerlegen (alle ca. schritt km)
+  // Linie in gleichmäßige Punkte zerlegen: alle schritt km einer, egal wie viele Ecken sie hat.
+  // Sonst würde eine kurvige Stelle beim Vergleichen mehr zählen als eine gerade.
   function verdichten(ring, schritt = 0.2) {
-    const kx = 67.8, ky = 111.2, out = [];
+    const out = [];
+    let weg = 0;                    // so weit ist es bis zum nächsten Punkt
     for (let i = 1; i < ring.length; i++) {
       const [x1, y1] = ring[i - 1], [x2, y2] = ring[i];
-      const n = Math.max(1, Math.ceil(Math.hypot((x2 - x1) * kx, (y2 - y1) * ky) / schritt));
-      for (let k = 0; k < n; k++) out.push({ lng: x1 + ((x2 - x1) * k) / n, lat: y1 + ((y2 - y1) * k) / n });
+      const laenge = Math.hypot((x2 - x1) * KX, (y2 - y1) * KY);
+      for (; weg < laenge; weg += schritt) out.push({ lng: x1 + ((x2 - x1) * weg) / laenge, lat: y1 + ((y2 - y1) * weg) / laenge });
+      weg -= laenge;
     }
     return out;
   }
@@ -242,13 +246,12 @@ const GameMap = (() => {
 
   // Kleinster Abstand von einem Punkt zu vielen Linien (km), z. B. zur Mauer
   function distanceToLines(p, lines) {
-    const kx = 67.8, ky = 111.2; // km pro Grad in Berlin
     let min = Infinity;
     for (const line of lines) {
       for (let i = 1; i < line.length; i++) {
         const [x1, y1] = line[i - 1], [x2, y2] = line[i];
-        const dx = (x2 - x1) * kx, dy = (y2 - y1) * ky;
-        const px = (p.lng - x1) * kx, py = (p.lat - y1) * ky;
+        const dx = (x2 - x1) * KX, dy = (y2 - y1) * KY;
+        const px = (p.lng - x1) * KX, py = (p.lat - y1) * KY;
         const t = Math.max(0, Math.min(1, (px * dx + py * dy) / (dx * dx + dy * dy || 1)));
         min = Math.min(min, Math.hypot(px - t * dx, py - t * dy));
       }
@@ -284,11 +287,10 @@ const GameMap = (() => {
   const mitten = new WeakMap();
   function flaechenMitte(geometry) {
     if (mitten.has(geometry)) return mitten.get(geometry);
-    const kx = 67.8, ky = 111.2;
     const flaeche = (ring) => Math.abs(ring.reduce((s, [x1, y1], i) => {
       const [x2, y2] = ring[(i + 1) % ring.length];
       return s + (x1 * y2 - x2 * y1);
-    }, 0)) / 2 * kx * ky;
+    }, 0)) / 2 * KX * KY;
     const polys = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
     const { rings, km2 } = polys
       .map((r) => ({ rings: r, km2: flaeche(r[0]) - r.slice(1).reduce((s, h) => s + flaeche(h), 0) }))

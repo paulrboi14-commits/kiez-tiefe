@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data"
-KX, KY = 67.91, 111.28              # Kilometer pro Grad bei 52,5 Grad Nord
+KX, KY = 67.91, 111.277             # Kilometer pro Grad bei 52,5 Grad Nord
 fehler = 0
 
 
@@ -40,7 +40,10 @@ def teile(g):
 
 
 def flaeche(g):
-    ring = lambda r: abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(r, r[1:] + r[:1]))) / 2 * KX * KY
+    """In km². Ein Längengrad ist im Süden Berlins etwas breiter als im Norden, darum zählt, auf welcher Breite die Form liegt."""
+    def ring(r):
+        breite = math.cos(math.radians(sum(p[1] for p in r) / len(r))) / math.cos(math.radians(52.5))
+        return abs(sum((a[0] - r[0][0]) * (b[1] - r[0][1]) - (b[0] - r[0][0]) * (a[1] - r[0][1]) for a, b in zip(r, r[1:]))) / 2 * KX * breite * KY
     return sum(ring(p[0]) - sum(map(ring, p[1:])) for p in teile(g))
 
 
@@ -55,13 +58,23 @@ def drin(pt, g):
 
 bezirke = {f["properties"]["name"]: f["geometry"] for f in lade("bezirke.geojson")["features"]}
 ortsteile = [(f["properties"], f["geometry"]) for f in lade("ortsteile.geojson")["features"]]
+genau = {f["properties"]["nam"]: f for f in lade("raw/ortsteile.geojson")["features"]}
 ubahn, tram = lade("ubahn.json"), lade("tram.json")
 
 # 1. Flächen: Amt für Statistik Berlin-Brandenburg, 89.112 Hektar Ende 2025
 # https://www.statistik-berlin-brandenburg.de/presse/2026/132-flaechenerhebung-berlin-2025
-for name, summe in (("12 Bezirke", sum(map(flaeche, bezirke.values()))), ("97 Ortsteile", sum(flaeche(g) for _, g in ortsteile))):
-    pruefe(abs(summe / 891.12 - 1) < 0.005, f"{name}: zusammen {zahl(summe)} km², laut Statistik 891,1 km²")
+for name, summe in (("97 Ortsteile, genaue Grenzen", sum(flaeche(f["geometry"]) for f in genau.values())),
+                    ("97 Ortsteile, vereinfacht für die Karte", sum(flaeche(g) for _, g in ortsteile)),
+                    ("12 Bezirke, vereinfacht für die Karte", sum(map(flaeche, bezirke.values())))):
+    pruefe(abs(summe / 891.12 - 1) < 0.0005, f"{name}: zusammen {zahl(summe, 2)} km², laut Statistik 891,12 km²")
 pruefe(len(bezirke) == 12 and len(ortsteile) == 97, f"{len(bezirke)} Bezirke und {len(ortsteile)} Ortsteile")
+
+# Jeder Ortsteil einzeln: Der vereinfachte Umriss im Spiel muss so groß sein wie die Fläche, die das Amt daneben schreibt
+# (Feld gdf, in m²). Bei fünf Ortsteilen liegt es am Datensatz: In Buch, Blankenfelde und Buckow zählt das Feld nur eins von
+# mehreren Teilen, in Johannisthal und Niederschöneweide passt es nicht zum Umriss. Steht auch im Datenfeedback in DATA.md.
+FELD_PASST_NICHT = {"Blankenfelde", "Buch", "Buckow", "Johannisthal", "Niederschöneweide"}
+daneben = {p["name"] for p, g in ortsteile if abs(genau[p["name"]]["properties"]["gdf"] / 1e6 / flaeche(g) - 1) > 0.02}
+pruefe(daneben == FELD_PASST_NICHT, f"Ortsteile einzeln: {97 - len(daneben)} von 97 sind auf 2 % so groß wie im Feld gdf, anders sind {', '.join(sorted(daneben))}")
 
 # 2. U-Bahn: BVG nennt 175 Bahnhöfe und 9 Linien (BVG in Zahlen 2025).
 # Reihenfolge und Lage müssen außerdem zu OpenStreetMap passen, das andere Leute gezeichnet haben.

@@ -16,7 +16,7 @@ const Einsicht = (() => {
   // ----- Rechnen -----
 
   // Kilometer pro Grad bei 52,5° Nord. Flach gerechnet kommt ganz Berlin so auf 891,1 km², genau wie in der Statistik.
-  const KX = 67.91, KY = 111.28;
+  const KX = 67.91, KY = 111.277;
   const teile = (g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates);
   function ringFlaeche(r) {
     let s = 0;
@@ -42,15 +42,6 @@ const Einsicht = (() => {
   const absteigend = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]);
   const zeile = (label, wert, text = fmt(wert)) => ({ label, wert, text });
 
-  function insideRing(p, ring) {
-    let drin = false;
-    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-      const [xi, yi] = ring[i], [xj, yj] = ring[j];
-      if ((yi > p.lat) !== (yj > p.lat) && p.lng < ((xj - xi) * (p.lat - yi)) / (yj - yi) + xi) drin = !drin;
-    }
-    return drin;
-  }
-
   // „05.12.2026“ -> Tagesnummer, zum Rechnen mit Datum. Leeres Enddatum gibt NaN.
   const tag = (s) => { const [d, m, j] = String(s || '').split('.').map(Number); return j ? Date.UTC(j, m - 1, d) / 864e5 : NaN; };
   const datumText = (x) => new Date(x * 864e5).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', timeZone: 'UTC' });
@@ -58,26 +49,10 @@ const Einsicht = (() => {
   // Der Ring um West-Berlin: Die ersten Stücke in mauer.geojson liegen der Reihe nach, der Rest gehört nicht dazu
   const mauerRing = () => D.MAUER.geometry.coordinates.slice(0, D.MAUER.properties.ring).flat();
 
-  // Ortsteile, die direkt an der Mauer lagen: ein Randpunkt höchstens 200 m von der Mauer weg,
-  // oder ein Stück Mauer mitten im Ortsteil. Wird erst gerechnet, wenn die Grafik gebraucht wird.
-  function anDerMauer() {
-    const linien = D.MAUER.geometry.coordinates;
-    const punkte = linien.flat().map(([lng, lat]) => ({ lat, lng }));
-    return new Set(D.ORT.features.filter((f) => {
-      const polys = teile(f.geometry);
-      return polys.flatMap((p) => p[0]).some(([lng, lat]) => GameMap.distanceToLines({ lat, lng }, linien) <= 0.2)
-        || punkte.some((p) => polys.some((q) => insideRing(p, q[0])));
-    }));
-  }
-
-  // Bahnhöfe oder Haltestellen pro Ortsteil. Zwei Bahnhöfe und drei Tram-Haltestellen liegen genau in der Lücke zwischen
-  // vereinfachten Grenzen und fehlen hier: Ihre Ortsteile haben noch andere, darum ändert das nicht, wer leer ausgeht.
+  // Bahnhöfe oder Haltestellen pro Ortsteil
   function proOrtsteil(halte) {
-    const z = new Map(D.ORT.features.map((f) => [f, 0]));
-    for (const h of halte) {
-      const f = D.ORT.features.find((x) => teile(x.geometry).some((p) => insideRing({ lat: h.lat, lng: h.lon }, p[0])));
-      if (f) z.set(f, z.get(f) + 1);
-    }
+    const z = new Map(D.ORT.features.map((f) => [f.properties.name, 0]));
+    for (const h of halte) z.set(h.ortsteil, z.get(h.ortsteil) + 1);
     return z;
   }
 
@@ -214,9 +189,9 @@ const Einsicht = (() => {
       const gross = absteigend(flaechenNach('bezirk'))[0][0];
       if (proBezirk('bahnhoefe')[gross] !== 0) return null;
       return {
-        werte: { o: ohne, n: z.size, gross, a: voll.properties.name, a_n: voll_n, tram: leer.filter(([f]) => tram.get(f)).length },
+        werte: { o: ohne, n: z.size, gross, a: voll, a_n: voll_n, tram: leer.filter(([name]) => tram.get(name)).length },
         karte: {
-          flaechen: D.ORT.features.map(ort((f) => (z.get(f) ? 'k-mit k-rand' : 'k-land k-rand'))),
+          flaechen: D.ORT.features.map(ort((f) => (z.get(f.properties.name) ? 'k-mit k-rand' : 'k-land k-rand'))),
           punkte: D.UB.bahnhoefe.map(bahnhof('k-klein')),
         },
         legende: [
@@ -224,7 +199,7 @@ const Einsicht = (() => {
           { art: 'k-mit k-rand', flaeche: true, text: t('einsicht.ortsteil_mit'), wert: fmt(z.size - ohne) },
           { art: 'k-klein', text: t('einsicht.ubahnhof'), wert: fmt(D.UB.bahnhoefe.length) },
         ],
-        tabelle: { kopf: ['ortsteil', 'bezirk', 'ubahnhoefe', 'tramhaltestellen'], zeilen: [...z].map(([f, n]) => [f.properties.name, f.properties.bezirk, n, tram.get(f)]) },
+        tabelle: { kopf: ['ortsteil', 'bezirk', 'ubahnhoefe', 'tramhaltestellen'], zeilen: D.ORT.features.map(({ properties: { name, bezirk } }) => [name, bezirk, z.get(name), tram.get(name)]) },
         quellen: ['ubahn', 'ortsteile'],
       };
     },
@@ -248,11 +223,11 @@ const Einsicht = (() => {
       };
     },
     mauer_ortsteile() {
-      const an = anDerMauer(), n = D.ORT.features.length, k = an.size;
+      const an = (f) => f.properties.mauer, n = D.ORT.features.length, k = D.ORT.features.filter(an).length;
       return {
         werte: { k, n, p: pro(k, n) },
         karte: {
-          flaechen: D.ORT.features.map(ort((f) => (an.has(f) ? 'k-gold k-rand' : 'k-land k-rand'))),
+          flaechen: D.ORT.features.map(ort((f) => (an(f) ? 'k-gold k-rand' : 'k-land k-rand'))),
           linien: [{ wege: D.MAUER.geometry.coordinates, art: 'k-mauer' }],
         },
         legende: [
@@ -260,7 +235,7 @@ const Einsicht = (() => {
           { art: 'k-land k-rand', flaeche: true, text: t('einsicht.nicht_mauer'), wert: fmt(n - k) },
           { art: 'k-mauer', linie: true, text: t('einsicht.mauer_1989') },
         ],
-        tabelle: { kopf: ['ortsteil', 'bezirk', 'an_der_mauer'], zeilen: D.ORT.features.map((f) => [f.properties.name, f.properties.bezirk, an.has(f) ? 'ja' : 'nein']) },
+        tabelle: { kopf: ['ortsteil', 'bezirk', 'an_der_mauer'], zeilen: D.ORT.features.map((f) => [f.properties.name, f.properties.bezirk, an(f) ? 'ja' : 'nein']) },
         quellen: ['mauer', 'ortsteile'],
       };
     },

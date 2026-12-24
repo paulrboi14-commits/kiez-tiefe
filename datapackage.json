@@ -1,7 +1,7 @@
 {
   "name": "wissenschacht-berlin",
   "title": "Wissenschacht: aufbereitete offene Daten über Berlin",
-  "description": "Alle Daten, mit denen das Berlin-Quiz Wissenschacht rechnet, dazu zwei Listen zum Weiterverwenden: alle U-Bahnhöfe und alle Tram-Haltestellen in Berlin mit Bezirk und früherer Seite der Mauer. Aufbau der JSON-Dateien, Prüfung und Grenzen stehen in DATA.md.",
+  "description": "Alle Daten, mit denen das Berlin-Quiz Wissenschacht rechnet, dazu zwei Listen zum Weiterverwenden: alle U-Bahnhöfe und alle Tram-Haltestellen in Berlin mit Ortsteil, Bezirk und früherer Seite der Mauer. Aufbau der JSON-Dateien, Prüfung und Grenzen stehen in DATA.md.",
   "homepage": "https://github.com/paulrboi14-commits/kiez-tiefe",
   "created": "2026-12-24T00:00:00Z",
   "keywords": [
@@ -24,7 +24,7 @@
       "name": "ubahnhoefe",
       "type": "table",
       "path": "data/ubahnhoefe.csv",
-      "title": "U-Bahnhöfe in Berlin mit Linie, Bezirk und früherer Seite der Mauer",
+      "title": "U-Bahnhöfe in Berlin mit Linie, Ortsteil, Bezirk und früherer Seite der Mauer",
       "description": "Eine Zeile pro Bahnhof und Linie. Umsteigebahnhöfe stehen darum mehrmals drin.",
       "format": "csv",
       "mediatype": "text/csv",
@@ -76,6 +76,11 @@
             }
           },
           {
+            "name": "ortsteil",
+            "type": "string",
+            "description": "Ortsteil von heute, aus der Lage und den genauen Grenzen berechnet"
+          },
+          {
             "name": "bezirk",
             "type": "string",
             "description": "Bezirk von heute, aus der Lage berechnet"
@@ -124,8 +129,8 @@
           "path": "https://daten.berlin.de/datensaetze/verlauf-der-berliner-mauer-1989-wfs-3dcda64c"
         },
         {
-          "title": "ALKIS Berlin Bezirke",
-          "path": "https://daten.berlin.de/datensaetze/alkis-berlin-bezirke-wfs-ced31d7d"
+          "title": "ALKIS Berlin Ortsteile",
+          "path": "https://daten.berlin.de/datensaetze/alkis-berlin-ortsteile-wfs-61bd3084"
         }
       ]
     },
@@ -133,7 +138,7 @@
       "name": "tramhalte",
       "type": "table",
       "path": "data/tramhalte.csv",
-      "title": "Tram-Haltestellen in Berlin mit Linien, Bezirk und früherer Seite der Mauer",
+      "title": "Tram-Haltestellen in Berlin mit Linien, Ortsteil, Bezirk und früherer Seite der Mauer",
       "description": "Eine Zeile pro Haltestelle, alle Bahnsteige zusammengefasst.",
       "format": "csv",
       "mediatype": "text/csv",
@@ -174,6 +179,11 @@
             }
           },
           {
+            "name": "ortsteil",
+            "type": "string",
+            "description": "Ortsteil von heute, aus der Lage und den genauen Grenzen berechnet"
+          },
+          {
             "name": "bezirk",
             "type": "string",
             "description": "Bezirk von heute, aus der Lage berechnet"
@@ -210,8 +220,8 @@
           "path": "https://daten.berlin.de/datensaetze/verlauf-der-berliner-mauer-1989-wfs-3dcda64c"
         },
         {
-          "title": "ALKIS Berlin Bezirke",
-          "path": "https://daten.berlin.de/datensaetze/alkis-berlin-bezirke-wfs-ced31d7d"
+          "title": "ALKIS Berlin Ortsteile",
+          "path": "https://daten.berlin.de/datensaetze/alkis-berlin-ortsteile-wfs-61bd3084"
         }
       ]
     },

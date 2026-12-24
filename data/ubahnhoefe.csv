@@ -1,209 +1,209 @@
-linie,halt_nr,bahnhof,vbb_id,lat,lon,bezirk,seite_1989,gesperrt
-U1,1,Uhlandstraße,de:11000:900023301,52.5028,13.3269,Charlottenburg-Wilmersdorf,West,nein
-U1,2,Kurfürstendamm,de:11000:900023203,52.504,13.3326,Charlottenburg-Wilmersdorf,West,nein
-U1,3,Wittenbergplatz,de:11000:900056101,52.5018,13.343,Tempelhof-Schöneberg,West,nein
-U1,4,Nollendorfplatz,de:11000:900056102,52.5,13.3546,Tempelhof-Schöneberg,West,nein
-U1,5,Kurfürstenstraße,de:11000:900005201,52.5001,13.3615,Mitte,West,nein
-U1,6,Gleisdreieck,de:11000:900017103,52.4995,13.3741,Friedrichshain-Kreuzberg,West,nein
-U1,7,Möckernbrücke,de:11000:900017104,52.4991,13.3827,Friedrichshain-Kreuzberg,West,nein
-U1,8,Hallesches Tor,de:11000:900012103,52.4978,13.3903,Friedrichshain-Kreuzberg,West,nein
-U1,9,Prinzenstraße,de:11000:900013103,52.4984,13.4054,Friedrichshain-Kreuzberg,West,nein
-U1,10,Kottbusser Tor,de:11000:900013102,52.499,13.4184,Friedrichshain-Kreuzberg,West,nein
-U1,11,Görlitzer Bahnhof,de:11000:900014101,52.4993,13.4283,Friedrichshain-Kreuzberg,West,nein
-U1,12,Schlesisches Tor,de:11000:900014102,52.5007,13.4411,Friedrichshain-Kreuzberg,West,nein
-U1,13,Warschauer Straße,de:11000:900120004,52.5049,13.449,Friedrichshain-Kreuzberg,Ost,nein
-U2,1,Pankow,de:11000:900130002,52.5668,13.4117,Pankow,Ost,nein
-U2,2,Vinetastraße,de:11000:900130011,52.5592,13.4133,Pankow,Ost,nein
-U2,3,Schönhauser Allee,de:11000:900110001,52.5492,13.4137,Pankow,Ost,nein
-U2,4,Eberswalder Straße,de:11000:900110006,52.542,13.4122,Pankow,Ost,nein
-U2,5,Senefelderplatz,de:11000:900110005,52.5324,13.4127,Pankow,Ost,nein
-U2,6,Rosa-Luxemburg-Platz,de:11000:900100016,52.5277,13.4104,Mitte,Ost,nein
-U2,7,Alexanderplatz,de:11000:900100003,52.5217,13.4141,Mitte,Ost,nein
-U2,8,Klosterstraße,de:11000:900100015,52.5172,13.4124,Mitte,Ost,nein
-U2,9,Märkisches Museum,de:11000:900100014,52.5123,13.4102,Mitte,Ost,nein
-U2,10,Spittelmarkt,de:11000:900100013,52.5113,13.4037,Mitte,Ost,nein
-U2,11,Hausvogteiplatz,de:11000:900100012,52.5134,13.3955,Mitte,Ost,nein
-U2,12,Stadtmitte,de:11000:900100011,52.5122,13.3905,Mitte,Ost,nein
-U2,13,Anton-Wilhelm-Amo-Straße,de:11000:900100010,52.5118,13.3851,Mitte,Ost,nein
-U2,14,Potsdamer Platz,de:11000:900100020,52.509,13.378,Mitte,Ost,nein
-U2,15,Mendelssohn-Bartholdy-Park,de:11000:900005252,52.5038,13.3749,Mitte,West,nein
-U2,16,Gleisdreieck,de:11000:900017103,52.4995,13.3742,Friedrichshain-Kreuzberg,West,nein
-U2,17,Bülowstraße,de:11000:900056104,52.4976,13.3632,Tempelhof-Schöneberg,West,nein
-U2,18,Nollendorfplatz,de:11000:900056102,52.4994,13.3546,Tempelhof-Schöneberg,West,nein
-U2,19,Wittenbergplatz,de:11000:900056101,52.5018,13.343,Tempelhof-Schöneberg,West,nein
-U2,20,Zoologischer Garten,de:11000:900023201,52.5059,13.333,Charlottenburg-Wilmersdorf,West,nein
-U2,21,Ernst-Reuter-Platz,de:11000:900023101,52.5118,13.3221,Charlottenburg-Wilmersdorf,West,nein
-U2,22,Deutsche Oper,de:11000:900022201,52.5118,13.3105,Charlottenburg-Wilmersdorf,West,nein
-U2,23,Bismarckstraße,de:11000:900024201,52.5115,13.3051,Charlottenburg-Wilmersdorf,West,nein
-U2,24,Sophie-Charlotte-Platz,de:11000:900022101,52.5109,13.2958,Charlottenburg-Wilmersdorf,West,nein
-U2,25,Kaiserdamm,de:11000:900026202,52.5101,13.2831,Charlottenburg-Wilmersdorf,West,nein
-U2,26,Theodor-Heuss-Platz,de:11000:900026201,52.5099,13.2726,Charlottenburg-Wilmersdorf,West,nein
-U2,27,Neu-Westend,de:11000:900026101,52.5162,13.2592,Charlottenburg-Wilmersdorf,West,nein
-U2,28,Olympia-Stadion,de:11000:900025203,52.5168,13.2506,Charlottenburg-Wilmersdorf,West,nein
-U2,29,Ruhleben,de:11000:900025202,52.5256,13.2413,Charlottenburg-Wilmersdorf,West,nein
-U3,1,Krumme Lanke,de:11000:900050201,52.4435,13.2416,Steglitz-Zehlendorf,West,nein
-U3,2,Onkel Toms Hütte,de:11000:900050282,52.4499,13.2531,Steglitz-Zehlendorf,West,nein
-U3,3,Oskar-Helene-Heim,de:11000:900051301,52.4504,13.269,Steglitz-Zehlendorf,West,nein
-U3,4,Freie Universität (Thielplatz),de:11000:900051201,52.451,13.2816,Steglitz-Zehlendorf,West,nein
-U3,5,Dahlem-Dorf,de:11000:900051303,52.4571,13.2895,Steglitz-Zehlendorf,West,nein
-U3,6,Podbielskiallee,de:11000:900051302,52.464,13.2955,Steglitz-Zehlendorf,West,nein
-U3,7,Breitenbachplatz,de:11000:900051202,52.467,13.3088,Steglitz-Zehlendorf,West,nein
-U3,8,Rüdesheimer Platz,de:11000:900045101,52.4734,13.3144,Charlottenburg-Wilmersdorf,West,nein
-U3,9,Heidelberger Platz,de:11000:900045102,52.4802,13.3132,Charlottenburg-Wilmersdorf,West,nein
-U3,10,Fehrbelliner Platz,de:11000:900041101,52.4906,13.3153,Charlottenburg-Wilmersdorf,West,nein
-U3,11,Hohenzollernplatz,de:11000:900043101,52.4941,13.3249,Charlottenburg-Wilmersdorf,West,nein
-U3,12,Spichernstraße,de:11000:900042101,52.4969,13.332,Charlottenburg-Wilmersdorf,West,nein
-U3,13,Augsburger Straße,de:11000:900023202,52.5004,13.3364,Charlottenburg-Wilmersdorf,West,nein
-U3,14,Wittenbergplatz,de:11000:900056101,52.5018,13.343,Tempelhof-Schöneberg,West,nein
-U3,15,Nollendorfplatz,de:11000:900056102,52.5,13.3546,Tempelhof-Schöneberg,West,nein
-U3,16,Kurfürstenstraße,de:11000:900005201,52.5001,13.3615,Mitte,West,nein
-U3,17,Gleisdreieck,de:11000:900017103,52.4995,13.3741,Friedrichshain-Kreuzberg,West,nein
-U3,18,Möckernbrücke,de:11000:900017104,52.4991,13.3827,Friedrichshain-Kreuzberg,West,nein
-U3,19,Hallesches Tor,de:11000:900012103,52.4978,13.3903,Friedrichshain-Kreuzberg,West,nein
-U3,20,Prinzenstraße,de:11000:900013103,52.4984,13.4054,Friedrichshain-Kreuzberg,West,nein
-U3,21,Kottbusser Tor,de:11000:900013102,52.499,13.4184,Friedrichshain-Kreuzberg,West,nein
-U3,22,Görlitzer Bahnhof,de:11000:900014101,52.4993,13.4283,Friedrichshain-Kreuzberg,West,nein
-U3,23,Schlesisches Tor,de:11000:900014102,52.5007,13.4411,Friedrichshain-Kreuzberg,West,nein
-U3,24,Warschauer Straße,de:11000:900120004,52.5049,13.449,Friedrichshain-Kreuzberg,Ost,nein
-U4,1,Innsbrucker Platz,de:11000:900054105,52.4793,13.3436,Tempelhof-Schöneberg,West,nein
-U4,2,Rathaus Schöneberg,de:11000:900054101,52.483,13.342,Tempelhof-Schöneberg,West,nein
-U4,3,Bayerischer Platz,de:11000:900055102,52.4891,13.3403,Tempelhof-Schöneberg,West,nein
-U4,4,Viktoria-Luise-Platz,de:11000:900055101,52.4962,13.3434,Tempelhof-Schöneberg,West,nein
-U4,5,Nollendorfplatz,de:11000:900056102,52.4998,13.3546,Tempelhof-Schöneberg,West,nein
-U5,1,Hauptbahnhof,de:11000:900003201,52.5252,13.37,Mitte,West,nein
-U5,2,Bundestag,de:11000:900003254,52.5201,13.373,Mitte,West,nein
-U5,3,Brandenburger Tor,de:11000:900100025,52.5166,13.381,Mitte,Ost,nein
-U5,4,Unter den Linden,de:11000:900100513,52.517,13.3891,Mitte,Ost,nein
-U5,5,Museumsinsel,de:11000:900100537,52.5173,13.3982,Mitte,Ost,nein
-U5,6,Rotes Rathaus,de:11000:900100045,52.5188,13.4079,Mitte,Ost,nein
-U5,7,Alexanderplatz,de:11000:900100003,52.5215,13.4136,Mitte,Ost,nein
-U5,8,Schillingstraße,de:11000:900100017,52.5209,13.4208,Mitte,Ost,nein
-U5,9,Strausberger Platz,de:11000:900120006,52.5181,13.4315,Friedrichshain-Kreuzberg,Ost,nein
-U5,10,Weberwiese,de:11000:900120025,52.5167,13.4447,Friedrichshain-Kreuzberg,Ost,nein
-U5,11,Frankfurter Tor,de:11000:900120008,52.5158,13.4539,Friedrichshain-Kreuzberg,Ost,nein
-U5,12,Samariterstraße,de:11000:900120009,52.5147,13.4645,Friedrichshain-Kreuzberg,Ost,nein
-U5,13,Frankfurter Allee,de:11000:900120001,52.5137,13.4752,Friedrichshain-Kreuzberg,Ost,nein
-U5,14,Magdalenenstraße,de:11000:900160005,52.5125,13.487,Lichtenberg,Ost,nein
-U5,15,Lichtenberg,de:11000:900160004,52.5112,13.4983,Lichtenberg,Ost,nein
-U5,16,Friedrichsfelde,de:11000:900161512,52.5062,13.5128,Lichtenberg,Ost,nein
-U5,17,Tierpark,de:11000:900161002,52.4977,13.523,Lichtenberg,Ost,nein
-U5,18,Biesdorf-Süd,de:11000:900171005,52.4996,13.5464,Marzahn-Hellersdorf,Ost,nein
-U5,19,Elsterwerdaer Platz,de:11000:900171006,52.5049,13.5604,Marzahn-Hellersdorf,Ost,nein
-U5,20,Wuhletal,de:11000:900175001,52.5126,13.5752,Marzahn-Hellersdorf,Ost,nein
-U5,21,Kaulsdorf-Nord,de:11000:900175004,52.5209,13.589,Marzahn-Hellersdorf,Ost,nein
-U5,22,Kienberg (Gärten der Welt),de:11000:900175005,52.5285,13.5906,Marzahn-Hellersdorf,Ost,nein
-U5,23,Cottbusser Platz,de:11000:900175006,52.5339,13.5965,Marzahn-Hellersdorf,Ost,nein
-U5,24,Hellersdorf,de:11000:900175007,52.5367,13.6066,Marzahn-Hellersdorf,Ost,nein
-U5,25,Louis-Lewin-Straße,de:11000:900175015,52.539,13.6183,Marzahn-Hellersdorf,Ost,nein
-U5,26,Hönow,de:11000:900175010,52.5384,13.6331,Marzahn-Hellersdorf,Ost,nein
-U6,1,Alt-Mariendorf,de:11000:900070301,52.4399,13.3875,Tempelhof-Schöneberg,West,nein
-U6,2,Westphalweg,de:11000:900070101,52.4463,13.3857,Tempelhof-Schöneberg,West,nein
-U6,3,Ullsteinstraße,de:11000:900069271,52.4537,13.3845,Tempelhof-Schöneberg,West,nein
-U6,4,Kaiserin-Augusta-Straße,de:11000:900068302,52.46,13.3846,Tempelhof-Schöneberg,West,nein
-U6,5,Alt-Tempelhof,de:11000:900068202,52.4654,13.3856,Tempelhof-Schöneberg,West,nein
-U6,6,Tempelhof,de:11000:900068201,52.4698,13.3856,Tempelhof-Schöneberg,West,nein
-U6,7,Paradestraße,de:11000:900068101,52.4782,13.3863,Tempelhof-Schöneberg,West,nein
-U6,8,Platz der Luftbrücke,de:11000:900017102,52.4859,13.3859,Friedrichshain-Kreuzberg,West,nein
-U6,9,Mehringdamm,de:11000:900017101,52.4946,13.389,Friedrichshain-Kreuzberg,West,nein
-U6,10,Hallesches Tor,de:11000:900012103,52.499,13.3917,Friedrichshain-Kreuzberg,West,nein
-U6,11,Kochstraße (Checkpoint Charlie),de:11000:900012102,52.506,13.3906,Friedrichshain-Kreuzberg,West,nein
-U6,12,Stadtmitte,de:11000:900100011,52.5102,13.3899,Mitte,Ost,nein
-U6,13,Unter den Linden,de:11000:900100513,52.5167,13.3889,Mitte,Ost,nein
-U6,14,Friedrichstraße,de:11000:900100001,52.5203,13.3883,Mitte,Ost,nein
-U6,15,Oranienburger Tor,de:11000:900100019,52.5255,13.3874,Mitte,Ost,nein
-U6,16,Naturkundemuseum,de:11000:900100009,52.5313,13.3822,Mitte,Ost,nein
-U6,17,Schwartzkopffstraße,de:11000:900100501,52.5355,13.3769,Mitte,Ost,nein
-U6,18,Reinickendorfer Straße,de:11000:900008102,52.5401,13.3702,Mitte,West,nein
-U6,19,Wedding,de:11000:900009104,52.5431,13.365,Mitte,West,nein
-U6,20,Leopoldplatz,de:11000:900009102,52.5464,13.3591,Mitte,West,nein
-U6,21,Seestraße,de:11000:900009103,52.5498,13.3531,Mitte,West,nein
-U6,22,Rehberge,de:11000:900011101,52.5566,13.341,Mitte,West,nein
-U6,23,Afrikanische Straße,de:11000:900011102,52.5602,13.3346,Mitte,West,nein
-U6,24,Kurt-Schumacher-Platz,de:11000:900086102,52.5632,13.3271,Reinickendorf,West,nein
-U6,25,Scharnweberstraße,de:11000:900087101,52.5668,13.3126,Reinickendorf,West,ja
-U6,26,Otisstraße,de:11000:900086101,52.571,13.3029,Reinickendorf,West,ja
-U6,27,Holzhauser Straße,de:11000:900088201,52.5757,13.2961,Reinickendorf,West,ja
-U6,28,Borsigwerke,de:11000:900088202,52.5819,13.2906,Reinickendorf,West,ja
-U6,29,Alt-Tegel,de:11000:900089301,52.5893,13.284,Reinickendorf,West,ja
-U7,1,Rudow,de:11000:900083201,52.4163,13.4951,Neukölln,West,nein
-U7,2,Zwickauer Damm,de:11000:900083101,52.4233,13.4838,Neukölln,West,nein
-U7,3,Wutzkyallee,de:11000:900083102,52.4233,13.4747,Neukölln,West,nein
-U7,4,Lipschitzallee,de:11000:900082201,52.4246,13.4627,Neukölln,West,nein
-U7,5,Johannisthaler Chaussee,de:11000:900082202,52.4293,13.4534,Neukölln,West,nein
-U7,6,Britz-Süd,de:11000:900080402,52.4378,13.4482,Neukölln,West,nein
-U7,7,Parchimer Allee,de:11000:900080401,52.4448,13.4496,Neukölln,West,nein
-U7,8,Blaschkoallee,de:11000:900080201,52.4521,13.4492,Neukölln,West,nein
-U7,9,Grenzallee,de:11000:900080202,52.4629,13.4448,Neukölln,West,nein
-U7,10,Neukölln,de:11000:900078201,52.4686,13.4418,Neukölln,West,nein
-U7,11,Karl-Marx-Straße,de:11000:900078103,52.4765,13.4392,Neukölln,West,nein
-U7,12,Rathaus Neukölln,de:11000:900078102,52.4818,13.434,Neukölln,West,nein
-U7,13,Hermannplatz,de:11000:900078101,52.4864,13.4242,Neukölln,West,nein
-U7,14,Südstern,de:11000:900016202,52.4893,13.4077,Friedrichshain-Kreuzberg,West,nein
-U7,15,Gneisenaustraße,de:11000:900016101,52.4913,13.3957,Friedrichshain-Kreuzberg,West,nein
-U7,16,Mehringdamm,de:11000:900017101,52.4946,13.389,Friedrichshain-Kreuzberg,West,nein
-U7,17,Möckernbrücke,de:11000:900017104,52.4987,13.383,Friedrichshain-Kreuzberg,West,nein
-U7,18,Yorckstraße,de:11000:900058103,52.493,13.3708,Friedrichshain-Kreuzberg,West,nein
-U7,19,Kleistpark,de:11000:900054102,52.4904,13.3603,Tempelhof-Schöneberg,West,nein
-U7,20,Eisenacher Straße,de:11000:900054103,52.4896,13.3503,Tempelhof-Schöneberg,West,nein
-U7,21,Bayerischer Platz,de:11000:900055102,52.4887,13.3415,Tempelhof-Schöneberg,West,nein
-U7,22,Berliner Straße,de:11000:900044201,52.4873,13.331,Charlottenburg-Wilmersdorf,West,nein
-U7,23,Blissestraße,de:11000:900041102,52.4864,13.3219,Charlottenburg-Wilmersdorf,West,nein
-U7,24,Fehrbelliner Platz,de:11000:900041101,52.4904,13.3143,Charlottenburg-Wilmersdorf,West,nein
-U7,25,Konstanzer Straße,de:11000:900041201,52.4946,13.3091,Charlottenburg-Wilmersdorf,West,nein
-U7,26,Adenauerplatz,de:11000:900023302,52.5,13.3073,Charlottenburg-Wilmersdorf,West,nein
-U7,27,Wilmersdorfer Straße,de:11000:900024202,52.5064,13.3067,Charlottenburg-Wilmersdorf,West,nein
-U7,28,Bismarckstraße,de:11000:900024201,52.5115,13.3052,Charlottenburg-Wilmersdorf,West,nein
-U7,29,Richard-Wagner-Platz,de:11000:900022202,52.5166,13.3066,Charlottenburg-Wilmersdorf,West,nein
-U7,30,Mierendorffplatz,de:11000:900019204,52.5263,13.3049,Charlottenburg-Wilmersdorf,West,nein
-U7,31,Jungfernheide,de:11000:900020201,52.5308,13.3006,Charlottenburg-Wilmersdorf,West,nein
-U7,32,Jakob-Kaiser-Platz,de:11000:900018101,52.5362,13.2937,Charlottenburg-Wilmersdorf,West,nein
-U7,33,Halemweg,de:11000:900018102,52.5366,13.2863,Charlottenburg-Wilmersdorf,West,nein
-U7,34,Siemensdamm,de:11000:900035101,52.5368,13.2727,Spandau,West,nein
-U7,35,Rohrdamm,de:11000:900036101,52.537,13.2624,Spandau,West,nein
-U7,36,Paulsternstraße,de:11000:900034101,52.538,13.2475,Spandau,West,nein
-U7,37,Haselhorst,de:11000:900034102,52.5387,13.2331,Spandau,West,nein
-U7,38,Zitadelle,de:11000:900033101,52.5377,13.2175,Spandau,West,nein
-U7,39,Altstadt Spandau,de:11000:900029301,52.5388,13.2064,Spandau,West,nein
-U7,40,Rathaus Spandau,de:11000:900029302,52.5352,13.1998,Spandau,West,nein
-U8,1,Hermannstraße,de:11000:900079221,52.4676,13.4312,Neukölln,West,nein
-U8,2,Leinestraße,de:11000:900079201,52.4734,13.4281,Neukölln,West,nein
-U8,3,Boddinstraße,de:11000:900079202,52.4802,13.4253,Neukölln,West,nein
-U8,4,Hermannplatz,de:11000:900078101,52.4864,13.4245,Neukölln,West,nein
-U8,5,Schönleinstraße,de:11000:900016201,52.4935,13.4218,Friedrichshain-Kreuzberg,West,nein
-U8,6,Kottbusser Tor,de:11000:900013102,52.4989,13.418,Friedrichshain-Kreuzberg,West,nein
-U8,7,Moritzplatz,de:11000:900013101,52.5036,13.4107,Friedrichshain-Kreuzberg,West,nein
-U8,8,Heinrich-Heine-Straße,de:11000:900100008,52.5101,13.4158,Mitte,Ost,nein
-U8,9,Jannowitzbrücke,de:11000:900100004,52.5156,13.4182,Mitte,Ost,nein
-U8,10,Alexanderplatz,de:11000:900100003,52.521,13.4127,Mitte,Ost,nein
-U8,11,Weinmeisterstraße,de:11000:900100051,52.5255,13.405,Mitte,Ost,nein
-U8,12,Rosenthaler Platz,de:11000:900100023,52.5304,13.4007,Mitte,Ost,nein
-U8,13,Bernauer Straße,de:11000:900007110,52.5373,13.3967,Mitte,Ost,nein
-U8,14,Voltastraße,de:11000:900007103,52.5421,13.393,Mitte,West,nein
-U8,15,Gesundbrunnen,de:11000:900007102,52.5488,13.3883,Mitte,West,nein
-U8,16,Pankstraße,de:11000:900009203,52.5523,13.3815,Mitte,West,nein
-U8,17,Osloer Straße,de:11000:900009202,52.5571,13.3733,Mitte,West,nein
-U8,18,Franz-Neumann-Platz,de:11000:900085202,52.5646,13.3639,Reinickendorf,West,nein
-U8,19,Residenzstraße,de:11000:900085203,52.5711,13.3605,Reinickendorf,West,nein
-U8,20,Paracelsus-Bad,de:11000:900085104,52.5742,13.349,Reinickendorf,West,nein
-U8,21,Lindauer Allee,de:11000:900086160,52.5754,13.3391,Reinickendorf,West,nein
-U8,22,Karl-Bonhoeffer-Nervenklinik,de:11000:900096458,52.5789,13.3334,Reinickendorf,West,nein
-U8,23,Rathaus Reinickendorf,de:11000:900096410,52.5884,13.3257,Reinickendorf,West,nein
-U8,24,Wittenau,de:11000:900096101,52.5956,13.3344,Reinickendorf,West,nein
-U9,1,Osloer Straße,de:11000:900009202,52.5572,13.3732,Mitte,West,nein
-U9,2,Nauener Platz,de:11000:900009201,52.5516,13.3675,Mitte,West,nein
-U9,3,Leopoldplatz,de:11000:900009102,52.5464,13.3591,Mitte,West,nein
-U9,4,Amrumer Straße,de:11000:900009101,52.5423,13.3501,Mitte,West,nein
-U9,5,Westhafen,de:11000:900001201,52.5368,13.3426,Mitte,West,nein
-U9,6,Birkenstraße,de:11000:900002201,52.5322,13.3413,Mitte,West,nein
-U9,7,Turmstraße,de:11000:900003104,52.5261,13.3413,Mitte,West,nein
-U9,8,Hansaplatz,de:11000:900003101,52.5179,13.3421,Mitte,West,nein
-U9,9,Zoologischer Garten,de:11000:900023201,52.5068,13.3329,Charlottenburg-Wilmersdorf,West,nein
-U9,10,Kurfürstendamm,de:11000:900023203,52.5031,13.3313,Charlottenburg-Wilmersdorf,West,nein
-U9,11,Spichernstraße,de:11000:900042101,52.4974,13.3308,Charlottenburg-Wilmersdorf,West,nein
-U9,12,Güntzelstraße,de:11000:900043201,52.492,13.331,Charlottenburg-Wilmersdorf,West,nein
-U9,13,Berliner Straße,de:11000:900044201,52.4873,13.331,Charlottenburg-Wilmersdorf,West,nein
-U9,14,Bundesplatz,de:11000:900044202,52.4779,13.3285,Charlottenburg-Wilmersdorf,West,nein
-U9,15,Friedrich-Wilhelm-Platz,de:11000:900061102,52.4721,13.3287,Tempelhof-Schöneberg,West,nein
-U9,16,Walther-Schreiber-Platz,de:11000:900061101,52.4661,13.3283,Tempelhof-Schöneberg,West,nein
-U9,17,Schloßstraße,de:11000:900062203,52.4606,13.3245,Steglitz-Zehlendorf,West,nein
-U9,18,Rathaus Steglitz,de:11000:900062202,52.4561,13.3206,Steglitz-Zehlendorf,West,nein
+linie,halt_nr,bahnhof,vbb_id,lat,lon,ortsteil,bezirk,seite_1989,gesperrt
+U1,1,Uhlandstraße,de:11000:900023301,52.5028,13.3269,Charlottenburg,Charlottenburg-Wilmersdorf,West,nein
+U1,2,Kurfürstendamm,de:11000:900023203,52.504,13.3326,Charlottenburg,Charlottenburg-Wilmersdorf,West,nein
+U1,3,Wittenbergplatz,de:11000:900056101,52.5018,13.343,Schöneberg,Tempelhof-Schöneberg,West,nein
+U1,4,Nollendorfplatz,de:11000:900056102,52.5,13.3546,Schöneberg,Tempelhof-Schöneberg,West,nein
+U1,5,Kurfürstenstraße,de:11000:900005201,52.5001,13.3615,Tiergarten,Mitte,West,nein
+U1,6,Gleisdreieck,de:11000:900017103,52.4995,13.3741,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U1,7,Möckernbrücke,de:11000:900017104,52.4991,13.3827,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U1,8,Hallesches Tor,de:11000:900012103,52.4978,13.3903,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U1,9,Prinzenstraße,de:11000:900013103,52.4984,13.4054,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U1,10,Kottbusser Tor,de:11000:900013102,52.499,13.4184,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U1,11,Görlitzer Bahnhof,de:11000:900014101,52.4993,13.4283,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U1,12,Schlesisches Tor,de:11000:900014102,52.5007,13.4411,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U1,13,Warschauer Straße,de:11000:900120004,52.5049,13.449,Friedrichshain,Friedrichshain-Kreuzberg,Ost,nein
+U2,1,Pankow,de:11000:900130002,52.5668,13.4117,Pankow,Pankow,Ost,nein
+U2,2,Vinetastraße,de:11000:900130011,52.5592,13.4133,Pankow,Pankow,Ost,nein
+U2,3,Schönhauser Allee,de:11000:900110001,52.5492,13.4137,Prenzlauer Berg,Pankow,Ost,nein
+U2,4,Eberswalder Straße,de:11000:900110006,52.542,13.4122,Prenzlauer Berg,Pankow,Ost,nein
+U2,5,Senefelderplatz,de:11000:900110005,52.5324,13.4127,Prenzlauer Berg,Pankow,Ost,nein
+U2,6,Rosa-Luxemburg-Platz,de:11000:900100016,52.5277,13.4104,Mitte,Mitte,Ost,nein
+U2,7,Alexanderplatz,de:11000:900100003,52.5217,13.4141,Mitte,Mitte,Ost,nein
+U2,8,Klosterstraße,de:11000:900100015,52.5172,13.4124,Mitte,Mitte,Ost,nein
+U2,9,Märkisches Museum,de:11000:900100014,52.5123,13.4102,Mitte,Mitte,Ost,nein
+U2,10,Spittelmarkt,de:11000:900100013,52.5113,13.4037,Mitte,Mitte,Ost,nein
+U2,11,Hausvogteiplatz,de:11000:900100012,52.5134,13.3955,Mitte,Mitte,Ost,nein
+U2,12,Stadtmitte,de:11000:900100011,52.5122,13.3905,Mitte,Mitte,Ost,nein
+U2,13,Anton-Wilhelm-Amo-Straße,de:11000:900100010,52.5118,13.3851,Mitte,Mitte,Ost,nein
+U2,14,Potsdamer Platz,de:11000:900100020,52.509,13.378,Mitte,Mitte,Ost,nein
+U2,15,Mendelssohn-Bartholdy-Park,de:11000:900005252,52.5038,13.3749,Tiergarten,Mitte,West,nein
+U2,16,Gleisdreieck,de:11000:900017103,52.4995,13.3742,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U2,17,Bülowstraße,de:11000:900056104,52.4976,13.3632,Schöneberg,Tempelhof-Schöneberg,West,nein
+U2,18,Nollendorfplatz,de:11000:900056102,52.4994,13.3546,Schöneberg,Tempelhof-Schöneberg,West,nein
+U2,19,Wittenbergplatz,de:11000:900056101,52.5018,13.343,Schöneberg,Tempelhof-Schöneberg,West,nein
+U2,20,Zoologischer Garten,de:11000:900023201,52.5059,13.333,Charlottenburg,Charlottenburg-Wilmersdorf,West,nein
+U2,21,Ernst-Reuter-Platz,de:11000:900023101,52.5118,13.3221,Charlottenburg,Charlottenburg-Wilmersdorf,West,nein
+U2,22,Deutsche Oper,de:11000:900022201,52.5118,13.3105,Charlottenburg,Charlottenburg-Wilmersdorf,West,nein
+U2,23,Bismarckstraße,de:11000:900024201,52.5115,13.3051,Charlottenburg,Charlottenburg-Wilmersdorf,West,nein
+U2,24,Sophie-Charlotte-Platz,de:11000:900022101,52.5109,13.2958,Charlottenburg,Charlottenburg-Wilmersdorf,West,nein
+U2,25,Kaiserdamm,de:11000:900026202,52.5101,13.2831,Westend,Charlottenburg-Wilmersdorf,West,nein
+U2,26,Theodor-Heuss-Platz,de:11000:900026201,52.5099,13.2726,Westend,Charlottenburg-Wilmersdorf,West,nein
+U2,27,Neu-Westend,de:11000:900026101,52.5162,13.2592,Westend,Charlottenburg-Wilmersdorf,West,nein
+U2,28,Olympia-Stadion,de:11000:900025203,52.5168,13.2506,Westend,Charlottenburg-Wilmersdorf,West,nein
+U2,29,Ruhleben,de:11000:900025202,52.5256,13.2413,Westend,Charlottenburg-Wilmersdorf,West,nein
+U3,1,Krumme Lanke,de:11000:900050201,52.4435,13.2416,Zehlendorf,Steglitz-Zehlendorf,West,nein
+U3,2,Onkel Toms Hütte,de:11000:900050282,52.4499,13.2531,Zehlendorf,Steglitz-Zehlendorf,West,nein
+U3,3,Oskar-Helene-Heim,de:11000:900051301,52.4504,13.269,Dahlem,Steglitz-Zehlendorf,West,nein
+U3,4,Freie Universität (Thielplatz),de:11000:900051201,52.451,13.2816,Dahlem,Steglitz-Zehlendorf,West,nein
+U3,5,Dahlem-Dorf,de:11000:900051303,52.4571,13.2895,Dahlem,Steglitz-Zehlendorf,West,nein
+U3,6,Podbielskiallee,de:11000:900051302,52.464,13.2955,Dahlem,Steglitz-Zehlendorf,West,nein
+U3,7,Breitenbachplatz,de:11000:900051202,52.467,13.3088,Dahlem,Steglitz-Zehlendorf,West,nein
+U3,8,Rüdesheimer Platz,de:11000:900045101,52.4734,13.3144,Wilmersdorf,Charlottenburg-Wilmersdorf,West,nein
+U3,9,Heidelberger Platz,de:11000:900045102,52.4802,13.3132,Wilmersdorf,Charlottenburg-Wilmersdorf,West,nein
+U3,10,Fehrbelliner Platz,de:11000:900041101,52.4906,13.3153,Wilmersdorf,Charlottenburg-Wilmersdorf,West,nein
+U3,11,Hohenzollernplatz,de:11000:900043101,52.4941,13.3249,Wilmersdorf,Charlottenburg-Wilmersdorf,West,nein
+U3,12,Spichernstraße,de:11000:900042101,52.4969,13.332,Wilmersdorf,Charlottenburg-Wilmersdorf,West,nein
+U3,13,Augsburger Straße,de:11000:900023202,52.5004,13.3364,Charlottenburg,Charlottenburg-Wilmersdorf,West,nein
+U3,14,Wittenbergplatz,de:11000:900056101,52.5018,13.343,Schöneberg,Tempelhof-Schöneberg,West,nein
+U3,15,Nollendorfplatz,de:11000:900056102,52.5,13.3546,Schöneberg,Tempelhof-Schöneberg,West,nein
+U3,16,Kurfürstenstraße,de:11000:900005201,52.5001,13.3615,Tiergarten,Mitte,West,nein
+U3,17,Gleisdreieck,de:11000:900017103,52.4995,13.3741,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U3,18,Möckernbrücke,de:11000:900017104,52.4991,13.3827,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U3,19,Hallesches Tor,de:11000:900012103,52.4978,13.3903,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U3,20,Prinzenstraße,de:11000:900013103,52.4984,13.4054,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U3,21,Kottbusser Tor,de:11000:900013102,52.499,13.4184,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U3,22,Görlitzer Bahnhof,de:11000:900014101,52.4993,13.4283,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U3,23,Schlesisches Tor,de:11000:900014102,52.5007,13.4411,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U3,24,Warschauer Straße,de:11000:900120004,52.5049,13.449,Friedrichshain,Friedrichshain-Kreuzberg,Ost,nein
+U4,1,Innsbrucker Platz,de:11000:900054105,52.4793,13.3436,Schöneberg,Tempelhof-Schöneberg,West,nein
+U4,2,Rathaus Schöneberg,de:11000:900054101,52.483,13.342,Schöneberg,Tempelhof-Schöneberg,West,nein
+U4,3,Bayerischer Platz,de:11000:900055102,52.4891,13.3403,Schöneberg,Tempelhof-Schöneberg,West,nein
+U4,4,Viktoria-Luise-Platz,de:11000:900055101,52.4962,13.3434,Schöneberg,Tempelhof-Schöneberg,West,nein
+U4,5,Nollendorfplatz,de:11000:900056102,52.4998,13.3546,Schöneberg,Tempelhof-Schöneberg,West,nein
+U5,1,Hauptbahnhof,de:11000:900003201,52.5252,13.37,Moabit,Mitte,West,nein
+U5,2,Bundestag,de:11000:900003254,52.5201,13.373,Tiergarten,Mitte,West,nein
+U5,3,Brandenburger Tor,de:11000:900100025,52.5166,13.381,Mitte,Mitte,Ost,nein
+U5,4,Unter den Linden,de:11000:900100513,52.517,13.3891,Mitte,Mitte,Ost,nein
+U5,5,Museumsinsel,de:11000:900100537,52.5173,13.3982,Mitte,Mitte,Ost,nein
+U5,6,Rotes Rathaus,de:11000:900100045,52.5188,13.4079,Mitte,Mitte,Ost,nein
+U5,7,Alexanderplatz,de:11000:900100003,52.5215,13.4136,Mitte,Mitte,Ost,nein
+U5,8,Schillingstraße,de:11000:900100017,52.5209,13.4208,Mitte,Mitte,Ost,nein
+U5,9,Strausberger Platz,de:11000:900120006,52.5181,13.4315,Friedrichshain,Friedrichshain-Kreuzberg,Ost,nein
+U5,10,Weberwiese,de:11000:900120025,52.5167,13.4447,Friedrichshain,Friedrichshain-Kreuzberg,Ost,nein
+U5,11,Frankfurter Tor,de:11000:900120008,52.5158,13.4539,Friedrichshain,Friedrichshain-Kreuzberg,Ost,nein
+U5,12,Samariterstraße,de:11000:900120009,52.5147,13.4645,Friedrichshain,Friedrichshain-Kreuzberg,Ost,nein
+U5,13,Frankfurter Allee,de:11000:900120001,52.5137,13.4752,Friedrichshain,Friedrichshain-Kreuzberg,Ost,nein
+U5,14,Magdalenenstraße,de:11000:900160005,52.5125,13.487,Lichtenberg,Lichtenberg,Ost,nein
+U5,15,Lichtenberg,de:11000:900160004,52.5112,13.4983,Rummelsburg,Lichtenberg,Ost,nein
+U5,16,Friedrichsfelde,de:11000:900161512,52.5062,13.5128,Friedrichsfelde,Lichtenberg,Ost,nein
+U5,17,Tierpark,de:11000:900161002,52.4977,13.523,Friedrichsfelde,Lichtenberg,Ost,nein
+U5,18,Biesdorf-Süd,de:11000:900171005,52.4996,13.5464,Biesdorf,Marzahn-Hellersdorf,Ost,nein
+U5,19,Elsterwerdaer Platz,de:11000:900171006,52.5049,13.5604,Biesdorf,Marzahn-Hellersdorf,Ost,nein
+U5,20,Wuhletal,de:11000:900175001,52.5126,13.5752,Hellersdorf,Marzahn-Hellersdorf,Ost,nein
+U5,21,Kaulsdorf-Nord,de:11000:900175004,52.5209,13.589,Hellersdorf,Marzahn-Hellersdorf,Ost,nein
+U5,22,Kienberg (Gärten der Welt),de:11000:900175005,52.5285,13.5906,Hellersdorf,Marzahn-Hellersdorf,Ost,nein
+U5,23,Cottbusser Platz,de:11000:900175006,52.5339,13.5965,Hellersdorf,Marzahn-Hellersdorf,Ost,nein
+U5,24,Hellersdorf,de:11000:900175007,52.5367,13.6066,Hellersdorf,Marzahn-Hellersdorf,Ost,nein
+U5,25,Louis-Lewin-Straße,de:11000:900175015,52.539,13.6183,Hellersdorf,Marzahn-Hellersdorf,Ost,nein
+U5,26,Hönow,de:11000:900175010,52.5384,13.6331,Hellersdorf,Marzahn-Hellersdorf,Ost,nein
+U6,1,Alt-Mariendorf,de:11000:900070301,52.4399,13.3875,Mariendorf,Tempelhof-Schöneberg,West,nein
+U6,2,Westphalweg,de:11000:900070101,52.4463,13.3857,Mariendorf,Tempelhof-Schöneberg,West,nein
+U6,3,Ullsteinstraße,de:11000:900069271,52.4537,13.3845,Tempelhof,Tempelhof-Schöneberg,West,nein
+U6,4,Kaiserin-Augusta-Straße,de:11000:900068302,52.46,13.3846,Tempelhof,Tempelhof-Schöneberg,West,nein
+U6,5,Alt-Tempelhof,de:11000:900068202,52.4654,13.3856,Tempelhof,Tempelhof-Schöneberg,West,nein
+U6,6,Tempelhof,de:11000:900068201,52.4698,13.3856,Tempelhof,Tempelhof-Schöneberg,West,nein
+U6,7,Paradestraße,de:11000:900068101,52.4782,13.3863,Tempelhof,Tempelhof-Schöneberg,West,nein
+U6,8,Platz der Luftbrücke,de:11000:900017102,52.4859,13.3859,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U6,9,Mehringdamm,de:11000:900017101,52.4946,13.389,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U6,10,Hallesches Tor,de:11000:900012103,52.499,13.3917,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U6,11,Kochstraße (Checkpoint Charlie),de:11000:900012102,52.506,13.3906,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U6,12,Stadtmitte,de:11000:900100011,52.5102,13.3899,Mitte,Mitte,Ost,nein
+U6,13,Unter den Linden,de:11000:900100513,52.5167,13.3889,Mitte,Mitte,Ost,nein
+U6,14,Friedrichstraße,de:11000:900100001,52.5203,13.3883,Mitte,Mitte,Ost,nein
+U6,15,Oranienburger Tor,de:11000:900100019,52.5255,13.3874,Mitte,Mitte,Ost,nein
+U6,16,Naturkundemuseum,de:11000:900100009,52.5313,13.3822,Mitte,Mitte,Ost,nein
+U6,17,Schwartzkopffstraße,de:11000:900100501,52.5355,13.3769,Mitte,Mitte,Ost,nein
+U6,18,Reinickendorfer Straße,de:11000:900008102,52.5401,13.3702,Wedding,Mitte,West,nein
+U6,19,Wedding,de:11000:900009104,52.5431,13.365,Wedding,Mitte,West,nein
+U6,20,Leopoldplatz,de:11000:900009102,52.5464,13.3591,Wedding,Mitte,West,nein
+U6,21,Seestraße,de:11000:900009103,52.5498,13.3531,Wedding,Mitte,West,nein
+U6,22,Rehberge,de:11000:900011101,52.5566,13.341,Wedding,Mitte,West,nein
+U6,23,Afrikanische Straße,de:11000:900011102,52.5602,13.3346,Wedding,Mitte,West,nein
+U6,24,Kurt-Schumacher-Platz,de:11000:900086102,52.5632,13.3271,Reinickendorf,Reinickendorf,West,nein
+U6,25,Scharnweberstraße,de:11000:900087101,52.5668,13.3126,Reinickendorf,Reinickendorf,West,ja
+U6,26,Otisstraße,de:11000:900086101,52.571,13.3029,Reinickendorf,Reinickendorf,West,ja
+U6,27,Holzhauser Straße,de:11000:900088201,52.5757,13.2961,Tegel,Reinickendorf,West,ja
+U6,28,Borsigwerke,de:11000:900088202,52.5819,13.2906,Tegel,Reinickendorf,West,ja
+U6,29,Alt-Tegel,de:11000:900089301,52.5893,13.284,Tegel,Reinickendorf,West,ja
+U7,1,Rudow,de:11000:900083201,52.4163,13.4951,Rudow,Neukölln,West,nein
+U7,2,Zwickauer Damm,de:11000:900083101,52.4233,13.4838,Gropiusstadt,Neukölln,West,nein
+U7,3,Wutzkyallee,de:11000:900083102,52.4233,13.4747,Gropiusstadt,Neukölln,West,nein
+U7,4,Lipschitzallee,de:11000:900082201,52.4246,13.4627,Gropiusstadt,Neukölln,West,nein
+U7,5,Johannisthaler Chaussee,de:11000:900082202,52.4293,13.4534,Gropiusstadt,Neukölln,West,nein
+U7,6,Britz-Süd,de:11000:900080402,52.4378,13.4482,Britz,Neukölln,West,nein
+U7,7,Parchimer Allee,de:11000:900080401,52.4448,13.4496,Britz,Neukölln,West,nein
+U7,8,Blaschkoallee,de:11000:900080201,52.4521,13.4492,Britz,Neukölln,West,nein
+U7,9,Grenzallee,de:11000:900080202,52.4629,13.4448,Britz,Neukölln,West,nein
+U7,10,Neukölln,de:11000:900078201,52.4686,13.4418,Neukölln,Neukölln,West,nein
+U7,11,Karl-Marx-Straße,de:11000:900078103,52.4765,13.4392,Neukölln,Neukölln,West,nein
+U7,12,Rathaus Neukölln,de:11000:900078102,52.4818,13.434,Neukölln,Neukölln,West,nein
+U7,13,Hermannplatz,de:11000:900078101,52.4864,13.4242,Neukölln,Neukölln,West,nein
+U7,14,Südstern,de:11000:900016202,52.4893,13.4077,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U7,15,Gneisenaustraße,de:11000:900016101,52.4913,13.3957,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U7,16,Mehringdamm,de:11000:900017101,52.4946,13.389,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U7,17,Möckernbrücke,de:11000:900017104,52.4987,13.383,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U7,18,Yorckstraße,de:11000:900058103,52.493,13.3708,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U7,19,Kleistpark,de:11000:900054102,52.4904,13.3603,Schöneberg,Tempelhof-Schöneberg,West,nein
+U7,20,Eisenacher Straße,de:11000:900054103,52.4896,13.3503,Schöneberg,Tempelhof-Schöneberg,West,nein
+U7,21,Bayerischer Platz,de:11000:900055102,52.4887,13.3415,Schöneberg,Tempelhof-Schöneberg,West,nein
+U7,22,Berliner Straße,de:11000:900044201,52.4873,13.331,Wilmersdorf,Charlottenburg-Wilmersdorf,West,nein
+U7,23,Blissestraße,de:11000:900041102,52.4864,13.3219,Wilmersdorf,Charlottenburg-Wilmersdorf,West,nein
+U7,24,Fehrbelliner Platz,de:11000:900041101,52.4904,13.3143,Wilmersdorf,Charlottenburg-Wilmersdorf,West,nein
+U7,25,Konstanzer Straße,de:11000:900041201,52.4946,13.3091,Wilmersdorf,Charlottenburg-Wilmersdorf,West,nein
+U7,26,Adenauerplatz,de:11000:900023302,52.5,13.3073,Charlottenburg,Charlottenburg-Wilmersdorf,West,nein
+U7,27,Wilmersdorfer Straße,de:11000:900024202,52.5064,13.3067,Charlottenburg,Charlottenburg-Wilmersdorf,West,nein
+U7,28,Bismarckstraße,de:11000:900024201,52.5115,13.3052,Charlottenburg,Charlottenburg-Wilmersdorf,West,nein
+U7,29,Richard-Wagner-Platz,de:11000:900022202,52.5166,13.3066,Charlottenburg,Charlottenburg-Wilmersdorf,West,nein
+U7,30,Mierendorffplatz,de:11000:900019204,52.5263,13.3049,Charlottenburg,Charlottenburg-Wilmersdorf,West,nein
+U7,31,Jungfernheide,de:11000:900020201,52.5308,13.3006,Charlottenburg-Nord,Charlottenburg-Wilmersdorf,West,nein
+U7,32,Jakob-Kaiser-Platz,de:11000:900018101,52.5362,13.2937,Charlottenburg-Nord,Charlottenburg-Wilmersdorf,West,nein
+U7,33,Halemweg,de:11000:900018102,52.5366,13.2863,Charlottenburg-Nord,Charlottenburg-Wilmersdorf,West,nein
+U7,34,Siemensdamm,de:11000:900035101,52.5368,13.2727,Siemensstadt,Spandau,West,nein
+U7,35,Rohrdamm,de:11000:900036101,52.537,13.2624,Siemensstadt,Spandau,West,nein
+U7,36,Paulsternstraße,de:11000:900034101,52.538,13.2475,Haselhorst,Spandau,West,nein
+U7,37,Haselhorst,de:11000:900034102,52.5387,13.2331,Haselhorst,Spandau,West,nein
+U7,38,Zitadelle,de:11000:900033101,52.5377,13.2175,Haselhorst,Spandau,West,nein
+U7,39,Altstadt Spandau,de:11000:900029301,52.5388,13.2064,Spandau,Spandau,West,nein
+U7,40,Rathaus Spandau,de:11000:900029302,52.5352,13.1998,Spandau,Spandau,West,nein
+U8,1,Hermannstraße,de:11000:900079221,52.4676,13.4312,Neukölln,Neukölln,West,nein
+U8,2,Leinestraße,de:11000:900079201,52.4734,13.4281,Neukölln,Neukölln,West,nein
+U8,3,Boddinstraße,de:11000:900079202,52.4802,13.4253,Neukölln,Neukölln,West,nein
+U8,4,Hermannplatz,de:11000:900078101,52.4864,13.4245,Neukölln,Neukölln,West,nein
+U8,5,Schönleinstraße,de:11000:900016201,52.4935,13.4218,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U8,6,Kottbusser Tor,de:11000:900013102,52.4989,13.418,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U8,7,Moritzplatz,de:11000:900013101,52.5036,13.4107,Kreuzberg,Friedrichshain-Kreuzberg,West,nein
+U8,8,Heinrich-Heine-Straße,de:11000:900100008,52.5101,13.4158,Mitte,Mitte,Ost,nein
+U8,9,Jannowitzbrücke,de:11000:900100004,52.5156,13.4182,Mitte,Mitte,Ost,nein
+U8,10,Alexanderplatz,de:11000:900100003,52.521,13.4127,Mitte,Mitte,Ost,nein
+U8,11,Weinmeisterstraße,de:11000:900100051,52.5255,13.405,Mitte,Mitte,Ost,nein
+U8,12,Rosenthaler Platz,de:11000:900100023,52.5304,13.4007,Mitte,Mitte,Ost,nein
+U8,13,Bernauer Straße,de:11000:900007110,52.5373,13.3967,Mitte,Mitte,Ost,nein
+U8,14,Voltastraße,de:11000:900007103,52.5421,13.393,Gesundbrunnen,Mitte,West,nein
+U8,15,Gesundbrunnen,de:11000:900007102,52.5488,13.3883,Gesundbrunnen,Mitte,West,nein
+U8,16,Pankstraße,de:11000:900009203,52.5523,13.3815,Gesundbrunnen,Mitte,West,nein
+U8,17,Osloer Straße,de:11000:900009202,52.5571,13.3733,Gesundbrunnen,Mitte,West,nein
+U8,18,Franz-Neumann-Platz,de:11000:900085202,52.5646,13.3639,Reinickendorf,Reinickendorf,West,nein
+U8,19,Residenzstraße,de:11000:900085203,52.5711,13.3605,Reinickendorf,Reinickendorf,West,nein
+U8,20,Paracelsus-Bad,de:11000:900085104,52.5742,13.349,Reinickendorf,Reinickendorf,West,nein
+U8,21,Lindauer Allee,de:11000:900086160,52.5754,13.3391,Reinickendorf,Reinickendorf,West,nein
+U8,22,Karl-Bonhoeffer-Nervenklinik,de:11000:900096458,52.5789,13.3334,Wittenau,Reinickendorf,West,nein
+U8,23,Rathaus Reinickendorf,de:11000:900096410,52.5884,13.3257,Wittenau,Reinickendorf,West,nein
+U8,24,Wittenau,de:11000:900096101,52.5956,13.3344,Wittenau,Reinickendorf,West,nein
+U9,1,Osloer Straße,de:11000:900009202,52.5572,13.3732,Gesundbrunnen,Mitte,West,nein
+U9,2,Nauener Platz,de:11000:900009201,52.5516,13.3675,Wedding,Mitte,West,nein
+U9,3,Leopoldplatz,de:11000:900009102,52.5464,13.3591,Wedding,Mitte,West,nein
+U9,4,Amrumer Straße,de:11000:900009101,52.5423,13.3501,Wedding,Mitte,West,nein
+U9,5,Westhafen,de:11000:900001201,52.5368,13.3426,Moabit,Mitte,West,nein
+U9,6,Birkenstraße,de:11000:900002201,52.5322,13.3413,Moabit,Mitte,West,nein
+U9,7,Turmstraße,de:11000:900003104,52.5261,13.3413,Moabit,Mitte,West,nein
+U9,8,Hansaplatz,de:11000:900003101,52.5179,13.3421,Hansaviertel,Mitte,West,nein
+U9,9,Zoologischer Garten,de:11000:900023201,52.5068,13.3329,Charlottenburg,Charlottenburg-Wilmersdorf,West,nein
+U9,10,Kurfürstendamm,de:11000:900023203,52.5031,13.3313,Charlottenburg,Charlottenburg-Wilmersdorf,West,nein
+U9,11,Spichernstraße,de:11000:900042101,52.4974,13.3308,Wilmersdorf,Charlottenburg-Wilmersdorf,West,nein
+U9,12,Güntzelstraße,de:11000:900043201,52.492,13.331,Wilmersdorf,Charlottenburg-Wilmersdorf,West,nein
+U9,13,Berliner Straße,de:11000:900044201,52.4873,13.331,Wilmersdorf,Charlottenburg-Wilmersdorf,West,nein
+U9,14,Bundesplatz,de:11000:900044202,52.4779,13.3285,Wilmersdorf,Charlottenburg-Wilmersdorf,West,nein
+U9,15,Friedrich-Wilhelm-Platz,de:11000:900061102,52.4721,13.3287,Friedenau,Tempelhof-Schöneberg,West,nein
+U9,16,Walther-Schreiber-Platz,de:11000:900061101,52.4661,13.3283,Friedenau,Tempelhof-Schöneberg,West,nein
+U9,17,Schloßstraße,de:11000:900062203,52.4606,13.3245,Steglitz,Steglitz-Zehlendorf,West,nein
+U9,18,Rathaus Steglitz,de:11000:900062202,52.4561,13.3206,Steglitz,Steglitz-Zehlendorf,West,nein

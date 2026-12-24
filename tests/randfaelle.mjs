@@ -2,7 +2,8 @@
 // Korrektur vor dem Abgeben, eigene Antwort in der Liste, Punkte im Bezirks-Ranking, „So geht’s“ zum Durchklicken,
 // Antwort im Feld bei Zeitende, Klick in „Alle Runden“, Grafik „Was sagt das über Berlin?“ zu jeder Runde,
 // Seite mit allen Grafiken, „Ohne Zeitdruck“, Karte endet über der Knopfleiste, 100 Punkte bei Bäumen sind selten,
-// Auflösung der Bezirks-Fragen zeigt jeden Eintrag als Punkt und ganz Berlin, Erklärung auf dem Handy ohne Scrollen.
+// Auflösung der Bezirks-Fragen zeigt jeden Eintrag als Punkt und ganz Berlin, Erklärung auf dem Handy ohne Scrollen,
+// Seen zählen nicht als Fluss, beim Malen zählt die Form und nicht die Zahl der Ecken.
 // Start:  cd tests && npm install && npx playwright install chromium && npm run randfaelle
 import * as playwright from 'playwright';
 import http from 'node:http';
@@ -336,6 +337,41 @@ for (const [w, h] of [[390, 664], [360, 640]]) {
     }));
   }
   pruefe(sichtbar.every(Boolean), `Handy ${w} × ${h}: Erklärung ohne Scrollen im Bild (Nenne, Schätzen, Karte: ${sichtbar.map((x) => (x ? 'ja' : 'NEIN')).join(', ')})`);
+  await s.close();
+}
+
+// 17) Seen und Flüsse sind getrennt: Der Müggelsee ist kein Fluss und die Spree kein See, und das Spiel sagt es auch so.
+for (const [hash, nr, eingabe, antwort] of [['#ausgabe-2', 5, 'Müggelsee', /Großer Müggelsee“ ist kein Fluss/], ['#ausgabe-6', 4, 'Spree', /Spree“ ist kein See/]]) {
+  const s = await neueSeite(hash);
+  await frageDa(s);
+  await s.evaluate((n) => { stoppeTimer(); aktuell = n; ergebnisse = Array(n).fill({ punkte: 0 }); spieleRunde(); }, nr);
+  await s.waitForFunction((n) => aktuell === n && sichtbar === 'screen-nenne' && !document.querySelector('.screen.raus'), nr, { timeout: 10000 });
+  await s.waitForTimeout(400);
+  await s.fill('#answer', eingabe);
+  await s.press('#answer', 'Enter');
+  const text = await s.textContent('#feedback'), offen = await s.evaluate(() => ergebnisse.length === aktuell);
+  pruefe(offen && antwort.test(text), `${eingabe} zählt hier nicht: „${text}“`);
+  if (nr === 5) {
+    const beides = await s.evaluate(() => [['F', 'Gosener Kanal'], ['S', 'Seddinsee']].map(([typ, name]) => {
+      const r = baueRunde({ art: 'gewaesser', typ });
+      return Match.find(name, r.antworten, r.slang, r.teile)?.label;
+    }));
+    pruefe(beides.every((x) => x === 'Gosener Kanal mit Seddinsee'), `Gosener Kanal zählt als Kanal, Seddinsee als See (${beides.join(', ')})`);
+  }
+  await s.close();
+}
+
+// 18) Grenze malen: Es zählt die Form und nicht, wie viele Ecken die Grenze in den Daten hat
+{
+  const s = await neueSeite('#ausgabe-2');
+  const [wenig, viel] = await s.evaluate(() => {
+    const g = D.ORT.features.find((f) => f.properties.name === 'Prenzlauer Berg').geometry;
+    // Dieselbe Form, nur auf der ersten Hälfte mit neun Punkten zusätzlich auf jeder Strecke
+    const dichter = (r) => r.flatMap((p, i) => (i && i < r.length / 2 ? [...Array(9)].map((_, k) => r[i - 1].map((v, j) => v + ((p[j] - v) * (k + 1)) / 10)) : []).concat([p]));
+    const kreis = [...Array(40)].map((_, k) => L.latLng(52.54 + Math.sin(k / 6.4) * 0.015, 13.43 + Math.cos(k / 6.4) * 0.025));
+    return [g, { type: 'MultiPolygon', coordinates: g.coordinates.map((p) => p.map(dichter)) }].map((x) => GameMap.umrissAbstand(kreis, x).km);
+  });
+  pruefe(wenig > 0.1 && Math.abs(wenig - viel) < 0.005, `Grenze malen: ${Math.round(wenig * 1000)} m daneben, mit mehr Ecken ${Math.round(viel * 1000)} m`);
   await s.close();
 }
 
