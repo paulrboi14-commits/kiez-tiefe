@@ -702,7 +702,7 @@ label[for=r-name] { display: block; margin-top: 12px; }
 
 /* Fragen: das Ziel ist markiert wie mit Textmarker */
 /* In den Hinweisen ist markiert, was Punkte bringt (wie in den Fragen) */
-:is(#hint, #karte-hinweis, #s-hinweis, #feedback .vorschlag) b { font-weight: 700; color: var(--ink); background: linear-gradient(transparent 42%, rgba(245, 182, 45, .6) 42%, rgba(245, 182, 45, .6) 94%, transparent 94%); padding: 0 3px; }
+:is(#hint, #karte-hinweis, #s-hinweis, #feedback .vorschlag) b { font-weight: 700; color: var(--ink); background: linear-gradient(transparent 42%, rgba(245, 182, 45, .6) 42%, rgba(245, 182, 45, .6) 94%, transparent 94%); padding: 0 3px; margin: 0 -3px; }   /* margin gleicht padding aus, sonst steht vor dem Komma eine Lücke */
 h2 b { font-weight: inherit; background: linear-gradient(transparent 58%, rgba(245, 182, 45, .55) 58%, rgba(245, 182, 45, .55) 92%, transparent 92%); padding: 0 2px; }
 
 /* „So geht’s“: drei Folien zum Durchklicken oder Wischen, ohne eigene Animation */

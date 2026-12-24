@@ -87,9 +87,8 @@ const Schacht = (() => {
   // Die Welt wird doppelt so fein gebaut: die Formen bleiben auf dem groben Raster,
   // dazu kommt feine Körnung und eine helle Kante oben an jeder Schicht (Paul: "paar mehr pixel")
   const FEIN = 2;
-  function feinschliff(c, G) {
-    const gg = c.getContext('2d'), w = c.width, h = c.height, oben = OBEN * FEIN;
-    const bild = gg.getImageData(0, oben, w, h - oben), d = bild.data;
+  function* feinschliff(c, G) {
+    const gg = c.getContext('2d'), w = c.width, h = c.height, oben = OBEN * FEIN, streifen = Math.ceil((h - oben) / 4);
     let sa = 11;
     // Gleiche Zufallsfolge wie (sa * 16807) % 2147483647, aber nur mit ganzen Zahlen (Schrage), das ist hier viel schneller
     const r = () => {
@@ -97,18 +96,23 @@ const Schacht = (() => {
       sa = t > 0 ? t : t + 2147483647;
       return sa / 2147483647;
     };
-    for (let i = 0; i < d.length; i += 4) {
-      const z = r();
-      if (z < .1) { const k = .84 + r() * .06; d[i] *= k; d[i + 1] *= k; d[i + 2] *= k; }
-      else if (z > .93) { const k = 1.08 + r() * .08; d[i] = Math.min(255, d[i] * k); d[i + 1] = Math.min(255, d[i + 1] * k); d[i + 2] = Math.min(255, d[i + 2] * k); }
+    for (let y = oben; y < h; y += streifen) {
+      const bild = gg.getImageData(0, y, w, Math.min(streifen, h - y)), d = bild.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const z = r();
+        if (z < .1) { const k = .84 + r() * .06; d[i] *= k; d[i + 1] *= k; d[i + 2] *= k; }
+        else if (z > .93) { const k = 1.08 + r() * .08; d[i] = Math.min(255, d[i] * k); d[i + 1] = Math.min(255, d[i + 1] * k); d[i + 2] = Math.min(255, d[i + 2] * k); }
+      }
+      gg.putImageData(bild, 0, y);
+      yield;
     }
-    gg.putImageData(bild, 0, oben);
     gg.setTransform(1, 0, 0, 1, 0, 0);
     gg.fillStyle = 'rgba(255,255,255,.14)';
     for (const [a] of G.slice(1)) gg.fillRect(0, a * FEIN + FEIN, w, 1);
   }
 
-  function weltBauen(nacht) {
+  // Baut die Erde. Nach jeder Schicht macht sie Pause (yield), siehe weiterbauen().
+  function* weltBauen(nacht) {
     const c = document.createElement('canvas'); c.width = WW * FEIN; c.height = WH * FEIN;
     g = c.getContext('2d'); g.setTransform(FEIN, 0, 0, FEIN, 0, 0); saat = 7;
     const G = SCHICHTEN.map((_, i) => [grenze(i), grenze(i + 1)]);
@@ -140,6 +144,7 @@ const Schacht = (() => {
     px('#e0543a', MX - 5, OBEN - 31, 11, 6); px('#a83a26', MX - 5, OBEN - 26, 11, 1); px('#14232f', MX - 1, OBEN - 29, 3, 2);
     px(nacht ? '#5a5d70' : '#9a9a94', 0, OBEN - 2, WW, 2);
 
+    yield;
     // 0 Asphalt, darunter altes Kopfsteinpflaster
     {
       const [a, b] = G[0];
@@ -155,6 +160,7 @@ const Schacht = (() => {
       for (let y = OBEN + 3; y < unten; y += 3) px('#8d8f93', 16, y, 5, 1);
       px('#6b6e72', 16, OBEN + 1, 1, unten - OBEN); px('#6b6e72', 20, OBEN + 1, 1, unten - OBEN);
     }
+    yield;
     // 1 Rohrpost und Leitungen
     {
       const [a, b] = G[1];
@@ -167,6 +173,7 @@ const Schacht = (() => {
       for (let x = 4; x < WW; x += 10) px('#5c6b74', x, rp - 1, 2, 5);
       KANAL.rohrpost = rp;
     }
+    yield;
     // 2 Kanalisation: Ziegelgewölbe und Wasser
     {
       const [a, b] = G[2];
@@ -185,6 +192,7 @@ const Schacht = (() => {
       px('#6a6058', 0, t1 - 2, WW, 2);
       KANAL.wasser = t1 - 5; KANAL.boden = t1 - 2;
     }
+    yield;
     // 3 U-Bahn-Tunnel
     {
       const [a, b] = G[3];
@@ -197,6 +205,7 @@ const Schacht = (() => {
       px('#a8aeb4', 0, t1 - 3, WW, 1);
       KANAL.gleis = t1;
     }
+    yield;
     // 4 Geisterbahnhof: Fliesen, Säulen, altes Schild, zugemauerter Ausgang
     {
       const [a, b] = G[4];
@@ -212,6 +221,7 @@ const Schacht = (() => {
       for (let k = 0; k < 6; k++) { px('#c8c4bb', 140 + k, t0 + k, 1, 1); px('#c8c4bb', 146 - k, t0 + k, 1, 1); }
       KANAL.geist = t0;
     }
+    yield;
     // 5 Bunker: dicker Beton, Stahltür, Warnstreifen
     {
       const [a, b] = G[5];
@@ -230,6 +240,7 @@ const Schacht = (() => {
       for (let k = 0; k < 5; k++) px('#d9d9d0', 30 + k * 4, t0 + 5, 3, 4);
       KANAL.bunker = t0;
     }
+    yield;
     // 6 Versteckte Höhle mit See, Tropfsteinen und Kristallen
     {
       const [a, b] = G[6];
@@ -256,6 +267,7 @@ const Schacht = (() => {
         HOEHLE.kristalle.push([x, y, farbe, oberhalb]);
       }
     }
+    yield;
     // 7 Eiszeit: Sand, Kies, Mammut-Skelett
     {
       const [a, b] = G[7];
@@ -272,6 +284,7 @@ const Schacht = (() => {
       for (let i = 0; i < 6; i++) px(k, mx - 1 - i, my - 6 + i * 1.5, 1, 1);
       KANAL.schatz = [20, Math.round(a + (b - a) * .62)];
     }
+    yield;
     // 8 Bernsteinwald: Braunkohle, versteinerte Stämme, Farne, leuchtender Bernstein mit Mücke
     {
       const [a, b] = G[8];
@@ -310,6 +323,7 @@ const Schacht = (() => {
       px('#fff1c2', bx - 7, by - 5, 3, 1); px('#fff1c2', bx - 8, by - 4, 1, 2);
       BERN.gross = [bx, by];
     }
+    yield;
     // 9 Rupelton mit Haizähnen, Schnecken und einem riesigen Kiefer
     {
       const [a, b] = G[9];
@@ -339,6 +353,7 @@ const Schacht = (() => {
       }
       MEER.kiefer = [jx, jy, R, H];
     }
+    yield;
     // 10 Ur-Meer: tiefes Salzwasser, Lichtstrahlen, versteinerter Fisch
     {
       const [a, b] = G[10];
@@ -353,6 +368,7 @@ const Schacht = (() => {
       for (let i = 0; i < 4; i++) { px('#e9e2cc', fx - i, fy - i); px('#e9e2cc', fx - i, fy + i); }
       MEER.a = a; MEER.b = b;
     }
+    yield;
     // 11 Magma: Kruste mit Glutrissen, darunter Lava
     {
       const [a, b] = G[11];
@@ -364,7 +380,7 @@ const Schacht = (() => {
       MAGMA.oben = a + 34;
     }
     for (let i = 1; i < SCHICHTEN.length; i++) px('rgba(0,0,0,.35)', 0, grenze(i), WW, 1);
-    feinschliff(c, G);
+    yield* feinschliff(c, G);
     return c;
   }
 
@@ -721,8 +737,19 @@ const Schacht = (() => {
     } else stillhalten();
   }
 
-  // Die Welt wird nur einmal pro Hell/Dunkel gebaut, auch das Intro holt sie sich hier
-  function weltHolen(n) { if (!welt || weltNacht !== n) { welt = weltBauen(n); weltNacht = n; } return welt; }
+  // Die Welt wird nur einmal pro Hell/Dunkel gebaut, auch das Intro holt sie sich hier. Am Stück hakt die Seite dabei
+  // auf langsamen Handys. Darum baut vorbereiten() beim Laden eine Schicht nach der anderen, mit Pausen für den Browser.
+  // weltHolen() wartet nicht: Fehlt noch etwas, baut es den Rest sofort.
+  let bau = null, bauNacht = null;
+  function weiterbauen(n) {   // eine Schicht weiter, true = alles fertig
+    if (welt && weltNacht === n) return true;
+    if (!bau || bauNacht !== n) { bau = weltBauen(n); bauNacht = n; }
+    const { done, value } = bau.next();
+    if (done) { welt = value; weltNacht = n; bau = null; }
+    return done;
+  }
+  function weltHolen(n) { while (!weiterbauen(n)) { /* nächste Schicht */ } return welt; }
+  async function vorbereiten(n) { do await new Promise((r) => setTimeout(r)); while (!weiterbauen(n)); }
 
   let aktiv = false, imBild = false, rafId = 0;
   function malen(jetzt) {
@@ -1065,6 +1092,7 @@ const Schacht = (() => {
     laeuft: () => !!laeuft || !!schluss,
     info: () => ({ summe, schicht: SCHICHTEN[schichtBei(summe)], entdeckt: entdeckt().size, von: SCHICHTEN.length }),
     // fürs Intro (js/intro.js): dieselbe Erde und dieselben Bohrgeräusche
+    vorbereiten,
     untergrund: (n) => ({ bild: weltHolen(n), WW, OBEN, FEIN, MX, grenzen: SCHICHTEN.map((_, i) => grenze(i)), farben: SCHICHT_FARBE }),
     klang: { bohr: bohrgeraeusch, durchbruch, stumm },
   };

@@ -107,7 +107,12 @@ const Einfahrt = (() => {
       bausche.push({ x: b * (0.1 + 0.8 * t), y: boden - r * (0.55 + zufall() * 0.25), r });
     }
     const c = leinwand(b, h), g = c.getContext('2d');
-    const [hell, mitte, schatten, tief] = f.wolke;
+    // Die Pixel werden direkt geschrieben, ein fillRect pro Pixel war beim Laden spürbar langsam
+    const bild = g.createImageData(b, h), pixel = new Uint32Array(bild.data.buffer);
+    const [hell, mitte, schatten, tief] = f.wolke.map((hex) => {          // '#rrggbb' -> eine Zahl, im Speicher rot, grün, blau, deckend
+      const n = parseInt(hex.slice(1), 16);
+      return (255 << 24 | (n & 255) << 16 | n & 0xff00 | n >> 16) >>> 0;
+    });
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < b; x++) {
         if (y > boden) continue;
@@ -119,9 +124,10 @@ const Einfahrt = (() => {
         if (licht === -9) continue;
         const unten = (boden - y) / h;                                    // Unterseite der Wolke ist im Schatten
         const wert = licht * 0.9 - (unten < 0.18 ? 0.9 - unten * 3 : 0) + BAYER[y % 4][x % 4] / 16 * 0.35 - 0.17;
-        px(g, wert > 0.45 ? hell : wert > -0.05 ? mitte : wert > -0.45 ? schatten : tief, x, y);
+        pixel[y * b + x] = wert > 0.45 ? hell : wert > -0.05 ? mitte : wert > -0.45 ? schatten : tief;
       }
     }
+    g.putImageData(bild, 0, 0);
     return c;
   }
 
@@ -1012,12 +1018,13 @@ const Einfahrt = (() => {
 
     // Erstes Bild sofort. Die Uhr läuft erst, wenn die Seite fertig geladen ist (sonst läuft das Intro
     // womöglich hinter einem Ladebild ab) und der Zug mit Piece bereit ist. Höchstens 2,5 s warten.
-    // Die Erde für den Tauchgang wird vorher gebaut, damit es mittendrin nicht ruckelt.
+    // Die Erde für den Tauchgang wird vorher gebaut, damit es mittendrin nicht ruckelt, und zwar in Portionen.
+    const mitErde = !ruhig && typeof Schacht !== 'undefined';
     let los = false;
     const losfahren = () => {
       if (los) return;
       los = true;
-      if (!ruhig && typeof Schacht !== 'undefined' && Schacht.untergrund) { try { erde = Schacht.untergrund(nacht); } catch { erde = null; } }
+      if (mitErde) { try { erde = Schacht.untergrund(nacht); } catch { erde = null; } }
       if (typeof UBahn !== 'undefined') zugBild = UBahn.zug(nacht ? 'nacht' : 'tag');
       requestAnimationFrame(bildchen);
     };
@@ -1025,7 +1032,7 @@ const Einfahrt = (() => {
     const warte = (ms) => new Promise((r) => setTimeout(r, ms));
     const seite = document.readyState === 'complete' ? Promise.resolve() : new Promise((r) => addEventListener('load', r, { once: true }));
     const zugFertig = typeof UBahn !== 'undefined' ? Promise.race([UBahn.laden(), warte(400)]) : Promise.resolve();
-    Promise.all([seite, zugFertig]).then(losfahren, losfahren);
+    Promise.all([seite, zugFertig, mitErde && Schacht.vorbereiten(nacht)]).then(losfahren, losfahren);
     setTimeout(losfahren, 2500);
   }
 
